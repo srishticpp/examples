@@ -73,16 +73,26 @@ public:
 
       SafePointer<InputStream> clientInput = client.getInputStream();
       StringBuilder            echoed(message.length());
-      for (sint i = 0_si; i < message.length(); ++i) {
-         echoed.append(static_cast<schar>(clientInput->read()));
+      sint next;
+      // read() returns -1 at end-of-stream and when the timeout passes, so check
+      // it before using it as a character.
+      while ((next = clientInput->read()) != -1_si) {
+         echoed.append(static_cast<schar>(next));
       }
+      const String reply = echoed.toString();
       System::out.println("client sent     = "_s + message);
-      System::out.println("client received = "_s + echoed.toString());
+      System::out.println("client received = "_s + reply);
 
       client.close(); // close client socket explicitly
 
       worker->join(); // join the worker so the program terminates cleanly
       server.close(); // close the listening socket explicitly
+
+      // A connection cut short or timed out ends the loop above early.
+      if (!reply.equals(message)) {
+         System::err.println("the echo is incomplete"_s);
+         System::exit(1_si);
+      }
    }
 };
 } // namespace com::example::net

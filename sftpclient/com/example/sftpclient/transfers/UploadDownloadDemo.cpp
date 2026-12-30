@@ -18,6 +18,9 @@
 // later run. Resume guarantees size continuity, not content identity: SFTP
 // has no universal checksum.
 //
+// The remote files live in a directory of the demo's own, under a name nothing
+// else has, and only what the demo made is removed at the end.
+//
 // This demo needs a live SFTP server (see ../connection/QuickStartDemo.cpp for the
 // environment variables) and exits gracefully when it is not configured.
 #include "com/srishticpp/io/File.hpp"
@@ -34,8 +37,10 @@
 #include "com/srishticpp/sftp/SftpSession.hpp"
 #include "com/srishticpp/sftp/SftpTransferCancelledException.hpp"
 #include "com/srishticpp/ssh/SshException.hpp"
+#include "com/srishticpp/util/UUID.hpp"
 
 using com::srishticpp::ssh::SshException;
+using com::srishticpp::util::UUID;
 using namespace com::srishticpp::io;
 using namespace com::srishticpp::lang;
 using namespace com::srishticpp::sftp;
@@ -89,7 +94,14 @@ public:
          Array<subyte> payload = payloadBuffer.releaseAsArray();
          Files::write(source, payload);
 
-         const SftpPath remote = remoteDir.resolve("srishti-sftp-demo.bin"_s);
+         // mkdir() refuses a directory that exists, so this one is new. If the
+         // demo fails later, it stays on the server under the name printed here.
+         const SftpPath workspace = remoteDir.resolve("srishti-sftp-demo-"_s + UUID::randomUUID().toString());
+         const SftpPath remote    = workspace.resolve("payload.bin"_s);
+         const SftpPath cancelled = workspace.resolve("cancelled.bin"_s);
+
+         session.mkdir(workspace);
+         System::out.println("working in "_s + workspace.value());
 
          // --- Upload with progress ------------------------------------------
          // The listener returns CONTINUE or CANCEL; CANCEL removes the staged
@@ -108,10 +120,11 @@ public:
 
          System::out.println("uploading (STAGED: temp sibling + verify + rename)..."_s);
 
+         // FAIL, the default, refuses to replace a remote file that exists.
          const SftpTransferResult uploaded =
             session.upload(source, remote,
                            SftpTransferOptions()
-                           .setConflictPolicy(SftpConflictPolicy::REPLACE)
+                           .setConflictPolicy(SftpConflictPolicy::FAIL)
                            .setBufferSize(128_sl * 1024_sl)
                            .setProgressListener(progress));
 
@@ -128,12 +141,12 @@ public:
                });
 
          try {
-            session.upload(source, remoteDir.resolve("cancelled.bin"_s),
+            session.upload(source, cancelled,
                            SftpTransferOptions()
                            .setBufferSize(32_sl * 1024_sl)
                            .setProgressListener(cancelling));
          } catch (const SftpTransferCancelledException&) {
-            const sbool leftBehind = session.exists(remoteDir.resolve("cancelled.bin"_s));
+            const sbool leftBehind = session.exists(cancelled);
 
             System::out.println("cancelled upload; destination exists? "_s +
                                 (leftBehind ? "yes"_s : "no (cleaned up)"_s));
@@ -142,6 +155,7 @@ public:
          // --- Download, then resume an interrupted one -----------------------
          const File target = Files::createTempFile("srishti-sftp-back"_s, ".bin"_s);
 
+         // REPLACE is safe here: the target is the empty file just created.
          const SftpTransferResult downloaded =
             session.download(remote, target,
                              SftpTransferOptions()
@@ -171,7 +185,10 @@ public:
             "resumed from offset {}; fetched {} more bytes (total {})"_s,
             resumed.resumedFromOffset(), resumed.bytesTransferred(), target.length());
 
+         // removeDirectory() refuses a directory that is not empty.
          session.remove(remote);
+         session.removeDirectory(workspace);
+         System::out.println("removed "_s + workspace.value());
          session.close();
          (void)source.deleteFile();
          (void)target.deleteFile();

@@ -64,8 +64,9 @@ public:
          SftpSession session             = client.connect();
          const SftpTransferResult result = session.upload(
             File(local), SftpPath::of(remote),
+            // FAIL refuses to replace a remote file that exists; REPLACE asks for it.
             SftpTransferOptions()
-            .setConflictPolicy(SftpConflictPolicy::REPLACE)
+            .setConflictPolicy(SftpConflictPolicy::FAIL)
             .setCommitMode(SftpCommitMode::STAGED));
 
          System::out.println("uploaded bytes: "_s +

@@ -17,6 +17,9 @@
 // handle: closing one leaves the session usable. Closing the session first
 // closes any handles still outstanding.
 //
+// Everything happens in a directory of the demo's own, under a name nothing else
+// has, and only what the demo made is removed at the end.
+//
 // This demo needs a live SFTP server (see ../connection/QuickStartDemo.cpp for the
 // environment variables) and exits gracefully when it is not configured.
 #include "com/srishticpp/lang/Charset.hpp"
@@ -33,11 +36,13 @@
 #include "com/srishticpp/sftp/SftpPath.hpp"
 #include "com/srishticpp/sftp/SftpSession.hpp"
 #include "com/srishticpp/ssh/SshException.hpp"
+#include "com/srishticpp/util/UUID.hpp"
 
 using namespace com::srishticpp::lang;
 using namespace com::srishticpp::sftp;
 using com::srishticpp::io::File;
 using com::srishticpp::ssh::SshException;
+using com::srishticpp::util::UUID;
 
 namespace com::example::sftpclient::directories {
 
@@ -77,7 +82,13 @@ public:
 
       try {
          SftpSession    session   = client.connect();
-         const SftpPath workspace = remoteDir.resolve("srishti-walk-demo"_s);
+         const SftpPath workspace = remoteDir.resolve("srishti-walk-demo-"_s + UUID::randomUUID().toString());
+
+         // mkdir() refuses a directory that exists, so this one is new and
+         // everything in it is the demo's. If the demo fails later, it stays
+         // on the server under the name printed here.
+         session.mkdir(workspace);
+         System::out.println("working in "_s + workspace.value());
 
          // mkdirs() creates every missing component and tolerates
          // the ones that already exist.
@@ -98,8 +109,8 @@ public:
          }
 
          // A UTF-8 name goes over the wire unchanged.
-         SafePointer<OutputStream> utf8 =
-            session.openOutputStream(workspace.resolve("données.txt"_s));
+         const SftpPath            unicodeName = workspace.resolve("données.txt"_s);
+         SafePointer<OutputStream> utf8        = session.openOutputStream(unicodeName);
 
          utf8->write("unicode payload\n"_s.getBytes());
          utf8->flush();
@@ -158,39 +169,24 @@ public:
                              (session.stat(latest).isRegularFile()
                               ? "yes"_s : "no"_s));
 
-         cleanUp(session, workspace);
+         // Remove exactly what was made here, by name: never "everything in the
+         // directory", which could take somebody else's file with it.
+         session.remove(latest);
+         session.remove(renamed);
+         session.remove(reports.resolve("report-1.csv"_s));
+         session.remove(reports.resolve("report-2.csv"_s));
+         session.remove(unicodeName);
+         // removeDirectory() refuses a directory that is not empty.
+         session.removeDirectory(reports);
+         session.removeDirectory(workspace.resolve("reports"_s));
+         session.removeDirectory(workspace);
+         System::out.println("removed "_s + workspace.value());
          session.close();
       } catch (const SftpException& failure) {
          System::out.println("sftp failed: "_s + failure.getMessage());
       } catch (const SshException& failure) {
          System::out.println("ssh transport failed: "_s + failure.getMessage());
       }
-   }
-
-private:
-   /** Removes the demo workspace: files first, then the directories. */
-   static void cleanUp(SftpSession& session, const SftpPath& workspace) {
-      const SftpPath reports = workspace.resolve("reports/2026"_s);
-
-      removeChildren(session, reports);
-      session.removeDirectory(reports);
-      session.removeDirectory(workspace.resolve("reports"_s));
-      removeChildren(session, workspace);
-      session.removeDirectory(workspace);
-      System::out.println("removed "_s + workspace.value());
-   }
-
-   static void removeChildren(SftpSession& session, const SftpPath& directory) {
-      SftpDirectoryStream entries = session.openDirectoryStream(directory);
-
-      while (entries.hasNext()) {
-         const SftpDirectoryEntry entry = entries.next();
-
-         if (!entry.attributes().isDirectory()) {
-            session.remove(entry.path());
-         }
-      }
-      entries.close();
    }
 };
 } // namespace com::example::sftpclient::directories

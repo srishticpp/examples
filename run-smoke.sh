@@ -110,6 +110,8 @@ if [ "$linkage" = "shared" ]; then
   export PATH
 fi
 
+# The examples run from another directory, so every path below must be absolute.
+mkdir -p "$out" && out="$(cd "$out" && pwd)" || { echo "cannot create $out" >&2; exit 2; }
 bindir="$out/bin"
 logdir="$out/log"
 rundir="$out/run"
@@ -135,6 +137,7 @@ build_echo_plugin() {
   else
     printf '          PLUGIN BUILD FAIL (see %s)\n' "log/srishti-echo-plugin.log"
     sed 's/^/          /' "$logdir/srishti-echo-plugin.log" | head -8
+    build_fail=$((build_fail + 1))
   fi
 }
 # The Tasks example (uimarkup/.../mobile/TasksMobile.cpp) compiles its views, style sheet and translations into the

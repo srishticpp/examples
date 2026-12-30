@@ -58,8 +58,9 @@ public:
          SftpSession session             = client.connect();
          const SftpTransferResult result = session.download(
             SftpPath::of(remote), File(local),
+            // FAIL refuses to replace a local file that exists; REPLACE asks for it.
             SftpTransferOptions()
-            .setConflictPolicy(SftpConflictPolicy::REPLACE)
+            .setConflictPolicy(SftpConflictPolicy::FAIL)
             .setCommitMode(SftpCommitMode::STAGED));
 
          System::out.println("downloaded bytes: "_s +
