@@ -1,0 +1,66 @@
+{
+  "module": "testing",
+  "namespace": "com::srishticpp::testing",
+  "installFeature": "testing",
+  "summary": "Assertions, fixtures, registration and test execution",
+  "startHere": "com/example/testing/BasicTestingExample.cpp",
+  "capabilities": [
+    {
+      "name": "assertions",
+      "description": "Write the assertions themselves.",
+      "examples": [
+        {
+          "file": "com/example/testing/BasicTestingExample.cpp",
+          "title": "The assertion, expectation, and assumption vocabulary",
+          "apis": [
+            "Assertions",
+            "Expectations",
+            "Assumptions",
+            "TestFixture"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TestingAssertionsDemo",
+          "supportSources": [
+            "com/example/testing/test_TestingCoreExamples.cpp",
+            "com/example/testing/test_TestingCoreAdvancedExamples.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/testing/test_TestingCoreExamples.cpp",
+          "title": "Registering tests and fixtures with SRISHTI_TEST and SRISHTI_TEST_F",
+          "apis": [
+            "Assertions",
+            "TestFixture"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        },
+        {
+          "file": "com/example/testing/test_TestingCoreAdvancedExamples.cpp",
+          "title": "Parameterized tests, exception assertions, and skipped tests",
+          "apis": [],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "notes": [
+    "A test executable is its own example: the SRISHTI_TEST cases both exercise the API and document it."
+  ],
+  "packages": [
+    "testing"
+  ]
+}

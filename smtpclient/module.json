@@ -1,0 +1,204 @@
+{
+  "module": "smtpclient",
+  "namespace": "com::srishticpp::mail::smtp",
+  "installFeature": "smtpclient",
+  "summary": "SMTP client for sending email",
+  "startHere": "com/example/smtpclient/quickstart/LoopbackDemo.cpp",
+  "capabilities": [
+    {
+      "name": "content",
+      "description": "Build the message body: HTML, alternatives, attachments, UTF-8.",
+      "examples": [
+        {
+          "file": "com/example/smtpclient/content/AttachmentDemo.cpp",
+          "title": "rich message with alternative bodies and attachments",
+          "apis": [
+            "SmtpClient",
+            "SmtpException",
+            "File",
+            "FileOutputStream",
+            "Charset",
+            "Integer",
+            "EmailAddress",
+            "EmailAttachment",
+            "EmailMessage"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SMTP_DEMO_FROM",
+            "SRISHTI_SMTP_DEMO_HOST",
+            "SRISHTI_SMTP_DEMO_PASS",
+            "SRISHTI_SMTP_DEMO_PORT",
+            "SRISHTI_SMTP_DEMO_TO",
+            "SRISHTI_SMTP_DEMO_USER"
+          ],
+          "target": "SmtpAttachmentDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/smtpclient/content/HtmlEmailDemo.cpp",
+          "title": "HTML email with a plain-text alternative",
+          "apis": [
+            "SmtpClient",
+            "SmtpException",
+            "Integer",
+            "EmailAddress",
+            "EmailMessage"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SMTP_DEMO_FROM",
+            "SRISHTI_SMTP_DEMO_HOST",
+            "SRISHTI_SMTP_DEMO_PASS",
+            "SRISHTI_SMTP_DEMO_PORT",
+            "SRISHTI_SMTP_DEMO_TO",
+            "SRISHTI_SMTP_DEMO_USER"
+          ],
+          "target": "SmtpHtmlEmailDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/smtpclient/content/Utf8EmailDemo.cpp",
+          "title": "fully internationalized (UTF-8) email",
+          "apis": [
+            "SmtpClient",
+            "SmtpException",
+            "Charset",
+            "Integer",
+            "EmailAddress",
+            "EmailAttachment",
+            "EmailMessage"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SMTP_DEMO_FROM",
+            "SRISHTI_SMTP_DEMO_HOST",
+            "SRISHTI_SMTP_DEMO_PASS",
+            "SRISHTI_SMTP_DEMO_PORT",
+            "SRISHTI_SMTP_DEMO_TO",
+            "SRISHTI_SMTP_DEMO_USER"
+          ],
+          "target": "SmtpUtf8EmailDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quickstart",
+      "description": "Get something working, then read the rest.",
+      "examples": [
+        {
+          "file": "com/example/smtpclient/quickstart/LoopbackDemo.cpp",
+          "title": "fully self-contained send against an in-process",
+          "apis": [
+            "SmtpClient",
+            "SmtpException",
+            "Reader",
+            "StringBuilder",
+            "Thread",
+            "Writer",
+            "InetAddress",
+            "InetSocketAddress",
+            "ServerSocket",
+            "Socket"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SmtpLoopbackDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/smtpclient/quickstart/QuickStartDemo.cpp",
+          "title": "send a transactional email through a real server",
+          "apis": [
+            "SmtpClient",
+            "SmtpException",
+            "Integer",
+            "EmailAddress",
+            "EmailMessage",
+            "Duration"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SMTP_DEMO_FROM",
+            "SRISHTI_SMTP_DEMO_HOST",
+            "SRISHTI_SMTP_DEMO_PASS",
+            "SRISHTI_SMTP_DEMO_PORT",
+            "SRISHTI_SMTP_DEMO_TO",
+            "SRISHTI_SMTP_DEMO_USER"
+          ],
+          "target": "SmtpQuickStartDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "description": "The controls that decide who gets in and how much they may do.",
+      "examples": [
+        {
+          "file": "com/example/smtpclient/security/ImplicitTlsAuthDemo.cpp",
+          "title": "implicit TLS (SMTPS) with authentication",
+          "apis": [
+            "SmtpAuthenticationException",
+            "SmtpClient",
+            "SmtpTlsException",
+            "File",
+            "FileInputStream",
+            "Integer",
+            "EmailAddress",
+            "EmailMessage",
+            "SSLParameters",
+            "Certificate"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SMTP_DEMO_CA_PEM",
+            "SRISHTI_SMTP_DEMO_FROM",
+            "SRISHTI_SMTP_DEMO_HOST",
+            "SRISHTI_SMTP_DEMO_PASS",
+            "SRISHTI_SMTP_DEMO_PORT",
+            "SRISHTI_SMTP_DEMO_TO",
+            "SRISHTI_SMTP_DEMO_USER"
+          ],
+          "target": "SmtpImplicitTlsAuthDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "io",
+    "json",
+    "lang",
+    "mail",
+    "net",
+    "templates",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "packages": [
+    "mail/smtp"
+  ]
+}

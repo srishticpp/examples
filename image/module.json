@@ -1,0 +1,69 @@
+{
+  "module": "image",
+  "namespace": "com::srishticpp::image",
+  "installFeature": "image",
+  "summary": "Immutable images, pixel formats, codecs and transformations",
+  "startHere": "com/example/image/ImageDemo.cpp",
+  "capabilities": [
+    {
+      "name": "image",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/image/ImageDemo.cpp",
+          "title": "decode an image, inspect it, transform it, and encode it back",
+          "apis": [
+            "Color",
+            "Image",
+            "ImageIO",
+            "ImageInfo",
+            "ImageProcessor",
+            "PixelFormat"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ImageDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "barcode",
+      "description": "QR codes, Code 128 and EAN-13: written to images and read back from them, the module's own code throughout.",
+      "examples": [
+        {
+          "file": "com/example/image/barcode/BarcodeDemo.cpp",
+          "title": "write a QR code, a Code 128 and an EAN-13 to PNG files, then find and read each back, one upside down",
+          "apis": [
+            "BarcodeEncoder",
+            "BarcodeMatrix",
+            "BarcodeReader",
+            "BarcodeResult",
+            "QrErrorCorrection"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ImageBarcodeDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "compute",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "image",
+    "image/barcode"
+  ]
+}

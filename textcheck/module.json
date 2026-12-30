@@ -1,0 +1,42 @@
+{
+  "module": "textcheck",
+  "namespace": "com::srishticpp::textcheck",
+  "installFeature": "textcheck",
+  "summary": "Spelling, grammar and suggestions from the system checker",
+  "startHere": "com/example/textcheck/CheckingDemo.cpp",
+  "capabilities": [
+    {
+      "name": "textcheck",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/textcheck/CheckingDemo.cpp",
+          "title": "check a sentence, read the findings, and fall back to a word list where the OS has no checker",
+          "apis": [
+            "DictionaryTextCheckerProvider",
+            "TextChecker",
+            "TextCheckingOptions",
+            "TextCheckingResult",
+            "TextIssue"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TextCheckCheckingDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "packages": [
+    "textcheck"
+  ]
+}

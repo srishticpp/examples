@@ -1,0 +1,60 @@
+{
+  "module": "testingjson",
+  "namespace": "com::srishticpp::testing::json",
+  "installFeature": "testing",
+  "summary": "Structural JSON and JSON-path assertions",
+  "startHere": "com/example/testingjson/JsonTestingExample.cpp",
+  "capabilities": [
+    {
+      "name": "assertions",
+      "description": "Write the assertions themselves.",
+      "examples": [
+        {
+          "file": "com/example/testingjson/JsonTestingExample.cpp",
+          "title": "Compare JSON documents structurally, ignoring member order",
+          "apis": [
+            "JsonAssertions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TestingJsonAssertionsDemo",
+          "supportSources": [
+            "com/example/testingjson/test_TestingJsonExamples.cpp",
+            "com/example/testingjson/test_TestingJsonAdvancedExamples.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/testingjson/test_TestingJsonExamples.cpp",
+          "title": "Assert on objects, arrays, and JSON paths",
+          "apis": [
+            "JsonAssertions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        },
+        {
+          "file": "com/example/testingjson/test_TestingJsonAdvancedExamples.cpp",
+          "title": "Assert on nested documents and report a precise mismatch path",
+          "apis": [
+            "JsonAssertions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "json",
+    "testing"
+  ],
+  "notes": [
+    "Structural comparison is what makes a JSON assertion stable: member order is not part of the contract, so it is not part of the test."
+  ],
+  "packages": [
+    "testing/json"
+  ]
+}

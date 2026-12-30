@@ -1,0 +1,73 @@
+{
+  "module": "util",
+  "namespace": "com::srishticpp::util",
+  "installFeature": "core",
+  "summary": "Properties, resource bundles and general-purpose utilities",
+  "startHere": "com/example/util/Base64Demo.cpp",
+  "capabilities": [
+    {
+      "name": "util",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/util/Base64Demo.cpp",
+          "title": "Base64 binary-to-text encoding",
+          "apis": [
+            "Base64"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UtilBase64Demo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/util/RandomDemo.cpp",
+          "title": "seeded pseudo-random numbers",
+          "apis": [
+            "Random"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UtilRandomDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/util/StringJoinerDemo.cpp",
+          "title": "building delimited strings",
+          "apis": [
+            "StringJoiner"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UtilStringJoinerDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/util/UuidDemo.cpp",
+          "title": "universally unique identifiers",
+          "apis": [
+            "UUID"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UtilUuidDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "lang"
+  ],
+  "packages": [
+    "util"
+  ]
+}

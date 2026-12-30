@@ -1,0 +1,49 @@
+{
+  "module": "postgres",
+  "namespace": "com::srishticpp::sdbc::postgres",
+  "installFeature": "postgres",
+  "summary": "PostgreSQL database driver for SDBC",
+  "startHere": "com/example/postgres/QuickStartDemo.cpp",
+  "capabilities": [
+    {
+      "name": "postgres",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/postgres/QuickStartDemo.cpp",
+          "title": "end-to-end quick start",
+          "apis": [
+            "Connection",
+            "DriverManager",
+            "PreparedStatement",
+            "ResultSet",
+            "Statement",
+            "PostgresDriver"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_POSTGRES_TEST_URL"
+          ],
+          "target": "PostgresQuickStartDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "context",
+    "io",
+    "lang",
+    "sdbc",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "sdbc/postgres"
+  ]
+}

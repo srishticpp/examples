@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The store dashboard's view: filters, four key figures, revenue by day and sales by category, and the latest
+     orders. Every figure follows the controller's model: the key figures and the two charts' data through ${...}
+     bindings (the chart's axis and series bound on their own elements in its slots), and the table through its
+     table model. Every caption is a translation (%key). Its
+     handlers and bindings are the including document's controller's: the window (dashboard.xml) and the tests show
+     the same view over the same controller. -->
+<Column xmlns="https://srishticpp.com/ui/markup/1"
+        xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+        spacing="10">
+   <Row s:id="filters" spacing="8">
+      <Label text="%dash.region" Row.verticalAlignment="CENTER"/>
+      <ComboBox s:id="region" itemType="String" model="${regions}" selectedIndex="${region, twoWay}"
+                accessibleName="%dash.region"/>
+      <Label text="%dash.period" Row.verticalAlignment="CENTER"/>
+      <ComboBox s:id="period" itemType="String" model="${periods}" selectedIndex="${period, twoWay}"
+                accessibleName="%dash.period"/>
+      <Label text="${updated}" secondary="true" Row.grow="1" Row.verticalAlignment="CENTER"/>
+      <Button s:id="addSale" text="%dash.addSale" primary="true" onAction="#addSale"/>
+      <Button s:id="language" text="%dash.language" onAction="#toggleLanguage"/>
+      <Button s:id="theme" text="%dash.theme" onAction="#toggleTheme"/>
+      <Button s:id="reset" text="%dash.reset" onAction="#reset"/>
+   </Row>
+   <Row s:id="figures" spacing="10">
+      <Card s:id="revenueCard" styleClass="figure" title="%dash.revenue" Row.grow="1">
+         <Column spacing="6">
+            <Label s:id="revenueText" styleClass="figure-value" text="${revenueText}"/>
+            <Sparkline s:id="trend" values="${trend}" filled="true" lastPointShown="true" Column.grow="1"/>
+            <Label s:id="revenueDetail" text="${revenueDetail}" secondary="true"/>
+         </Column>
+      </Card>
+      <Card s:id="ordersCard" styleClass="figure" title="%dash.orders" Row.grow="1">
+         <Column spacing="6">
+            <LcdNumber s:id="orderCount" value="${orderCount}" digitCount="5" Column.grow="1"/>
+            <Label s:id="ordersDetail" text="${ordersDetail}" secondary="true"/>
+         </Column>
+      </Card>
+      <Card s:id="conversionCard" styleClass="figure" title="%dash.conversion" Row.grow="1">
+         <Column spacing="6">
+            <Label s:id="conversionValue" styleClass="figure-value" text="${conversionText}"/>
+            <Gauge s:id="conversion" value="${conversion}" minimum="0" maximum="10" style="BAR" unit="%%"
+                   Column.grow="1" Column.verticalAlignment="CENTER"/>
+            <Label s:id="conversionDetail" text="%dash.conversionDetail" secondary="true"/>
+         </Column>
+      </Card>
+      <Card s:id="fulfilmentCard" styleClass="figure" title="%dash.fulfilment" Row.grow="1">
+         <Column spacing="6">
+            <Label s:id="fulfilmentValue" styleClass="figure-value" text="${fulfilmentPercent}"/>
+            <ProgressBar s:id="fulfilment" value="${fulfilment}" minimum="0" maximum="100" Column.grow="1"
+                         Column.verticalAlignment="CENTER"/>
+            <Label s:id="fulfilmentDetail" text="${fulfilmentText}" secondary="true"/>
+         </Column>
+      </Card>
+   </Row>
+   <!-- The charts and the orders share what is left by weight, not by what each asks for: a table asks for every
+        row, and given that it took the charts' room a sale at a time. The table scrolls instead, and the card beside
+        it keeps its third however long the sentence it holds. -->
+   <SplitLayout s:id="body" orientation="VERTICAL" dividerSize="10" Column.grow="1">
+      <Row s:id="charts" spacing="10" SplitLayout.weight="1">
+         <Chart s:id="revenueChart" tooltipEnabled="true" legendVisible="true"
+                Row.grow="2">
+            <Chart.xAxis>
+               <CategoryAxis categories="${bucketLabels}"/>
+            </Chart.xAxis>
+            <Chart.yAxis>
+               <NumericAxis zeroAnchored="true" tickTarget="5"/>
+            </Chart.yAxis>
+            <Chart.series>
+               <BarSeries name="%dash.revenue" values="${trend}" barWidth="0.6"/>
+               <LineSeries name="%dash.target" values="${target}" markersShown="false"/>
+            </Chart.series>
+         </Chart>
+         <PieChart s:id="categories" title="%dash.byCategory" names="${categoryNames}" values="${categoryShares}"
+                   holeRatio="0.55" legendPosition="END" Row.grow="1"/>
+      </Row>
+      <SplitLayout s:id="details" dividerSize="10" SplitLayout.weight="1">
+         <TableView s:id="orders" itemType="String" model="${orders}" selectionUnit="ROW" sortable="true"
+                    alternatingRowsShown="true" defaultRowHeight="30" placeholder="%dash.noOrders"
+                    onSelectionChanged="#orderChosen" SplitLayout.weight="2">
+            <TableView.columns>
+               <TableColumn source="0" title="%dash.order" width="90"/>
+               <TableColumn source="1" title="%dash.customer" minimumWidth="140"/>
+               <TableColumn source="2" title="%dash.total" width="100" alignment="END"/>
+               <TableColumn source="3" title="%dash.status" width="150">
+                  <TableColumn.cellTemplate>
+                     <Row spacing="6">
+                        <Label styleClass="status-mark" text="●" Row.verticalAlignment="CENTER"/>
+                        <Label text="${item}" Row.grow="1" Row.verticalAlignment="CENTER"/>
+                     </Row>
+                  </TableColumn.cellTemplate>
+               </TableColumn>
+            </TableView.columns>
+         </TableView>
+         <Card s:id="selectionCard" title="%dash.selected" SplitLayout.weight="1">
+            <Label s:id="selection" text="${selectionText}" overflow="WRAP"/>
+         </Card>
+      </SplitLayout>
+   </SplitLayout>
+</Column>

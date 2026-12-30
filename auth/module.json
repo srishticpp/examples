@@ -1,0 +1,93 @@
+{
+  "module": "auth",
+  "namespace": "com::srishticpp::auth",
+  "installFeature": "auth",
+  "summary": "Authentication and authorization contracts",
+  "startHere": "com/example/auth/authorization/AuthorizationDemo.cpp",
+  "capabilities": [
+    {
+      "name": "authorization",
+      "description": "Who the caller is, and whether they may do the thing. Needs nothing but the auth module.",
+      "examples": [
+        {
+          "file": "com/example/auth/authorization/AuthorizationDemo.cpp",
+          "title": "decide what an authenticated caller is allowed to do",
+          "apis": [
+            "Authentication",
+            "AuthorizationDecision",
+            "Permission",
+            "PermissionRequirement",
+            "Principal",
+            "Role",
+            "AuthenticationMethod"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AuthAuthorizationDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "postgresdeployment",
+      "description": "Postgresql-authenticated, permission-gated ssh deployment example.",
+      "examples": [
+        {
+          "file": "com/example/auth/postgresdeployment/PostgresDeploymentDemo.cpp",
+          "title": "PostgreSQL-authenticated, permission-gated SSH deployment example",
+          "apis": [
+            "AccountStatusChecker",
+            "AuthenticationContext",
+            "AuthenticationProvider",
+            "AuthenticatorBuilder",
+            "AuthorizationManager",
+            "BadCredentialsException",
+            "BearerTokenCredentials",
+            "PasswordEncoder",
+            "UsernamePasswordCredentials",
+            "HashSet"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_AUTH_PASSWORD",
+            "SRISHTI_AUTH_USERNAME",
+            "SRISHTI_EXTERNAL_ACCESS_TOKEN",
+            "SRISHTI_POSTGRES_TEST_URL",
+            "SRISHTI_SSH_DEMO_COMMAND",
+            "SRISHTI_SSH_DEMO_HOST",
+            "SRISHTI_SSH_DEMO_USER"
+          ],
+          "target": "AuthPostgresDeploymentDemo",
+          "supportSources": [
+            "com/example/auth/postgresdeployment/Argon2PasswordEncoder.cpp",
+            "com/example/auth/postgresdeployment/DeploymentController.cpp",
+            "com/example/auth/postgresdeployment/DeploymentService.cpp",
+            "com/example/auth/postgresdeployment/DigestBearerAuthenticationProvider.cpp",
+            "com/example/auth/postgresdeployment/PostgresPasswordAuthenticationProvider.cpp",
+            "com/example/auth/postgresdeployment/UserAccount.cpp",
+            "com/example/auth/postgresdeployment/UserAccountRepository.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "notes": [
+    "`com/example/auth/authorization/` is in-process and always builds. `com/example/auth/postgresdeployment/` is an application-shaped example that additionally needs the PostgreSQL Client and SSH Client features, and is skipped when they are not installed."
+  ],
+  "packages": [
+    "auth"
+  ]
+}

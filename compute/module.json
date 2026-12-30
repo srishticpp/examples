@@ -1,0 +1,80 @@
+{
+  "module": "compute",
+  "namespace": "com::srishticpp::compute",
+  "installFeature": "compute",
+  "summary": "Typed vectors, matrices, tensors and portable computation",
+  "startHere": "com/example/compute/MatrixDemo.cpp",
+  "capabilities": [
+    {
+      "name": "compute",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/compute/MatrixDemo.cpp",
+          "title": "matrices, multiplication, and transposition",
+          "apis": [
+            "Matrix"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ComputeMatrixDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/compute/ReductionDemo.cpp",
+          "title": "reduce a container to a scalar or along an axis",
+          "apis": [
+            "ReducedDimensions",
+            "Tensor",
+            "Vector"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ComputeReductionDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/compute/TensorDemo.cpp",
+          "title": "n-dimensional tensors, transposition, and broadcasting",
+          "apis": [
+            "Tensor"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ComputeTensorDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/compute/VectorDemo.cpp",
+          "title": "typed vectors and element-wise arithmetic",
+          "apis": [
+            "Vector"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ComputeVectorDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "compute"
+  ]
+}

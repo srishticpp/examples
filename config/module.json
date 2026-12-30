@@ -1,0 +1,108 @@
+{
+  "module": "config",
+  "namespace": "com::srishticpp::config",
+  "installFeature": "config",
+  "summary": "Application configuration and layered settings",
+  "startHere": "com/example/config/EnvPlaceholderDemo.cpp",
+  "capabilities": [
+    {
+      "name": "config",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/config/EnvPlaceholderDemo.cpp",
+          "title": "resolve ${...} placeholders against environment variables",
+          "apis": [
+            "Config",
+            "ConfigBuilder",
+            "JsonConfigSource"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "environment": [
+            "PATH",
+            "SRISHTI_DEMO_PORT"
+          ],
+          "target": "ConfigEnvPlaceholderDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/config/JsonConfigDemo.cpp",
+          "title": "load application configuration from an in-memory JSON source",
+          "apis": [
+            "Config",
+            "ConfigBuilder",
+            "JsonConfigSource"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConfigJsonDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/config/PropertiesDemo.cpp",
+          "title": "load configuration from an in-memory Properties source",
+          "apis": [
+            "Config",
+            "ConfigBuilder",
+            "PropertiesConfigSource",
+            "Properties"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConfigPropertiesDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mapper",
+      "description": "Read configuration into a typed object instead of by dotted path.",
+      "examples": [
+        {
+          "file": "com/example/config/mapper/MapperGuide.cpp",
+          "title": "Bind a configuration tree onto a reflected settings class",
+          "apis": [
+            "Config",
+            "ConfigBuilder",
+            "JsonConfigSource",
+            "PropertiesConfigSource",
+            "XmlConfigSource",
+            "Files",
+            "Properties"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConfigMapperGuide",
+          "supportSources": [
+            "com/example/config/mapper/ApplicationSettings.cpp",
+            "com/example/config/mapper/ApplicationSettings.reflect.cpp",
+            "com/example/config/mapper/DeploymentProfile.reflect.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "json",
+    "lang",
+    "time",
+    "util",
+    "xml"
+  ],
+  "packages": [
+    "config"
+  ]
+}

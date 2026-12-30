@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Tasks application's view: a header with Back and the page's title, the three pages in one stack (only the
+     current one shown), and the bottom navigation, which the detail page hides as a pushed page does. The pages are
+     documents of their own, included through the load's opener, and every string comes from the application's
+     translations (%key) or from the controller (${...}). Its handlers and bindings are the including document's
+     controller's, so the window (main.xml) and the tests' harness show the same view over the same controller. -->
+<Column xmlns="https://srishticpp.com/ui/markup/1"
+        xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+        styleClass="app">
+   <Row styleClass="header" spacing="8" visible="${headerShown}" Column.margin="6 12">
+      <Button s:id="back" text="%mobile.back" visible="${canGoBack}" onAction="#back"
+              Row.verticalAlignment="CENTER"/>
+      <Label s:id="pageTitle" text="${pageTitle}" heading="true" overflow="ELLIPSIS" Row.grow="1"
+             Row.verticalAlignment="CENTER"/>
+   </Row>
+   <Stack Column.grow="1">
+      <s:include s:id="tasks" source="ui/tasks.xml" Stack.margin="12 16 8 16"/>
+      <s:include s:id="detail" source="ui/detail.xml" Stack.margin="12 16 8 16"/>
+      <s:include s:id="settings" source="ui/settings.xml" Stack.margin="12 16 8 16"/>
+   </Stack>
+   <Row s:id="navigation" styleClass="navigation" visible="${showsNavigation}">
+      <Column Row.grow="1">
+         <Button s:id="tasksTab" styleClass="tab" text="%mobile.nav.tasks"
+                 icon="@icon/srishti.format-list-checks" onAction="#showTasks"/>
+         <Separator styleClass="tab-marker" visible="${onTasks}"/>
+      </Column>
+      <Column Row.grow="1">
+         <Button s:id="settingsTab" styleClass="tab" text="%mobile.nav.settings" icon="@icon/srishti.more"
+                 onAction="#showSettings"/>
+         <Separator styleClass="tab-marker" visible="${onSettings}"/>
+      </Column>
+   </Row>
+</Column>

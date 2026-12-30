@@ -1,0 +1,335 @@
+{
+  "module": "collection",
+  "namespace": "com::srishticpp::collection",
+  "installFeature": "core",
+  "summary": "Lists, sets, maps and collection algorithms",
+  "startHere": "com/example/collection/lists/ArrayListDemo.cpp",
+  "capabilities": [
+    {
+      "name": "algorithms",
+      "description": "Rearrange, search and count with the Collections algorithms.",
+      "examples": [
+        {
+          "file": "com/example/collection/algorithms/CollectionsAlgorithmsDemo.cpp",
+          "title": "the Collections algorithms",
+          "apis": [
+            "Collections",
+            "ArrayList",
+            "HashSet",
+            "Random",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionCollectionsAlgorithmsDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iteration",
+      "description": "Traverse and order a collection.",
+      "examples": [
+        {
+          "file": "com/example/collection/iteration/IteratorDemo.cpp",
+          "title": "the uniform Iterator",
+          "apis": [
+            "ArrayList",
+            "Iterator"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionIteratorDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/iteration/SortingDemo.cpp",
+          "title": "sorting a list (Comparable & Comparator)",
+          "apis": [
+            "ArrayList",
+            "Collections",
+            "Comparator",
+            "HashCode",
+            "Integer",
+            "StringBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionSortingDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/collection/iteration/DescendingComparator.cpp"
+          ]
+        },
+        {
+          "file": "com/example/collection/iteration/RemoveWhileIteratingDemo.cpp",
+          "title": "removing and replacing while iterating",
+          "apis": [
+            "ArrayList",
+            "Iterator",
+            "ListIterator",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionRemoveWhileIteratingDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lists",
+      "description": "Ordered, index-addressable sequences.",
+      "examples": [
+        {
+          "file": "com/example/collection/lists/ArrayListDemo.cpp",
+          "title": "ArrayList, a growable sequence",
+          "apis": [
+            "ArrayList"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionArrayListDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/lists/CopyOnWriteArrayListDemo.cpp",
+          "title": "snapshot iteration with CopyOnWriteArrayList",
+          "apis": [
+            "CopyOnWriteArrayList",
+            "Iterator"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionCopyOnWriteArrayListDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/lists/LinkedListDemo.cpp",
+          "title": "LinkedList as a list and a deque",
+          "apis": [
+            "LinkedList"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionLinkedListDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/lists/ImmutableFactoriesDemo.cpp",
+          "title": "List::of, Set::of, Map::of and copyOf",
+          "apis": [
+            "ArrayList",
+            "List",
+            "Set",
+            "Map",
+            "UnmodifiableList",
+            "UnmodifiableSet",
+            "UnmodifiableMap",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionImmutableFactoriesDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "maps",
+      "description": "Key-to-value associations, ordered and concurrent variants included.",
+      "examples": [
+        {
+          "file": "com/example/collection/maps/ConcurrentHashMapDemo.cpp",
+          "title": "ConcurrentHashMap, a thread-safe map",
+          "apis": [
+            "ConcurrentHashMap",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionConcurrentHashMapDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/maps/HashMapDemo.cpp",
+          "title": "HashMap, key -> value lookups",
+          "apis": [
+            "HashMap",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionHashMapDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/maps/LRUMapDemo.cpp",
+          "title": "a fixed-size LRU cache with LRUMap",
+          "apis": [
+            "LRUMap"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionLRUMapDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/maps/LinkedHashMapDemo.cpp",
+          "title": "LinkedHashMap, an insertion-ordered map",
+          "apis": [
+            "LinkedHashMap",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionLinkedHashMapDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/maps/TreeMapDemo.cpp",
+          "title": "TreeMap, a sorted map",
+          "apis": [
+            "TreeMap",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionTreeMapDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/maps/MapComputeDemo.cpp",
+          "title": "computeIfAbsent, merge and getOrDefault",
+          "apis": [
+            "TreeMap",
+            "ArrayList",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionMapComputeDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "queues",
+      "description": "Hand work between producers and consumers.",
+      "examples": [
+        {
+          "file": "com/example/collection/queues/BlockingQueueDemo.cpp",
+          "title": "producer/consumer with a blocking queue",
+          "apis": [
+            "ArrayBlockingQueue",
+            "Atomic",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionBlockingQueueDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/queues/ArrayDequeDemo.cpp",
+          "title": "ArrayDeque as both a stack and a queue",
+          "apis": [
+            "ArrayDeque"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionArrayDequeDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/queues/DequeStackDemo.cpp",
+          "title": "a Deque as a stack and as a queue",
+          "apis": [
+            "ArrayDeque",
+            "Iterator"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionDequeStackDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "sets",
+      "description": "Membership without duplicates.",
+      "examples": [
+        {
+          "file": "com/example/collection/sets/HashSetDemo.cpp",
+          "title": "HashSet, a set of unique elements",
+          "apis": [
+            "HashSet"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionHashSetDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/collection/sets/TreeSetDemo.cpp",
+          "title": "TreeSet, a sorted navigable set",
+          "apis": [
+            "Iterator",
+            "TreeSet"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CollectionTreeSetDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "collection"
+  ]
+}

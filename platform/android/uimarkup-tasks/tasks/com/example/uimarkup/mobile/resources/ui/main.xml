@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Tasks application's window: its controller, its style sheet and its view (app.xml). On a phone the window is
+     the screen, and keeps the view inside the safe area and above the soft keyboard. -->
+<SrishtiWindow xmlns="https://srishticpp.com/ui/markup/1"
+               xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+               xmlns:app="cpp:com::example::uimarkup::mobile"
+               s:controller="app:TasksController"
+               s:stylesheets="@style/ui/mobile.css"
+               title="%mobile.app.title"
+               statusShown="false"
+               titleShown="false"
+               onWindowInsetsChanged="#insetsChanged"
+               onWindowResized="#resized">
+   <s:include s:id="app" source="ui/app.xml"/>
+</SrishtiWindow>

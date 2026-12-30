@@ -1,0 +1,118 @@
+{
+  "module": "mcpclient",
+  "namespace": "com::srishticpp::mcp::client",
+  "installFeature": "mcpclient",
+  "summary": "MCP client for tools, resources and prompts",
+  "startHere": "com/example/mcpclient/ClientHandlersDemo.cpp",
+  "capabilities": [
+    {
+      "name": "mcpclient",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/mcpclient/ClientHandlersDemo.cpp",
+          "title": "serving the server \u2014 roots, sampling, elicitation",
+          "apis": [
+            "McpElicitationCodec",
+            "McpClientBuilder",
+            "McpElicitationHandler",
+            "McpSamplingHandler",
+            "Json",
+            "JsonElement",
+            "JsonObject"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpClientHandlersDemo",
+          "supportSources": [
+            "com/example/mcpclient/AskingServerTransport.cpp",
+            "com/example/mcpclient/DemoElicitationHandler.cpp",
+            "com/example/mcpclient/DemoSamplingHandler.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/mcpclient/ClientLoopDemo.cpp",
+          "title": "the full client lifecycle against an in-memory server",
+          "apis": [
+            "McpClientBuilder",
+            "Json",
+            "JsonArray",
+            "JsonElement",
+            "JsonObject",
+            "McpConstants",
+            "McpInitializeCodec",
+            "McpRequest",
+            "McpResponse",
+            "McpToolCodec"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpClientLoopDemo",
+          "supportSources": [
+            "com/example/mcpclient/ScriptedServerTransport.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/mcpclient/HttpClientDemo.cpp",
+          "title": "talk to a remote server over Streamable HTTP",
+          "apis": [
+            "McpClientBuilder",
+            "StreamableHttpMcpClientTransport"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "McpClientHttpDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/mcpclient/ProcessStdioClientDemo.cpp",
+          "title": "spawn and own a local MCP server process",
+          "apis": [
+            "McpClientBuilder",
+            "ProcessStdioMcpClientTransport"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpClientProcessStdioDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "http",
+    "http3",
+    "httpclient",
+    "io",
+    "json",
+    "lang",
+    "log",
+    "mcp",
+    "net",
+    "nio",
+    "quic",
+    "time",
+    "unicode",
+    "util",
+    "xml"
+  ],
+  "packages": [
+    "mcp/client",
+    "mcp/client/transport",
+    "mcp/client/transport/http",
+    "mcp/client/transport/stdio"
+  ]
+}

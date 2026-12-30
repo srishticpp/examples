@@ -1,0 +1,66 @@
+{
+  "module": "context",
+  "namespace": "com::srishticpp::context",
+  "installFeature": "core",
+  "summary": "Application context, dependency injection and bean lifecycles",
+  "startHere": "com/example/context/BeanLifecycleDemo.cpp",
+  "capabilities": [
+    {
+      "name": "context",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/context/BeanLifecycleDemo.cpp",
+          "title": "initialize and dispose beans with the container",
+          "apis": [
+            "ApplicationContext",
+            "ApplicationContextBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ContextBeanLifecycleDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/context/Connection.cpp",
+            "com/example/context/Connection.reflect.cpp"
+          ]
+        },
+        {
+          "file": "com/example/context/DependencyInjectionDemo.cpp",
+          "title": "let the container construct your object graph",
+          "apis": [
+            "ApplicationContext",
+            "ApplicationContextBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ContextDependencyInjectionDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/context/Repository.cpp",
+            "com/example/context/Repository.reflect.cpp",
+            "com/example/context/Service.cpp",
+            "com/example/context/Service.reflect.cpp"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "notes": [
+    "Bean dependencies are declared in constructors and read through reflection (SR_CLASS/SR_CONSTRUCTOR), so there is no separate wiring file to keep in step."
+  ],
+  "packages": [
+    "context"
+  ]
+}

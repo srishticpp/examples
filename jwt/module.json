@@ -1,0 +1,386 @@
+{
+  "module": "jwt",
+  "namespace": "com::srishticpp::jwt",
+  "installFeature": "jwt",
+  "summary": "JSON Web Token signing, verification and claims",
+  "startHere": "com/example/jwt/signing/Hs256IssueVerifyDemo.cpp",
+  "capabilities": [
+    {
+      "name": "integration",
+      "description": "Wire the module into a surrounding application.",
+      "examples": [
+        {
+          "file": "com/example/jwt/integration/AuthProviderAdapterDemo.cpp",
+          "title": "Authenticate a bearer credential through a JWT-backed AuthenticationProvider",
+          "apis": [
+            "AuthenticationException",
+            "BearerTokenCredentials",
+            "SecretString"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_HMAC_KEY"
+          ],
+          "target": "JwtAuthProviderAdapterDemo",
+          "supportSources": [
+            "com/example/jwt/integration/JwtBearerAuthenticationProvider.cpp",
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/jwt/integration/HttpBearerAuthDemo.cpp",
+          "title": "Wire a JWT-backed provider into an HTTP BearerAuthenticationFilter",
+          "apis": [
+            "AuthenticationException",
+            "AuthenticatorBuilder",
+            "BearerTokenCredentials",
+            "SecretString",
+            "BearerAuthenticationFilter"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_HMAC_KEY"
+          ],
+          "target": "JwtHttpBearerAuthDemo",
+          "supportSources": [
+            "com/example/jwt/integration/JwtBearerAuthenticationProvider.cpp",
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/jwt/integration/TokenConsumerDemo.cpp",
+          "title": "Runnable example for the secure JwtTokenConsumer verification pipeline",
+          "apis": [
+            "FixedJwtClock",
+            "JwtAlgorithm",
+            "JwtAlgorithmPolicy",
+            "JwtClaimValidationException",
+            "JwtClaimsBuilder",
+            "JwtExpiredException",
+            "JwtKeyId",
+            "JwtKeyUse",
+            "JwtParser",
+            "JwtSecretKey"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JwtTokenConsumerDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/jwt/integration/TokenIssuerDemo.cpp",
+          "title": "Runnable example for issuing signed tokens with JwtTokenIssuer",
+          "apis": [
+            "FixedJwtClock",
+            "JwtAlgorithm",
+            "JwtClaimsBuilder",
+            "JwtParser",
+            "JwtSecretKey",
+            "Jwt",
+            "JwtTokenIssuer",
+            "JwtTokenIssuerBuilder",
+            "Exception",
+            "IllegalArgumentException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JwtTokenIssuerDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keys",
+      "description": "Generate, store, and distribute key material.",
+      "examples": [
+        {
+          "file": "com/example/jwt/keys/KeyRotationDemo.cpp",
+          "title": "Verify tokens against a key set holding a current and a retired key",
+          "apis": [
+            "JwtException",
+            "JwtKeyId",
+            "JwtKeySetBuilder",
+            "JwtKeyUse"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_HMAC_KEY_CURRENT",
+            "JWT_EXAMPLE_HMAC_KEY_RETIRED"
+          ],
+          "target": "JwtKeyRotationDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ]
+        },
+        {
+          "file": "com/example/jwt/keys/LocalJwksDemo.cpp",
+          "title": "Verify a signed token against a locally supplied JWKS document",
+          "apis": [
+            "JsonWebKeyParser",
+            "JsonWebKeyProvider",
+            "JwtException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_LOCAL_JWKS",
+            "JWT_EXAMPLE_SIGNED_TOKEN"
+          ],
+          "target": "JwtLocalJwksDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "signing",
+      "description": "Sign and verify with each supported algorithm.",
+      "examples": [
+        {
+          "file": "com/example/jwt/signing/Es256IssueVerifyDemo.cpp",
+          "title": "Issue and verify an ES256 token with an EC key pair from the environment",
+          "apis": [
+            "JwtException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_EC_PRIVATE_PEM",
+            "JWT_EXAMPLE_EC_PUBLIC_PEM"
+          ],
+          "target": "JwtEs256IssueVerifyDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ]
+        },
+        {
+          "file": "com/example/jwt/signing/Hs256IssueVerifyDemo.cpp",
+          "title": "Issue and verify an HS256 token with a shared secret from the environment",
+          "apis": [
+            "JwtException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_HMAC_KEY"
+          ],
+          "target": "JwtHs256IssueVerifyDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ]
+        },
+        {
+          "file": "com/example/jwt/signing/Ps256IssueVerifyDemo.cpp",
+          "title": "Issue and verify a PS256 token with an RSA key pair from the environment",
+          "apis": [
+            "JwtException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_RSA_PRIVATE_PEM",
+            "JWT_EXAMPLE_RSA_PUBLIC_PEM"
+          ],
+          "target": "JwtPs256IssueVerifyDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ]
+        },
+        {
+          "file": "com/example/jwt/signing/Rs256IssueVerifyDemo.cpp",
+          "title": "Issue and verify an RS256 token with an RSA key pair from the environment",
+          "apis": [
+            "JwtException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_RSA_PRIVATE_PEM",
+            "JWT_EXAMPLE_RSA_PUBLIC_PEM"
+          ],
+          "target": "JwtRs256IssueVerifyDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tokens",
+      "description": "Build, parse, and read a token and its claims.",
+      "examples": [
+        {
+          "file": "com/example/jwt/tokens/ClaimsDemo.cpp",
+          "title": "Runnable example for building and reading JwtClaims",
+          "apis": [
+            "JwtClaims",
+            "JwtClaimsBuilder",
+            "Json",
+            "Exception",
+            "IllegalStateException",
+            "Instant"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JwtClaimsDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/jwt/tokens/HeaderDemo.cpp",
+          "title": "Runnable example for building and reading a JwtHeader",
+          "apis": [
+            "JwtAlgorithm",
+            "JwtHeader",
+            "JwtHeaderBuilder",
+            "Exception",
+            "IllegalStateException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JwtHeaderDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/jwt/tokens/ParserDemo.cpp",
+          "title": "Runnable example for strict, verification-free JWT parsing",
+          "apis": [
+            "JwtAlgorithm",
+            "JwtException",
+            "JwtParseOptions",
+            "JwtParser",
+            "JwtSecretKey",
+            "Jwt",
+            "JwtTokenBuilder",
+            "Exception",
+            "IllegalStateException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JwtParserDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/jwt/tokens/TokenDemo.cpp",
+          "title": "Runnable example for the immutable parsed Jwt value object",
+          "apis": [
+            "JwtAlgorithm",
+            "JwtException",
+            "JwtParser",
+            "JwtSecretKey",
+            "Jwt",
+            "JwtTokenBuilder",
+            "Json",
+            "Exception",
+            "IllegalStateException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JwtTokenDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "validation",
+      "description": "Reject a token that is syntactically valid but not acceptable.",
+      "examples": [
+        {
+          "file": "com/example/jwt/validation/ClaimsValidationDemo.cpp",
+          "title": "Require issuer, audience and expiration before trusting a token",
+          "apis": [
+            "JwtException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_HMAC_KEY"
+          ],
+          "target": "JwtClaimsValidationDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ]
+        },
+        {
+          "file": "com/example/jwt/validation/CustomClaimValidatorDemo.cpp",
+          "title": "Add an application-defined claim rule to a JwtValidator",
+          "apis": [
+            "JwtException",
+            "JwtValidationErrorCode",
+            "JwtValidatorBuilder",
+            "Json"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "environment": [
+            "JWT_EXAMPLE_HMAC_KEY"
+          ],
+          "target": "JwtCustomClaimValidatorDemo",
+          "supportSources": [
+            "com/example/jwt/validation/TenantValidator.cpp",
+            "com/example/jwt/support/ExampleSupport.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "crypto",
+    "io",
+    "json",
+    "lang",
+    "time"
+  ],
+  "notes": [
+    "No example embeds key material: every key comes from the environment. An example whose variables are unset says what to set and exits cleanly rather than failing.",
+    "`AuthProviderAdapterDemo` and `HttpBearerAuthDemo` are built only when the `auth` (and, for the second, `httpserver`) features are also installed."
+  ],
+  "packages": [
+    "jwt"
+  ]
+}

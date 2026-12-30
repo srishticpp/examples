@@ -1,0 +1,20 @@
+// One self-contained Android application. Copy this directory anywhere and
+// build it on its own; nothing outside it is referenced except the installed
+// Srishti SDK (see build.gradle for how that is located).
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'srishti-networking'

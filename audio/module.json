@@ -1,0 +1,308 @@
+{
+  "module": "audio",
+  "namespace": "com::srishticpp::audio",
+  "installFeature": "audio",
+  "summary": "Audio formats, codecs, capture, processing and playback",
+  "startHere": "com/example/audio/capabilities/ProbeDemo.cpp",
+  "capabilities": [
+    {
+      "name": "capabilities",
+      "description": "Ask what the platform supports before depending on it.",
+      "examples": [
+        {
+          "file": "com/example/audio/capabilities/DevicesDemo.cpp",
+          "title": "list the output and input endpoints the backend reports",
+          "apis": [
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioDevice"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioDevicesDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/audio/capabilities/ProbeDemo.cpp",
+          "title": "read a file header without decoding the audio",
+          "apis": [
+            "File",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioInfo"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioProbeDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "capture",
+      "description": "Record from an input device.",
+      "examples": [
+        {
+          "file": "com/example/audio/capture/RecordDemo.cpp",
+          "title": "capture a few seconds from the default input to a file",
+          "apis": [
+            "File",
+            "Thread",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioRecorder",
+            "AudioWriteOptions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioRecordDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decode",
+      "description": "Read an encoded stream into frames or samples.",
+      "examples": [
+        {
+          "file": "com/example/audio/decode/ReadDemo.cpp",
+          "title": "decode a file into an immutable Audio value and print its shape",
+          "apis": [
+            "File",
+            "Audio",
+            "AudioIO",
+            "AudioSystem"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioReadDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encode",
+      "description": "Write frames or samples into an encoded stream.",
+      "examples": [
+        {
+          "file": "com/example/audio/encode/WriteDemo.cpp",
+          "title": "synthesize a tone and encode it to a WAV file",
+          "apis": [
+            "File",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioBuilder",
+            "AudioChannelLayout",
+            "AudioWriteOptions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioWriteDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "engine",
+      "description": "Drive the real-time processing graph.",
+      "examples": [
+        {
+          "file": "com/example/audio/engine/EngineDemo.cpp",
+          "title": "build a small node graph and render it offline to a file",
+          "apis": [
+            "File",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioEngine",
+            "AudioChannelLayout",
+            "AudioPlayerNode"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioEngineDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "playback",
+      "description": "Send audio to an output device.",
+      "examples": [
+        {
+          "file": "com/example/audio/playback/PlayDemo.cpp",
+          "title": "decode a whole file and play it through the default device",
+          "apis": [
+            "File",
+            "Thread",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioPlayer",
+            "AudioPlaybackState"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioPlayDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/audio/playback/StreamPlayDemo.cpp",
+          "title": "play a file by streaming from disk (no full decode)",
+          "apis": [
+            "File",
+            "Thread",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioStreamPlayer",
+            "AudioStreamPlayerState"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioStreamPlayDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "processing",
+      "description": "Transform the data: convert, trim, mix, resample, scale.",
+      "examples": [
+        {
+          "file": "com/example/audio/processing/ConvertDemo.cpp",
+          "title": "decode any supported file and re-encode it to FLAC",
+          "apis": [
+            "File",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioFileFormat",
+            "AudioWriteOptions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioConvertDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/audio/processing/MixDemo.cpp",
+          "title": "sum two files into one, each at a chosen gain",
+          "apis": [
+            "File",
+            "Duration",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioMixInput",
+            "AudioProcessor"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioMixDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/audio/processing/ResampleDemo.cpp",
+          "title": "change the sample rate of a file",
+          "apis": [
+            "File",
+            "Integer",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioProcessor",
+            "AudioWriteOptions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioResampleDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/audio/processing/TrimDemo.cpp",
+          "title": "keep a time range of a file and write it back out",
+          "apis": [
+            "File",
+            "Long",
+            "Duration",
+            "Audio",
+            "AudioIO",
+            "AudioSystem",
+            "AudioProcessor"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioTrimDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "provider",
+      "description": "Add a format of the application's own.",
+      "examples": [
+        {
+          "file": "com/example/audio/provider/CustomAudioFormatDemo.cpp",
+          "title": "implementing a provider that reads a sound format of your own",
+          "apis": [
+            "AudioMediaProvider",
+            "AudioMedia",
+            "AudioIO",
+            "AudioDecoder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "AudioCustomFormatDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/audio/provider/ByteSound.cpp",
+            "com/example/audio/provider/ByteSoundProvider.cpp"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "audio",
+    "audio/spi"
+  ]
+}

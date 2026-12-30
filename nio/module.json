@@ -1,0 +1,48 @@
+{
+  "module": "nio",
+  "namespace": "com::srishticpp::nio",
+  "installFeature": "core",
+  "summary": "File and socket channels",
+  "startHere": "com/example/nio/FileChannelDemo.cpp",
+  "capabilities": [
+    {
+      "name": "nio",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/nio/FileChannelDemo.cpp",
+          "title": "read and write a file through a channel",
+          "apis": [
+            "ByteBuffer",
+            "FileChannel",
+            "File"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "NioFileChannelDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "io",
+    "lang",
+    "net",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "notes": [
+    "The buffer classes (ByteBuffer and friends) are owned and linked by the `io` module even though they live in the nio namespace, so their examples are under [`io`](../io/). `nio` owns the channels."
+  ],
+  "packages": [
+    "nio",
+    "nio/channels"
+  ]
+}

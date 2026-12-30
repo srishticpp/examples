@@ -1,0 +1,63 @@
+{
+  "module": "validate",
+  "namespace": "com::srishticpp::validate",
+  "installFeature": "validate",
+  "summary": "Stateless value and syntax validation",
+  "startHere": "com/example/validate/identity/IdentityValidationDemo.cpp",
+  "capabilities": [
+    {
+      "name": "identity",
+      "description": "Check that an email address or URL is well formed.",
+      "examples": [
+        {
+          "file": "com/example/validate/identity/IdentityValidationDemo.cpp",
+          "title": "check identity and URL syntax without external I/O",
+          "apis": [
+            "EmailValidator",
+            "UrlValidator"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ValidateIdentityDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "structured",
+      "description": "Validate JSON, XML, and path syntax.",
+      "examples": [
+        {
+          "file": "com/example/validate/structured/StructuredDataValidationDemo.cpp",
+          "title": "check untrusted structured text before deeper processing",
+          "apis": [
+            "JsonValidator",
+            "PathValidator",
+            "XmlValidator"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ValidateStructuredDataDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "json",
+    "lang",
+    "time",
+    "unicode"
+  ],
+  "notes": [
+    "The checks do not contact DNS, open files, authenticate users, or verify that an external resource exists. Follow a successful syntax check with the domain-specific checks your trust boundary requires."
+  ],
+  "packages": [
+    "validate",
+    "validate/constraint"
+  ]
+}

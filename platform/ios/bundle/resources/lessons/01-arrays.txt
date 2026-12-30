@@ -1,0 +1,1 @@
+Arrays have a fixed length; ArrayList grows.

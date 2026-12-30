@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A view with an application control and controller. The SDK's srishti-markup knows neither (it refuses the
+     app: tag); MeterValidator, which registers both, checks the view completely. -->
+<Column xmlns="https://srishticpp.com/ui/markup/1"
+        xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+        xmlns:app="cpp:com::example::uimarkup::validator"
+        s:controller="app:MeterController">
+   <Label text="Signal" heading="true"/>
+   <app:LevelMeter s:id="meter" segments="10" level="4"/>
+   <Button text="Raise" onAction="#raise"/>
+</Column>

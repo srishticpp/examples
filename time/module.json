@@ -1,0 +1,77 @@
+{
+  "module": "time",
+  "namespace": "com::srishticpp::time",
+  "installFeature": "core",
+  "summary": "Dates, times, durations, time zones and formatting",
+  "startHere": "com/example/time/InstantDemo.cpp",
+  "capabilities": [
+    {
+      "name": "time",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/time/DurationDemo.cpp",
+          "title": "amounts of elapsed time",
+          "apis": [
+            "Duration"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TimeDurationDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/time/InstantDemo.cpp",
+          "title": "instants on the UTC timeline",
+          "apis": [
+            "Duration",
+            "Instant"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TimeInstantDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/time/SimpleDateFormatDemo.cpp",
+          "title": "pattern-based date formatting and parsing",
+          "apis": [
+            "Date",
+            "SimpleDateFormat",
+            "TimeZone"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TimeSimpleDateFormatDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/time/StopwatchDemo.cpp",
+          "title": "measuring elapsed monotonic time",
+          "apis": [
+            "Stopwatch"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TimeStopwatchDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "lang",
+    "unicode"
+  ],
+  "packages": [
+    "time"
+  ]
+}

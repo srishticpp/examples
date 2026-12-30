@@ -1,0 +1,9 @@
+{
+  "roles": [
+    { "name": "admin" }
+  ],
+  "rules": [
+    { "pattern": "/metrics", "requireRoles": ["admin"] },
+    { "pattern": "/config", "requireRoles": ["admin"] }
+  ]
+}

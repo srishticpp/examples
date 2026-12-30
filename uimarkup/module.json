@@ -1,0 +1,325 @@
+{
+  "module": "uimarkup",
+  "namespace": "com::srishticpp::ui::markup",
+  "installFeature": "ui",
+  "summary": "Declarative UI markup registry and attribute binding",
+  "startHere": "com/example/uimarkup/registry/MarkupRegistryDemo.cpp",
+  "capabilities": [
+    {
+      "name": "registry",
+      "description": "Use built-in tags directly and register application components. Attributes are converted before any setter runs.",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/registry/MarkupRegistryDemo.cpp",
+          "title": "look up a framework tag, register an application tag and apply attributes to each",
+          "apis": [
+            "MarkupRegistry",
+            "UiTagType",
+            "UiComponentType",
+            "UiAttribute",
+            "AttributeApplier",
+            "MarkupNamespaces"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiMarkupRegistryDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/uimarkup/registry/Rating.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "hello",
+      "description": "Getting Started with Declarative UI: a window loaded from a document beside the program, with its controller.",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/hello/HelloMarkup.cpp",
+          "title": "load a greeting window from ui/main.xml through a confined opener and answer its button",
+          "apis": [
+            "MarkupLoader",
+            "MarkupLoadOptions",
+            "MarkupException",
+            "LoadedUi",
+            "MarkupRegistry",
+            "ConfinedDirectory"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "UiMarkupHello",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/hello/GreeterController.cpp"
+          ],
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/uimarkup/hello/GreeterController.cpp",
+            "com/example/uimarkup/hello/GreeterController.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "loader",
+      "description": "Load a window from markup with its controller: handlers, injections, the initializer, and show().",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/loader/MarkupPlayground.cpp",
+          "title": "load a SrishtiWindow from markup and press its buttons into the controller's event log",
+          "apis": [
+            "MarkupLoader",
+            "MarkupLoadOptions",
+            "LoadedUi",
+            "MarkupRegistry"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "UiMarkupPlayground",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/loader/PlaygroundWindow.cpp",
+            "com/example/uimarkup/loader/PlaygroundController.cpp"
+          ],
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/uimarkup/loader/PlaygroundWindow.cpp",
+            "com/example/uimarkup/loader/PlaygroundController.cpp",
+            "com/example/uimarkup/loader/PlaygroundController.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bindings",
+      "description": "Bind component properties to controller properties from markup: one-way and two-way, binding converters, a path through a model, and a read-only source.",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/bindings/BindingsPlayground.cpp",
+          "title": "bind a field, a slider, check boxes and labels to a controller's properties and watch them follow",
+          "apis": [
+            "MarkupLoader",
+            "MarkupBindings",
+            "LoadedUi",
+            "MarkupRegistry"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "UiMarkupBindings",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/bindings/BindingsWindow.cpp",
+            "com/example/uimarkup/bindings/BindingsController.cpp",
+            "com/example/uimarkup/bindings/Customer.cpp"
+          ],
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/uimarkup/bindings/BindingsWindow.cpp",
+            "com/example/uimarkup/bindings/BindingsController.cpp",
+            "com/example/uimarkup/bindings/Customer.cpp",
+            "com/example/uimarkup/bindings/BindingsController.reflect.cpp",
+            "com/example/uimarkup/bindings/Customer.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "login",
+      "description": "A complete application: a login window in markup with a C++ controller. Shows two-way model binding, declarative validation (validators declared in the document, judged as typed and at commit) with error display, a busy state, Enter and Escape handling, localization through %key strings in three languages (Arabic mirrors the window), resources read only through the load's opener, a style sheet for light and dark, and event handling.",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/login/LoginApp.cpp",
+          "title": "sign in through a validated, localized form whose controller asks a fake authenticator and shows a busy state",
+          "apis": [
+            "MarkupLoader",
+            "MarkupLoadOptions",
+            "LoadedUi",
+            "MarkupRegistry",
+            "ConfinedDirectory",
+            "UiStrings",
+            "ResourceBundle"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "UiMarkupLogin",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/login/LoginWindow.cpp",
+            "com/example/uimarkup/login/LoginController.cpp",
+            "com/example/uimarkup/login/FakeAuthenticator.cpp"
+          ],
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/uimarkup/login/LoginWindow.cpp",
+            "com/example/uimarkup/login/LoginController.cpp",
+            "com/example/uimarkup/login/FakeAuthenticator.cpp",
+            "com/example/uimarkup/login/LoginController.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "customers",
+      "description": "A complete application: customer management in markup with a C++ controller and model. Shows model binding (a TableView over the application's own table model), cell templates bound to each row's record, a search through a SortFilterTableModel proxy, navigation between a list page and a detail page, a detail form bound two ways and validated, adding, editing and deleting as UndoStack steps, commands shared by a menu bar, a tool bar and buttons, styling, localization in three languages, and a right-to-left layout.",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/customers/CustomersApp.cpp",
+          "title": "browse, search, add, edit and delete customers, with undo, in a table of cell templates and a validated form",
+          "apis": [
+            "MarkupLoader",
+            "MarkupLoadOptions",
+            "LoadedUi",
+            "MarkupRegistry",
+            "MarkupBindings",
+            "TableView",
+            "SortFilterTableModel",
+            "AbstractTableModel",
+            "UndoStack",
+            "Command",
+            "UiStrings"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "UiMarkupCustomers",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/customers/CustomersWindow.cpp",
+            "com/example/uimarkup/customers/CustomersController.cpp",
+            "com/example/uimarkup/customers/CustomerDirectory.cpp",
+            "com/example/uimarkup/customers/CustomerChange.cpp",
+            "com/example/uimarkup/customers/Customer.cpp"
+          ],
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/uimarkup/customers/CustomersWindow.cpp",
+            "com/example/uimarkup/customers/CustomersController.cpp",
+            "com/example/uimarkup/customers/CustomerDirectory.cpp",
+            "com/example/uimarkup/customers/CustomerChange.cpp",
+            "com/example/uimarkup/customers/Customer.cpp",
+            "com/example/uimarkup/customers/CustomersController.reflect.cpp",
+            "com/example/uimarkup/customers/Customer.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "validator",
+      "description": "Build an application's own offline markup validator over its components and controllers, with the SDK's command line, protocol and confinement.",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/validator/MeterValidator.cpp",
+          "title": "validate a view with an application control and controller completely, as srishti-markup cannot",
+          "apis": [
+            "MarkupTool",
+            "MarkupRegistry",
+            "ConfinedDirectory",
+            "MarkupLoadOptions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiMarkupMeterValidator",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/validator/MeterController.cpp"
+          ],
+          "supportSources": [
+            "com/example/uimarkup/validator/MeterController.cpp",
+            "com/example/uimarkup/validator/LevelMeter.reflect.cpp",
+            "com/example/uimarkup/validator/MeterController.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mobile",
+      "description": "Tasks, a complete mobile application in markup with a C++ controller, which runs unchanged on a desktop, iOS and Android. It shows model binding (a list model, two-way fields bound to a draft), item templates (each task's row), validation (the title and notes checked as they are typed, Save enabled only while they pass), navigation (a page pushed over a bottom bar, popped by Back and by Android's Back), localization (%key and UiStrings, English and Arabic, which turns the layout right to left), resource management (includes, a style sheet and translations read only through the load's opener, compiled in), styling (one style sheet of theme tokens for light and dark) and event handling (handlers, the window's insets and resize, its close request).",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/mobile/TasksMobile.cpp",
+          "title": "a task list, its detail page and settings, written in markup over a controller, for a phone and a desktop",
+          "apis": [
+            "MarkupLoader",
+            "MarkupLoadOptions",
+            "LoadedUi",
+            "MarkupRegistry",
+            "UiStrings",
+            "ResourceBundle",
+            "ThemeManager"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "UiMarkupTasksMobile",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/mobile/MobileResources.cpp",
+            "com/example/uimarkup/mobile/Task.cpp",
+            "com/example/uimarkup/mobile/TasksApp.cpp",
+            "com/example/uimarkup/mobile/TasksController.cpp"
+          ],
+          "macosBundle": true
+        }
+      ]
+    },
+    {
+      "name": "dashboard",
+      "description": "A store dashboard in markup over a C++ controller. It shows model binding (four key figures -- a sparkline, a counter, a gauge and a progress bar -- bound to the controller, the filters bound both ways), item and cell templates (the orders table's status column), styling (one style sheet of theme tokens for light, dark and high contrast), event handling (recording a sale, choosing an order, the filters redrawing every figure) and localization (%key captions and translated choices in English and French). The two charts are bound the same way: the revenue chart's days, bars and target line on the axis and series in its slots, and the category pie's names and shares. The charts and the orders share the window by weight (`SplitLayout`), so a growing table scrolls rather than taking the charts' room; a recorded sale is one inserted row, so the chosen order stays chosen; and the window has a least size at which everything still fits in either language. The document, style sheet and translations are files beside the program, read only through one opener confined to their directory.",
+      "examples": [
+        {
+          "file": "com/example/uimarkup/dashboard/StoreDashboard.cpp",
+          "title": "filters, key figures, revenue and category charts and an orders table, all following one model",
+          "apis": [
+            "MarkupLoader",
+            "MarkupLoadOptions",
+            "LoadedUi",
+            "MarkupRegistry",
+            "ConfinedDirectory",
+            "UiStrings",
+            "ResourceBundle"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "UiMarkupStoreDashboard",
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/uimarkup/dashboard/DashboardController.cpp",
+            "com/example/uimarkup/dashboard/DashboardWindow.cpp",
+            "com/example/uimarkup/dashboard/SalesFigures.cpp"
+          ],
+          "macosBundle": true
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "ui",
+    "testingui"
+  ],
+  "packages": [
+    "ui/markup"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "module": "web",
+  "namespace": "com::srishticpp::web",
+  "installFeature": "web",
+  "summary": "Request, response and handler contracts for applications",
+  "startHere": "com/example/web/HelloWebDemo.cpp",
+  "capabilities": [
+    {
+      "name": "web",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/web/WebApplicationFeaturesDemo.cpp",
+          "title": "explicit binding, validation, JSON, security, and extensions",
+          "apis": [
+            "ResponseEntity",
+            "WebResponseBuilder",
+            "WebApplication",
+            "BindingContext",
+            "ValidatedRequestBinder",
+            "HandlerInterceptor",
+            "JsonMessageWriter",
+            "JsonRequestBinder",
+            "ResponseEntityConverter",
+            "ExceptionMapperRegistry"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "WebApplicationFeaturesDemo",
+          "supportSources": [
+            "com/example/web/CreateUserRequest.cpp",
+            "com/example/web/CreateUserJsonAdapter.cpp",
+            "com/example/web/CreateUserJsonWriter.cpp",
+            "com/example/web/CreateUserValidator.cpp",
+            "com/example/web/UserController.cpp",
+            "com/example/web/DemoFailure.cpp",
+            "com/example/web/FailureHandler.cpp",
+            "com/example/web/DemoFailureMapper.cpp",
+            "com/example/web/MethodAuditFilter.cpp",
+            "com/example/web/CompletionAuditInterceptor.cpp",
+            "com/example/web/AnonymousResolver.cpp",
+            "com/example/web/AdminHandler.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/web/WebAsyncStreamingDemo.cpp",
+          "title": "Future-based handling and incremental file responses",
+          "apis": [
+            "StreamingBody",
+            "WebResponseBuilder",
+            "WebApplication",
+            "BlockingAsyncWebHandlerAdapter",
+            "RouteRegistry",
+            "CompletableFuture",
+            "File",
+            "FileInputStream",
+            "Files",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "WebAsyncStreamingDemo",
+          "supportSources": [
+            "com/example/web/CompletedAsyncHandler.cpp",
+            "com/example/web/FileStreamingBody.cpp",
+            "com/example/web/FileDownloadHandler.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/web/HelloWebDemo.cpp",
+          "title": "register a typed controller route over the production server",
+          "apis": [
+            "WebRequest",
+            "WebResponseBuilder",
+            "WebApplication",
+            "RouteRegistry",
+            "Charset",
+            "HttpServer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "WebHelloDemo",
+          "supportSources": [
+            "com/example/web/HelloController.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "auth",
+    "collection",
+    "concurrent",
+    "http",
+    "httpserver",
+    "io",
+    "json",
+    "lang",
+    "net",
+    "observability",
+    "time",
+    "unicode",
+    "validate"
+  ],
+  "packages": [
+    "web",
+    "web/application",
+    "web/binding",
+    "web/controller",
+    "web/conversion",
+    "web/exception",
+    "web/filter",
+    "web/integration",
+    "web/routing",
+    "web/security"
+  ]
+}

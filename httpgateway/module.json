@@ -1,0 +1,220 @@
+{
+  "module": "httpgateway",
+  "namespace": "com::srishticpp::http::gateway",
+  "installFeature": "httpgateway",
+  "summary": "Reverse proxy, routing and load balancing for HTTP",
+  "startHere": "com/example/httpgateway/basic/HelloDemo.cpp",
+  "capabilities": [
+    {
+      "name": "basic",
+      "description": "The smallest program that works. Read this first.",
+      "examples": [
+        {
+          "file": "com/example/httpgateway/basic/HelloDemo.cpp",
+          "title": "The smallest gateway that answers: one site, one fixed response",
+          "apis": [
+            "FixedResponse",
+            "HttpGateway",
+            "GatewayRoute",
+            "GatewayRouteBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpGatewayHelloDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "configuration",
+      "description": "Shape behaviour through builder options rather than code.",
+      "examples": [
+        {
+          "file": "com/example/httpgateway/configuration/ConfigFileDemo.cpp",
+          "title": "Running a gateway from a JSON file, and reloading it without dropping a request",
+          "apis": [
+            "GatewayConfigurationException",
+            "HttpGateway",
+            "GatewayConfigLoader",
+            "File",
+            "Thread"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpGatewayConfigFileDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "operations",
+      "description": "Run it in production: health, metrics, draining, limits.",
+      "examples": [
+        {
+          "file": "com/example/httpgateway/operations/HealthAndDrainDemo.cpp",
+          "title": "Watching instance health and taking one out of service without dropping a request",
+          "apis": [
+            "FixedResponse",
+            "HttpGateway",
+            "HealthCheck",
+            "TargetHealth",
+            "GatewayRoute",
+            "GatewayRouteBuilder",
+            "Upstream",
+            "UpstreamBuilder",
+            "UpstreamTarget",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpGatewayHealthAndDrainDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/httpgateway/operations/ObservabilityDemo.cpp",
+          "title": "Reading a gateway's own metrics, and turning its access log on",
+          "apis": [
+            "FixedResponse",
+            "HttpGateway",
+            "AccessLogPolicy",
+            "GatewayRoute",
+            "GatewayRouteBuilder",
+            "Thread",
+            "MeterId",
+            "MeterRegistry"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpGatewayObservabilityDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "proxy",
+      "description": "Forward requests to backends, with balancing and health checks.",
+      "examples": [
+        {
+          "file": "com/example/httpgateway/proxy/ReverseProxyDemo.cpp",
+          "title": "Forwarding to an application, load balanced across two instances",
+          "apis": [
+            "FixedResponse",
+            "HttpGateway",
+            "HealthCheck",
+            "LoadBalancingPolicy",
+            "ProxyRetryPolicy",
+            "ProxyTimeoutPolicy",
+            "GatewayRoute",
+            "GatewayRouteBuilder",
+            "Upstream",
+            "UpstreamBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpGatewayReverseProxyDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "staticsite",
+      "description": "Serve a directory of files, with single-page fallback.",
+      "examples": [
+        {
+          "file": "com/example/httpgateway/staticsite/StaticSiteDemo.cpp",
+          "title": "Serving a website's files, with a single-page fallback and a protected area",
+          "apis": [
+            "FixedResponse",
+            "HttpGateway",
+            "GatewayRoute",
+            "GatewayRouteBuilder",
+            "StaticResourcePolicy",
+            "File"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpGatewayStaticSiteDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "virtualhosts",
+      "description": "Select a site by the Host header.",
+      "examples": [
+        {
+          "file": "com/example/httpgateway/virtualhosts/VirtualHostsDemo.cpp",
+          "title": "Two sites on one port, selected by the Host header",
+          "apis": [
+            "FixedResponse",
+            "HttpGateway",
+            "UnknownHostOptions",
+            "VirtualHost",
+            "VirtualHostBuilder",
+            "GatewayRoute",
+            "GatewayRouteBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpGatewayVirtualHostsDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "auth",
+    "collection",
+    "concurrent",
+    "config",
+    "context",
+    "crypto",
+    "http",
+    "http3",
+    "httpclient",
+    "httpserver",
+    "io",
+    "json",
+    "lang",
+    "log",
+    "net",
+    "nio",
+    "observability",
+    "quic",
+    "resilience",
+    "templates",
+    "time",
+    "unicode",
+    "util",
+    "ws",
+    "wsclient",
+    "xml"
+  ],
+  "packages": [
+    "http/gateway",
+    "http/gateway/config",
+    "http/gateway/health",
+    "http/gateway/host",
+    "http/gateway/loadbalancer",
+    "http/gateway/observability",
+    "http/gateway/proxy",
+    "http/gateway/route",
+    "http/gateway/staticresource",
+    "http/gateway/tls",
+    "http/gateway/upstream"
+  ]
+}

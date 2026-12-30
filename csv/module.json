@@ -1,0 +1,42 @@
+{
+  "module": "csv",
+  "namespace": "com::srishticpp::csv",
+  "installFeature": "csv",
+  "summary": "Streaming CSV parsing and printing",
+  "startHere": "com/example/csv/StreamingDemo.cpp",
+  "capabilities": [
+    {
+      "name": "csv",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/csv/StreamingDemo.cpp",
+          "title": "parse named columns and print a new RFC 4180 document",
+          "apis": [
+            "CsvFormat",
+            "CsvParser",
+            "CsvPrinter",
+            "StringWriter"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CsvStreamingDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "csv"
+  ]
+}

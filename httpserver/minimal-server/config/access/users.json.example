@@ -1,0 +1,11 @@
+{
+  "realm": "minimal-server admin",
+  "users": [
+    {
+      "username": "admin",
+      "passwordHash": "REPLACE-WITH-YOUR-OWN-ARGON2ID-PHC-HASH",
+      "roles": ["admin"],
+      "enabled": true
+    }
+  ]
+}

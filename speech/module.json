@@ -1,0 +1,55 @@
+{
+  "module": "speech",
+  "namespace": "com::srishticpp::speech",
+  "installFeature": "speech",
+  "summary": "Text to speech and speech recognition",
+  "startHere": "com/example/speech/SpeakDemo.cpp",
+  "capabilities": [
+    {
+      "name": "speech",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/speech/SpeakDemo.cpp",
+          "title": "read a sentence aloud from a console program -- no window, no event loop -- and wait for the report",
+          "apis": [
+            "SpeechSynthesizer",
+            "Voice",
+            "SpeechState"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SpeechSpeakDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/speech/DictateDemo.cpp",
+          "title": "listen for one sentence at the microphone, printing the recognizer's guesses and then what it heard",
+          "apis": [
+            "SpeechRecognizer",
+            "RecognitionState",
+            "RecognitionError"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "SpeechDictateDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "speech"
+  ]
+}

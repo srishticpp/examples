@@ -1,0 +1,72 @@
+{
+  "module": "observability",
+  "namespace": "com::srishticpp::observability",
+  "installFeature": "observability",
+  "summary": "Metrics, tracing, health and exporters",
+  "startHere": "com/example/observability/HealthDemo.cpp",
+  "capabilities": [
+    {
+      "name": "observability",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/observability/HealthDemo.cpp",
+          "title": "report whether the application is healthy",
+          "apis": [
+            "Health",
+            "HealthIndicator",
+            "HealthRegistry"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ObservabilityHealthDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/observability/DatabaseIndicator.cpp",
+            "com/example/observability/PaymentGatewayIndicator.cpp"
+          ]
+        },
+        {
+          "file": "com/example/observability/MetricsDemo.cpp",
+          "title": "count, gauge, and time what your application does",
+          "apis": [
+            "Counter",
+            "Gauge",
+            "MeterRegistry",
+            "Tag",
+            "Tags",
+            "Timer",
+            "Duration"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ObservabilityMetricsDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "notes": [
+    "In-process and deterministic: no collector, no agent, no network."
+  ],
+  "packages": [
+    "observability",
+    "observability/context",
+    "observability/exporter",
+    "observability/health",
+    "observability/integration",
+    "observability/metrics",
+    "observability/tracing"
+  ]
+}

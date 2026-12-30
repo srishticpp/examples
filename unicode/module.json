@@ -1,0 +1,147 @@
+{
+  "module": "unicode",
+  "namespace": "com::srishticpp::unicode",
+  "installFeature": "unicode",
+  "summary": "Unicode text processing, locales and internationalization",
+  "startHere": "com/example/unicode/BreakIteratorDemo.cpp",
+  "capabilities": [
+    {
+      "name": "unicode",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/unicode/BreakIteratorDemo.cpp",
+          "title": "text segmentation with BreakIterator",
+          "apis": [
+            "BreakIterator",
+            "BoundaryKind"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UnicodeBreakIteratorDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/unicode/CaseMapDemo.cpp",
+          "title": "case mapping (toUpper / toLower / toTitle)",
+          "apis": [
+            "CaseMapper"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UnicodeCaseMapDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/unicode/CollatorDemo.cpp",
+          "title": "locale-aware ordering with Collator",
+          "apis": [
+            "Collator"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UnicodeCollatorDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/unicode/NormalizeDemo.cpp",
+          "title": "normalization (NFC / NFD)",
+          "apis": [
+            "Normalizer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UnicodeNormalizeDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/unicode/UnicodeNumberDemo.cpp",
+          "title": "parsing and printing numbers in any decimal digit set with UnicodeNumber",
+          "apis": [
+            "UnicodeNumber",
+            "BigInteger",
+            "BigDecimal",
+            "MathContext"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UnicodeNumberDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "lang"
+  ],
+  "packages": [
+    "unicode",
+    "unicode/bidi",
+    "unicode/bidi/conformance",
+    "unicode/bidi/runtime",
+    "unicode/boundary",
+    "unicode/boundary/grapheme",
+    "unicode/boundary/info",
+    "unicode/boundary/runtime",
+    "unicode/boundary/sentence",
+    "unicode/boundary/word",
+    "unicode/cldr",
+    "unicode/cldr/diagnostic",
+    "unicode/cldr/diagnostic/capability",
+    "unicode/cldr/diagnostic/completeness",
+    "unicode/cldr/diagnostic/gap",
+    "unicode/cldr/runtime",
+    "unicode/codepoint",
+    "unicode/codepoint/info",
+    "unicode/collation",
+    "unicode/collation/diagnostic",
+    "unicode/collation/info",
+    "unicode/collation/parity",
+    "unicode/emoji",
+    "unicode/emoji/info",
+    "unicode/encoding",
+    "unicode/encoding/info",
+    "unicode/encoding/runtime",
+    "unicode/idn",
+    "unicode/layout",
+    "unicode/locale",
+    "unicode/locale/info",
+    "unicode/normalization",
+    "unicode/normalization/info",
+    "unicode/normalization/runtime",
+    "unicode/regex",
+    "unicode/regex/info",
+    "unicode/security",
+    "unicode/security/conformance",
+    "unicode/security/diagnostic",
+    "unicode/security/harness",
+    "unicode/security/identifier",
+    "unicode/security/policy",
+    "unicode/security/profile",
+    "unicode/text",
+    "unicode/text/font",
+    "unicode/text/info",
+    "unicode/text/render",
+    "unicode/text/shaping",
+    "unicode/text/transform",
+    "unicode/text/transform/info",
+    "unicode/text/transform/registry",
+    "unicode/text/transform/rule",
+    "unicode/text/transform/runtime",
+    "unicode/text/variant",
+    "unicode/ucd",
+    "unicode/ucd/conformance",
+    "unicode/ucd/info",
+    "unicode/ucd/runtime"
+  ]
+}

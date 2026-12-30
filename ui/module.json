@@ -1,0 +1,2739 @@
+{
+  "module": "ui",
+  "namespace": "com::srishticpp::ui",
+  "installFeature": "ui",
+  "summary": "Windows, controls, graphics, layout and printing",
+  "startHere": "com/example/ui/windows/HelloWindowDemo.cpp",
+  "capabilities": [
+    {
+      "name": "controls",
+      "description": "Buttons, fields, lists, and the rest of the widget set.",
+      "examples": [
+        {
+          "file": "com/example/ui/controls/ControlsDemo.cpp",
+          "title": "every standard control, and what each one reports",
+          "apis": [
+            "Button",
+            "ToggleButton",
+            "CheckBox",
+            "RadioButton",
+            "RadioGroup",
+            "Switch",
+            "TextField",
+            "PasswordField",
+            "TextArea",
+            "SearchField",
+            "NumericField",
+            "ComboBox",
+            "ListView",
+            "Slider",
+            "ProgressBar",
+            "Spinner",
+            "FormLayout",
+            "ScrollView",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiControlsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/controls/ControlsParts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/CalendarDemo.cpp",
+          "title": "every way to ask a reader for a date, on one screen",
+          "apis": [
+            "CalendarView",
+            "DateTimePicker",
+            "SrishtiWindow",
+            "Date",
+            "SimpleDateFormat",
+            "Button",
+            "Label",
+            "Column",
+            "Row"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiCalendarDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/SmallControlsDemo.cpp",
+          "title": "the small controls: switch, search field, numeric field, spinner, empty state",
+          "apis": [
+            "Switch",
+            "SearchField",
+            "NumericField",
+            "Spinner",
+            "EmptyState",
+            "FormLayout",
+            "ListView",
+            "StringListModel",
+            "SrishtiWindow",
+            "EventQueue"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSmallControlsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/controls/SmallControlsParts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/CopyButtonDemo.cpp",
+          "title": "a copy that says it happened: fixed text, text read at the press, and a label",
+          "apis": [
+            "CopyButton",
+            "TextField",
+            "Label",
+            "Duration",
+            "EventType"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiCopyButtonDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/TableColumnsDemo.cpp",
+          "title": "sorting, column widths, and editing a cell, over one table",
+          "apis": [
+            "TableView",
+            "TableColumn",
+            "TableStatus",
+            "TableCellKind",
+            "TableModel",
+            "Toast",
+            "Switch",
+            "SrishtiWindow",
+            "Button",
+            "Label",
+            "Application"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiTableColumnsDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/controls/ModuleModel.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/BreadcrumbDemo.cpp",
+          "title": "a trail of places, and the way back up it",
+          "apis": [
+            "Breadcrumb",
+            "ListView",
+            "StringListModel",
+            "EmptyState",
+            "SrishtiWindow",
+            "Column",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiBreadcrumbDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/controls/BreadcrumbParts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/BannerChipDemo.cpp",
+          "title": "a message that stays, and the tokens a filter is made of",
+          "apis": [
+            "Banner",
+            "Chip",
+            "MessageType",
+            "SearchField",
+            "SrishtiWindow",
+            "Button",
+            "Row",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiBannerChipDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/controls/BannerChipParts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/SplitButtonDemo.cpp",
+          "title": "the usual action, and the others behind a chevron",
+          "apis": [
+            "SplitButton",
+            "Menu",
+            "MenuItem",
+            "Command",
+            "SrishtiWindow",
+            "Row",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSplitButtonDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/RangeSliderDemo.cpp",
+          "title": "a range slider choosing a band between two thumbs, with a gap kept between them",
+          "apis": [
+            "RangeSlider",
+            "Label",
+            "Column"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRangeSliderDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/NavigationDemo.cpp",
+          "title": "a navigation rail beside the page, and a drawer that slides over it or opens beside it",
+          "apis": [
+            "NavigationRail",
+            "Drawer",
+            "Switch",
+            "IconRegistry"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiNavigationDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/SwipeViewDemo.cpp",
+          "title": "an onboarding flow: pages that swipe, dots that follow them, and buttons that turn them from code",
+          "apis": [
+            "SwipeView",
+            "PageIndicator",
+            "Button"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSwipeViewDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/SegmentedControlDemo.cpp",
+          "title": "a segmented control switching between modes, with icons and a disabled segment",
+          "apis": [
+            "SegmentedControl",
+            "IconRegistry",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSegmentedControlDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/AvatarDemo.cpp",
+          "title": "avatars: initials on a colour chosen by the name, a picture, the three shapes, and no name at all",
+          "apis": [
+            "Avatar",
+            "Image",
+            "Row"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiAvatarDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/RatingControlDemo.cpp",
+          "title": "a rating given in half stars with a preview, and one shown read-only",
+          "apis": [
+            "RatingControl",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRatingControlDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/ReadOnlyPlayground.cpp",
+          "title": "read-only controls: every control whose value the reader edits, bound one way to a source, beside the application's own disabled and read-only requests, with an event log",
+          "apis": [
+            "Component",
+            "TextField",
+            "CheckBox",
+            "Switch",
+            "RadioButton",
+            "ToggleButton",
+            "Slider",
+            "Dial",
+            "RatingControl",
+            "DateTimePicker",
+            "SegmentedControl",
+            "TabView",
+            "ComboBox",
+            "Button",
+            "Property"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiReadOnlyPlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/ShortcutsAndFocusPlayground.cpp",
+          "title": "shortcuts, focus and command state: a menu bar set before the window opens, context menus whose shortcuts are their control's, the focus leaving a control that is locked or hidden, controls following their command, a switch following the theme, and menus retitled by setTitle() and by a bound title, which the macOS system menu bar follows, with an event log",
+          "apis": [
+            "SrishtiWindow",
+            "MenuBar",
+            "Menu",
+            "ContextMenu",
+            "Command",
+            "ToolBar",
+            "ThemeManager"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiShortcutsAndFocusPlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/RadioGroupPlayground.cpp",
+          "title": "radio group index: the selection as a number, bound both ways or one way, the buttons bound instead, members joining and leaving, with an event log",
+          "apis": [
+            "RadioGroup",
+            "RadioButton",
+            "Property",
+            "PropertyBinding"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRadioGroupPlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/DialDemo.cpp",
+          "title": "dials: a volume knob with ends, and a wrapping compass bearing",
+          "apis": [
+            "Dial",
+            "Label",
+            "Column"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDialDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/PaginationDemo.cpp",
+          "title": "pagination over a long list, folding far pages into an ellipsis",
+          "apis": [
+            "Pagination",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiPaginationDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/SkeletonLoaderDemo.cpp",
+          "title": "skeleton placeholders that shimmer while a profile loads, then give way to it",
+          "apis": [
+            "SkeletonLoader",
+            "Avatar",
+            "EventQueue"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSkeletonLoaderDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/ControlsPlayground.cpp",
+          "title": "a playground for the newer controls: drawer and navigation rail, swipe view, page indicator and pagination, range slider, dial, rating and segmented control, avatars and skeletons, render transforms, list, table and tree models that load in pages, and the splash screen",
+          "apis": [
+            "Drawer",
+            "NavigationRail",
+            "SwipeView",
+            "PageIndicator",
+            "Pagination",
+            "RangeSlider",
+            "Dial",
+            "RatingControl",
+            "SegmentedControl",
+            "Avatar",
+            "SkeletonLoader",
+            "Component",
+            "Animation",
+            "ListModel",
+            "TableModel",
+            "TreeModel",
+            "SplashScreen"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiControlsPlayground",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/controls/LazyFolders.cpp",
+            "com/example/ui/controls/Log.cpp",
+            "com/example/ui/controls/PagedLines.cpp",
+            "com/example/ui/controls/PagedOrders.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "completeness/com/example/completeness/DesktopCompletenessPlayground.cpp",
+          "title": "a playground for the desktop completeness round: a spline, a secondary and a logarithmic axis, radar and polar charts; a timetable of merged cells, a tree whose keyboard stretches a block of cells, a list that draws a rubber band; Miller columns; tool, dialog and pop-up windows and an MDI area; a checkable group box, hyperlinks, command links and seven-segment numbers; context help; drawing recorded as a picture and exported as SVG; a traffic light run by a state machine; and a page that messages the application",
+          "apis": [
+            "LineSeries",
+            "LogarithmicAxis",
+            "RadarChart",
+            "PolarChart",
+            "TableView",
+            "TreeView",
+            "ListView",
+            "ColumnView",
+            "WindowKind",
+            "MdiArea",
+            "MdiSubWindow",
+            "GroupBox",
+            "Hyperlink",
+            "CommandLinkButton",
+            "LcdNumber",
+            "ContextHelp",
+            "Picture",
+            "PictureRecorder",
+            "SvgCanvas",
+            "StateMachine",
+            "BrowserView",
+            "Application"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "outputDir": "completeness",
+          "target": "UiDesktopCompletenessPlayground",
+          "macosBundle": true,
+          "supportSources": [
+            "completeness/com/example/completeness/BrowserPane.cpp",
+            "completeness/com/example/completeness/ChartsPane.cpp",
+            "completeness/com/example/completeness/ColumnsPane.cpp",
+            "completeness/com/example/completeness/ControlsPane.cpp",
+            "completeness/com/example/completeness/PaneSupport.cpp",
+            "completeness/com/example/completeness/PlaygroundLog.cpp",
+            "completeness/com/example/completeness/SideOrBelow.cpp",
+            "completeness/com/example/completeness/StatePane.cpp",
+            "completeness/com/example/completeness/TablesPane.cpp",
+            "completeness/com/example/completeness/WindowsPane.cpp"
+          ],
+          "includeDirs": [
+            "completeness"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/BrowserViewDemo.cpp",
+          "title": "a real web page in the platform's own engine",
+          "apis": [
+            "BrowserView",
+            "BrowserEngineState",
+            "SrishtiWindow",
+            "Button",
+            "Row"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "UiBrowserViewDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/BrowserViewFormDemo.cpp",
+          "title": "a web video as one field of an ordinary form",
+          "apis": [
+            "BrowserView",
+            "FormLayout",
+            "SrishtiWindow",
+            "TextField",
+            "Button"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "UiBrowserViewFormDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/controls/VideoBox.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/BrowserViewPlayground.cpp",
+          "title": "every way a native page meets a framework window, to try by hand",
+          "apis": [
+            "BrowserView",
+            "BrowserEngineState",
+            "SrishtiWindow",
+            "TabView",
+            "ScrollView",
+            "Menu",
+            "MessageDialog",
+            "TextArea",
+            "TextField"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "UiBrowserViewPlayground",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/controls/FixedBox.cpp",
+            "com/example/ui/controls/PageAndSide.cpp",
+            "com/example/ui/controls/Playground.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/declarative/DeclarativePlayground.cpp",
+          "title": "the declarative playground: every markup tag in every state of its matrix, page by page -- --page navigation shows the breadcrumbs, pagers, page indicators and navigation rails, and --page tabs the tab views and swipe views, each swipe view with the indicator that follows it, as made, bound both ways, bound one way, disabled, styled and styled while disabled; --page feedback shows the avatars, badges, progress bars (determinate and indeterminate), seven-segment displays, spinners and skeleton loaders, and --page notices the banners, toasts and empty states, as made, bound one way, disabled, styled and styled while disabled; --page containers shows the split views (one with a folded pane), expansion panels, accordions and group boxes, and --page surfaces the cards, drawers, scroll views, selection scopes, status bars and resize handles, as made, bound both ways, disabled, bound one way, styled and styled while disabled; --page dates shows the date and time pickers (a moment, a day alone, a time alone) and the range picker, and --page calendars the calendars (a day and a range), as made, bound both ways, disabled, bound one way, styled and styled while disabled; --page inputs shows every text and numeric input (text, password, search, numeric and shortcut fields, sliders, range sliders, dials, ratings, scroll bars and swatches) as made, bound both ways, disabled, bound one way, styled and styled while disabled, with validators and a shared undo stack declared in s:define; --page layouts shows every layout tag with its child constraints (a form of named, required, trailing and spanning rows, a resizable split with a folded pane, docked, bordered, stacked, absolute and wrapping children); the default page is the button family -- switches, chips, radio buttons and their group, links, command links, copy buttons and separators as made, selected, disabled and styled, three controls bound to one property, with right to left, theme, style sheet and enabled switches, an event log and reset",
+          "apis": [
+            "MarkupLoader",
+            "LoadedUi",
+            "MarkupRegistry",
+            "Switch",
+            "Chip",
+            "RadioButton",
+            "RadioGroup",
+            "Hyperlink",
+            "CommandLinkButton",
+            "CopyButton",
+            "Separator",
+            "StyleSheet",
+            "ThemeManager",
+            "SrishtiWindow",
+            "FormLayout",
+            "SplitLayout",
+            "WrapLayout",
+            "Stack",
+            "BorderLayout",
+            "DockLayout",
+            "AbsoluteLayout",
+            "DateTimePicker",
+            "DateRangePicker",
+            "CalendarView",
+            "SplitView",
+            "ExpansionPanel",
+            "Accordion",
+            "GroupBox",
+            "Card",
+            "Drawer",
+            "ScrollView",
+            "SelectionScope",
+            "StatusBar",
+            "ResizeHandle",
+            "Avatar",
+            "Badge",
+            "Banner",
+            "EmptyState",
+            "LcdNumber",
+            "ProgressBar",
+            "SkeletonLoader",
+            "Spinner",
+            "Toast"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDeclarativePlayground",
+          "requiredModules": [
+            "uimarkup"
+          ],
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "extraSources": [
+            "com/example/ui/declarative/ButtonFamilyPage.cpp",
+            "com/example/ui/declarative/ButtonFamilyController.cpp",
+            "com/example/ui/declarative/LayoutsPage.cpp",
+            "com/example/ui/declarative/LayoutsController.cpp",
+            "com/example/ui/declarative/InputsPage.cpp",
+            "com/example/ui/declarative/InputsController.cpp",
+            "com/example/ui/declarative/PlaygroundBench.cpp",
+            "com/example/ui/declarative/DatesPage.cpp",
+            "com/example/ui/declarative/DatesController.cpp",
+            "com/example/ui/declarative/ContainersPage.cpp",
+            "com/example/ui/declarative/ContainersController.cpp",
+            "com/example/ui/declarative/FeedbackPage.cpp",
+            "com/example/ui/declarative/FeedbackController.cpp",
+            "com/example/ui/declarative/NavigationPage.cpp",
+            "com/example/ui/declarative/NavigationController.cpp",
+            "com/example/ui/declarative/WindowsPage.cpp",
+            "com/example/ui/declarative/WindowsController.cpp",
+            "com/example/ui/declarative/DialogsController.cpp",
+            "com/example/ui/declarative/MenusPage.cpp",
+            "com/example/ui/declarative/MenusController.cpp",
+            "com/example/ui/declarative/Contact.cpp",
+            "com/example/ui/declarative/ListsPage.cpp",
+            "com/example/ui/declarative/ListsController.cpp",
+            "com/example/ui/declarative/DataPage.cpp",
+            "com/example/ui/declarative/DataController.cpp",
+            "com/example/ui/declarative/DocumentsPage.cpp",
+            "com/example/ui/declarative/DocumentsController.cpp",
+            "com/example/ui/declarative/MediaPage.cpp",
+            "com/example/ui/declarative/MediaController.cpp",
+            "com/example/ui/declarative/ChartsPage.cpp",
+            "com/example/ui/declarative/ChartsController.cpp",
+            "com/example/ui/declarative/RichTextPage.cpp",
+            "com/example/ui/declarative/RichTextController.cpp"
+          ],
+          "supportSources": [
+            "com/example/ui/declarative/ButtonFamilyPage.cpp",
+            "com/example/ui/declarative/ButtonFamilyController.cpp",
+            "com/example/ui/declarative/ButtonFamilyController.reflect.cpp",
+            "com/example/ui/declarative/LayoutsPage.cpp",
+            "com/example/ui/declarative/LayoutsController.cpp",
+            "com/example/ui/declarative/LayoutsController.reflect.cpp",
+            "com/example/ui/declarative/InputsPage.cpp",
+            "com/example/ui/declarative/InputsController.cpp",
+            "com/example/ui/declarative/InputsController.reflect.cpp",
+            "com/example/ui/declarative/PlaygroundBench.cpp",
+            "com/example/ui/declarative/PlaygroundBench.reflect.cpp",
+            "com/example/ui/declarative/DatesPage.cpp",
+            "com/example/ui/declarative/DatesController.cpp",
+            "com/example/ui/declarative/DatesController.reflect.cpp",
+            "com/example/ui/declarative/ContainersPage.cpp",
+            "com/example/ui/declarative/ContainersController.cpp",
+            "com/example/ui/declarative/ContainersController.reflect.cpp",
+            "com/example/ui/declarative/FeedbackPage.cpp",
+            "com/example/ui/declarative/FeedbackController.cpp",
+            "com/example/ui/declarative/FeedbackController.reflect.cpp",
+            "com/example/ui/declarative/NavigationPage.cpp",
+            "com/example/ui/declarative/NavigationController.cpp",
+            "com/example/ui/declarative/NavigationController.reflect.cpp",
+            "com/example/ui/declarative/WindowsPage.cpp",
+            "com/example/ui/declarative/WindowsController.cpp",
+            "com/example/ui/declarative/WindowsController.reflect.cpp",
+            "com/example/ui/declarative/DialogsController.cpp",
+            "com/example/ui/declarative/DialogsController.reflect.cpp",
+            "com/example/ui/declarative/MenusPage.cpp",
+            "com/example/ui/declarative/MenusController.cpp",
+            "com/example/ui/declarative/MenusController.reflect.cpp",
+            "com/example/ui/declarative/Contact.cpp",
+            "com/example/ui/declarative/Contact.reflect.cpp",
+            "com/example/ui/declarative/ListsPage.cpp",
+            "com/example/ui/declarative/ListsController.cpp",
+            "com/example/ui/declarative/ListsController.reflect.cpp",
+            "com/example/ui/declarative/DataPage.cpp",
+            "com/example/ui/declarative/DataController.cpp",
+            "com/example/ui/declarative/DataController.reflect.cpp",
+            "com/example/ui/declarative/DocumentsPage.cpp",
+            "com/example/ui/declarative/DocumentsController.cpp",
+            "com/example/ui/declarative/DocumentsController.reflect.cpp",
+            "com/example/ui/declarative/MediaPage.cpp",
+            "com/example/ui/declarative/MediaController.cpp",
+            "com/example/ui/declarative/MediaController.reflect.cpp",
+            "com/example/ui/declarative/ChartsPage.cpp",
+            "com/example/ui/declarative/ChartsController.cpp",
+            "com/example/ui/declarative/ChartsController.reflect.cpp",
+            "com/example/ui/declarative/ChartAxesPage.cpp",
+            "com/example/ui/declarative/ChartAxesController.cpp",
+            "com/example/ui/declarative/ChartAxesController.reflect.cpp",
+            "com/example/ui/declarative/SlotsPage.cpp",
+            "com/example/ui/declarative/SlotsController.cpp",
+            "com/example/ui/declarative/SlotsController.reflect.cpp",
+            "com/example/ui/declarative/RichTextPage.cpp",
+            "com/example/ui/declarative/RichTextController.cpp",
+            "com/example/ui/declarative/RichTextController.reflect.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dialogs",
+      "description": "Ask, tell, and confirm, in a window of its own.",
+      "examples": [
+        {
+          "file": "com/example/ui/dialogs/DialogsDemo.cpp",
+          "title": "the dialogs a window opens, and how each one answers",
+          "apis": [
+            "Dialog",
+            "DialogAction",
+            "DialogResult",
+            "ColorDialog",
+            "ColorDialogResult",
+            "FileDialog",
+            "FileDialogRequest",
+            "FileDialogResult",
+            "SrishtiWindow",
+            "CompletableFuture",
+            "Thread",
+            "EventQueue"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDialogsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/dialogs/MessagesDemo.cpp",
+          "title": "every kind of message a window can put in front of a reader",
+          "apis": [
+            "MessageDialog",
+            "MessageType",
+            "MessageDialogButton",
+            "DialogResult",
+            "SrishtiWindow",
+            "CompletableFuture",
+            "Thread",
+            "EventQueue"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiMessagesDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/dialogs/ToastDemo.cpp",
+          "title": "transient messages that float over the window and take themselves away",
+          "apis": [
+            "Toast",
+            "MessageType",
+            "Application",
+            "ListView",
+            "StringListModel",
+            "NumericField",
+            "Switch",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiToastDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/dialogs/ToastParts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/dialogs/PopoverDemo.cpp",
+          "title": "panels that belong to a control, on whichever side has room",
+          "apis": [
+            "Popover",
+            "PopoverPlacement",
+            "NumericField",
+            "SearchField",
+            "Switch",
+            "SrishtiWindow",
+            "Button",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiPopoverDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/dialogs/PopoverParts.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "documents",
+      "description": "Show a document rather than a control: Markdown, HTML, and pages.",
+      "examples": [
+        {
+          "file": "com/example/ui/documents/DocumentViewsDemo.cpp",
+          "title": "the three views that show a document rather than a control",
+          "apis": [
+            "MarkdownView",
+            "MarkdownDialect",
+            "HtmlView",
+            "WebView",
+            "WebPageRequest",
+            "WebPageReply",
+            "TabView",
+            "Tab",
+            "ScrollView",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDocumentViewsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "printing",
+      "description": "Print pages painted on a canvas, preview them, set up the page, and save them as a PDF.",
+      "examples": [
+        {
+          "file": "com/example/ui/printing/PrintDemo.cpp",
+          "title": "a report printed, previewed, set up, and saved as a PDF",
+          "apis": [
+            "Printable",
+            "PrintJob",
+            "PageSetup",
+            "Printer",
+            "PdfPrinter",
+            "Canvas",
+            "TextLayout",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiPrintDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/printing/Report.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "graphics",
+      "description": "Draw, and put images on screen.",
+      "examples": [
+        {
+          "file": "com/example/ui/graphics/DrawingDemo.cpp",
+          "title": "everything a canvas draws, in one paint callback",
+          "apis": [
+            "Canvas",
+            "FillRule",
+            "Paint",
+            "Pen",
+            "Brush",
+            "Gradient",
+            "GradientStop",
+            "Stroke",
+            "Path",
+            "PathBuilder",
+            "Transform",
+            "CornerRadius",
+            "TextLayout",
+            "Component",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDrawingDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/graphics/Drawing.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/graphics/ImagesDemo.cpp",
+          "title": "one picture, and the four ways an image view fits it to a box",
+          "apis": [
+            "ImageView",
+            "Image",
+            "Bitmap",
+            "Canvas",
+            "SrishtiWindow",
+            "Row",
+            "Column",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiImagesDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/graphics/Painted.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/graphics/ScenePlayground.cpp",
+          "title": "a playground for the graphics scene: a floor plan of rooms, turned and scaled furniture, labels, a door drawn as a path and a handle that takes the pointer; selecting, moving, a rubber band, the keyboard and an event log; and zoom and pan shared by a photo viewer, a diagram and the scene",
+          "apis": [
+            "GraphicsScene",
+            "GraphicsView",
+            "GraphicsItem",
+            "RectangleItem",
+            "EllipseItem",
+            "LineItem",
+            "PathItem",
+            "TextItem",
+            "ViewportNavigator",
+            "ImageView",
+            "DiagramView",
+            "LogView",
+            "TabView",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiScenePlayground",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/graphics/Face.cpp",
+            "com/example/ui/graphics/FontSample.cpp",
+            "com/example/ui/graphics/ModuleTable.cpp",
+            "com/example/ui/graphics/TurnHandle.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/Round6Playground.cpp",
+          "title": "a playground for path operations and strokes, scene collision and groups, chart zoom, pan, streaming and export, 3D surface, bar and scatter charts, the on-screen keyboard, the camera view and recorder, the \"Don't ask again\" dialog, and controls bound through their properties, with an event log",
+          "apis": [
+            "PathGeometry",
+            "GraphicsScene",
+            "GraphicsItemGroup",
+            "Chart",
+            "ChartExport",
+            "Chart3D",
+            "Surface3DSeries",
+            "Bar3DSeries",
+            "Scatter3DSeries",
+            "VirtualKeyboard",
+            "CameraView",
+            "Camera",
+            "CameraRecorder",
+            "MessageDialog",
+            "Property",
+            "ComboBox",
+            "SegmentedControl",
+            "Dial",
+            "RatingControl",
+            "DateTimePicker",
+            "LogView",
+            "TabView",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRound6Playground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/controls/KeyboardLayouts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/Round7Playground.cpp",
+          "title": "a playground for the map view -- tiles drawn by the program, cities, markers, a route, an area, missing tiles and reloads, markers stepped through with Page Down and Page Up and pressed with Enter -- and Lottie playback with speed, looping, scrubbing, reduced motion and unsupported features, with a right-to-left switch and an event log",
+          "apis": [
+            "MapView",
+            "TileSource",
+            "TileKey",
+            "GeoPoint",
+            "MapMarker",
+            "MapPolyline",
+            "MapPolygon",
+            "LottieView",
+            "LottieComposition",
+            "Animator",
+            "LogView",
+            "TabView",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRound7Playground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/Round8Playground.cpp",
+          "title": "a playground for graphics effects on a picture -- blur, brightness, contrast, saturation, colourising, a glow and its spread, an inner shadow, a drop shadow, an opacity mask read by alpha or luminance, and opacity -- with presets, a reset and an event log",
+          "apis": [
+            "Effect",
+            "MaskMode",
+            "Gradient",
+            "Paint",
+            "ImageView",
+            "FormLayout",
+            "Slider",
+            "LogView",
+            "TabView",
+            "ScrollView",
+            "WrapLayout",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRound8Playground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/controls/AdaptiveRow.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/Round9Playground.cpp",
+          "title": "a playground for particle effects -- a fountain, sparks, snow, confetti and smoke with rate, gravity, shape, bursts, pause, disable and reduced motion -- for elastic scrolling and pan momentum, and for the oauth, biometric, serial and bluetooth modules driven from a window without blocking it, with an event log",
+          "apis": [
+            "ParticleView",
+            "ParticleSystem",
+            "Emitter",
+            "Affector",
+            "ParticleShape",
+            "ScrollView",
+            "ImageView",
+            "FormLayout",
+            "LogView",
+            "TabView",
+            "ListView",
+            "EventQueue",
+            "Thread",
+            "OAuthClient",
+            "OAuthDiscovery",
+            "AuthorizationRequest",
+            "DeviceAuthorization",
+            "TokenResponse",
+            "IdToken",
+            "BiometricAuthenticator",
+            "BiometricRequest",
+            "BiometricResult",
+            "SerialPort",
+            "SerialPortInfo",
+            "SerialPortConfig",
+            "SerialReadStatus",
+            "BluetoothAdapter",
+            "BluetoothPairedDevice",
+            "BluetoothScanner",
+            "BluetoothScanResult",
+            "BluetoothDevice",
+            "GattClient",
+            "GattService",
+            "GattCharacteristic"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "UiRound9Playground",
+          "requiredModules": [
+            "oauth",
+            "biometric",
+            "serial",
+            "bluetooth"
+          ],
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/controls/AdaptiveRow.cpp",
+            "com/example/ui/controls/ModuleTasks.cpp",
+            "com/example/ui/controls/OAuthPane.cpp",
+            "com/example/ui/controls/BiometricPane.cpp",
+            "com/example/ui/controls/SerialPane.cpp",
+            "com/example/ui/controls/BluetoothPane.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/Round10Playground.cpp",
+          "title": "a playground for date, time and range pickers -- a time-only picker, a date-range picker with presets and a calendar choosing ranges by clicks, drags and Shift -- for an accordion that keeps one section open, and for rich tooltips with titles, content, their own delays and an interactive link, with an event log and reset",
+          "apis": [
+            "DateTimePicker",
+            "DateRangePicker",
+            "CalendarView",
+            "Accordion",
+            "ExpansionPanel",
+            "Tooltip",
+            "Component",
+            "FormLayout",
+            "LogView",
+            "TabView",
+            "CheckBox"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRound10Playground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/Round11Playground.cpp",
+          "title": "a playground for controls inside a disabled container -- a form of every common control in a group box that switches off as one, drawing each control disabled and refusing presses, keys and wheel while each keeps its own enabled flag, with an event log and reset",
+          "apis": [
+            "Component",
+            "GroupBox",
+            "FormLayout",
+            "LogView",
+            "CheckBox",
+            "Button",
+            "Slider",
+            "TextField"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRound11Playground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/controls/PopupEdgesPlayground.cpp",
+          "title": "a playground for popups at the window's edges -- a combo box, a rich tooltip, a popover and a menu opened from each end of a bar along the top and the bottom, each slid back inside and stopping clear of the edge, right to left too, with an event log and reset",
+          "apis": [
+            "ComboBox",
+            "Popover",
+            "ContextMenu",
+            "Tooltip",
+            "BorderLayout",
+            "LogView",
+            "CheckBox",
+            "Button"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiPopupEdgesPlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/graphics/VideoPlaybackDemo.cpp",
+          "title": "playing video in a window: decode on a worker, show on the UI thread",
+          "apis": [
+            "VideoIO",
+            "VideoReader",
+            "VideoFrame",
+            "VideoWriterBuilder",
+            "ImageView",
+            "Image",
+            "Bitmap",
+            "Slider",
+            "Switch",
+            "Banner",
+            "SrishtiWindow",
+            "Thread",
+            "EventQueue"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiVideoPlaybackDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/graphics/Playback.cpp",
+            "com/example/ui/graphics/Player.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/graphics/VideoViewDemo.cpp",
+          "title": "playing a video with the VideoView control: play, pause, seek and mute",
+          "apis": [
+            "VideoView",
+            "VideoSource",
+            "VideoWriterBuilder",
+            "Slider",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiVideoViewDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/graphics/VideoViewParts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/graphics/CustomMediaFormatDemo.cpp",
+          "title": "adding video and sound formats of the application's own, played by VideoView and AudioPlayer",
+          "apis": [
+            "VideoMediaProvider",
+            "VideoMedia",
+            "AudioMediaProvider",
+            "AudioMedia",
+            "VideoView",
+            "AudioPlayer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiCustomMediaFormatDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/graphics/InventedFormats.cpp",
+            "com/example/ui/graphics/RingsMedia.cpp",
+            "com/example/ui/graphics/RingsProvider.cpp",
+            "com/example/ui/graphics/ToneMedia.cpp",
+            "com/example/ui/graphics/ToneProvider.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/graphics/VideoPlayerDemo.cpp",
+          "title": "a video player with an open-file button, playing what the platform can read",
+          "apis": [
+            "VideoView",
+            "FileDialog",
+            "VideoSource",
+            "Slider"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiVideoPlayerDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/graphics/VideoPlayerParts.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "layout",
+      "description": "Arrange components so they resize sensibly.",
+      "examples": [
+        {
+          "file": "com/example/ui/layout/LayoutsDemo.cpp",
+          "title": "every layout container, and the parameter that makes it interesting",
+          "apis": [
+            "Row",
+            "Column",
+            "WrapLayout",
+            "Grid",
+            "BorderLayout",
+            "Stack",
+            "SplitView",
+            "ScrollView",
+            "LayoutParameters",
+            "Card",
+            "Chip",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiLayoutsDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/layout/LayoutsSized.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/layout/FormLayoutDemo.cpp",
+          "title": "a form is two columns, not a stack of labelled boxes",
+          "apis": [
+            "FormLayout",
+            "TextField",
+            "ComboBox",
+            "DateTimePicker",
+            "CheckBox",
+            "Button",
+            "FileDialog",
+            "ScrollView",
+            "SrishtiWindow",
+            "Column",
+            "Row"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiFormLayoutDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/layout/ContainerMovePlayground.cpp",
+          "title": "moving a control to another place with Container::moveChild(): the keyboard, a composition, an open popup and its bindings stay, a move out of reach costs the focus, and the old remove-and-add is there to compare, with an event log and reset",
+          "apis": [
+            "Container",
+            "FormLayout",
+            "GroupBox",
+            "TextField",
+            "ComboBox",
+            "TextArea",
+            "Property",
+            "WrapLayout",
+            "SrishtiWindow",
+            "Column",
+            "Row"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiContainerMovePlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/layout/RearrangingControlsPlayground.cpp",
+          "title": "controls that rearrange their own parts by moving them: a dock rebuilt while a field holds the keyboard and a composition, tool bars reordered and put away, a diff view rebuilt at every edit, with an event log and reset",
+          "apis": [
+            "DockWorkspace",
+            "DockPanel",
+            "ToolBarArea",
+            "ToolBar",
+            "DiffView",
+            "TextField",
+            "TextArea",
+            "Property",
+            "WrapLayout",
+            "SrishtiWindow",
+            "Column"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRearrangingControlsPlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/layout/ResizeHandleDemo.cpp",
+          "title": "a divider on its own, moving one edge of a layout that already exists",
+          "apis": [
+            "ResizeHandle",
+            "Orientation",
+            "Column",
+            "Row",
+            "Card",
+            "Label",
+            "SrishtiWindow",
+            "ValueEvent"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiResizeHandleDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/layout/ResizeHandleSized.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "description": "Avoid the copy, or the work, when it is not needed.",
+      "examples": [
+        {
+          "file": "com/example/ui/performance/ListVirtualizationDemo.cpp",
+          "title": "show a million-row list without building a million widgets",
+          "apis": [
+            "Class",
+            "Row",
+            "ListModel",
+            "ListView",
+            "Window",
+            "Rectangle"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiListVirtualizationDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/performance/MillionRows.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "localization",
+      "description": "The module's built-in strings in another language, switched while the windows are open.",
+      "examples": [
+        {
+          "file": "com/example/ui/i18n/LanguageSwitchDemo.cpp",
+          "title": "the built-in captions, tooltips, menus and calendar in French, Telugu, Chinese, Japanese, Urdu, Arabic or Hebrew, switched live, with the keys a translation lacks visibly falling back to English",
+          "apis": [
+            "UiStrings",
+            "ListResourceBundle",
+            "ResourceBundle",
+            "Locale",
+            "ComboBox",
+            "FindBar",
+            "TextArea",
+            "DateTimePicker",
+            "MessageDialog",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiLanguageSwitchDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/i18n/ListedStrings.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/i18n/RightToLeftDemo.cpp",
+          "title": "a whole interface laid out right to left and back while it is open",
+          "apis": [
+            "LayoutDirection",
+            "Application",
+            "TabView",
+            "FormLayout",
+            "MenuBar",
+            "ScrollView"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRightToLeftDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "description": "Render and measure multilingual text.",
+      "examples": [
+        {
+          "file": "com/example/ui/text/TextUnicodeDemo.cpp",
+          "title": "render multilingual text correctly",
+          "apis": [
+            "Column",
+            "Label",
+            "TextArea",
+            "Window",
+            "Rectangle"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiTextUnicodeDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/text/TabsDemo.cpp",
+          "title": "a tab drawn as four of the text's own blanks, not as the missing-glyph box",
+          "apis": [
+            "CodeLanguage",
+            "CodeView",
+            "Column",
+            "Font",
+            "Label",
+            "SrishtiWindow",
+            "TextLayout",
+            "ThemeManager"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiTabsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/text/FontRegistrationPlayground.cpp",
+          "title": "(desktop) a font the application ships, read from fonts/ beside the program through a confined opener and registered with FontManager::registerFont(): labels asking for its family drawn in it, removed and falling back, registered again, and the refusals -- bytes that are no font, a font over the byte limit, a name a system font serves -- with an event log and reset",
+          "apis": [
+            "FontManager",
+            "FontRegistration",
+            "FontRegistrationOptions",
+            "FontFormatException",
+            "ConfinedDirectory",
+            "Label",
+            "TextArea",
+            "WrapLayout",
+            "SrishtiWindow",
+            "Column"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiFontRegistrationPlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/text/CodeViewDemo.cpp",
+          "title": "reading code and writing it, in every language CodeView colours, with blocks folded away behind their first line",
+          "apis": [
+            "CodeView",
+            "CodeLanguage",
+            "ComboBox",
+            "StringListModel",
+            "CheckBox",
+            "Button",
+            "SrishtiWindow",
+            "Label",
+            "Column",
+            "Row"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiCodeViewDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/text/InputValidationDemo.cpp",
+          "title": "text judged as it is typed: every validator, the input mask grammar, the three completion modes, and the same rules in a text area and a table's cell editor",
+          "apis": [
+            "TextField",
+            "NumericField",
+            "SearchField",
+            "InputMask",
+            "RegexValidator",
+            "IntegerValidator",
+            "Completer",
+            "CompletionMode",
+            "StringListModel",
+            "TableView",
+            "TableModel",
+            "FormLayout",
+            "SrishtiWindow",
+            "TextArea",
+            "ValidationState",
+            "DoubleValidator",
+            "FunctionValidator",
+            "CompletionFilter",
+            "ScrollView"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiInputValidationDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/text/CityModel.cpp",
+            "com/example/ui/text/EvenNumber.cpp",
+            "com/example/ui/text/StateNames.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/text/DiffViewDemo.cpp",
+          "title": "two revisions compared side by side or unified, with change navigation and blocks folding on both sides at once",
+          "apis": [
+            "DiffView",
+            "DiffMode",
+            "DiffModel",
+            "CodeLanguage",
+            "Button",
+            "CheckBox",
+            "Label",
+            "SrishtiWindow",
+            "Column",
+            "Row"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDiffViewDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "theming",
+      "description": "Restyle the whole application, light and dark.",
+      "examples": [
+        {
+          "file": "com/example/ui/theming/DarkThemeDemo.cpp",
+          "title": "modes, accents, and the tokens every control reads",
+          "apis": [
+            "ThemeManager",
+            "ThemeMode",
+            "ThemeColorToken",
+            "AccentPalette",
+            "SrishtiWindow",
+            "Canvas",
+            "Switch",
+            "Chip",
+            "ProgressBar",
+            "Spinner",
+            "WrapLayout"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDarkThemeDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/theming/DarkThemeParts.cpp",
+            "com/example/ui/theming/Swatch.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/theming/StylePlayground.cpp",
+          "title": "style sheets on components: every pilot control in every state, the four scopes, pseudo-classes, variables, token redefinition, em units, logical paddings, high contrast and diagnostics",
+          "apis": [
+            "StyleSheet",
+            "StyleDiagnostic",
+            "StyleSheetException",
+            "Application",
+            "Component",
+            "Button",
+            "ToggleButton",
+            "CheckBox",
+            "TextField",
+            "Label",
+            "Card",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiStylePlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "windows",
+      "description": "Open, populate, and manage windows.",
+      "examples": [
+        {
+          "file": "com/example/ui/windows/HelloWindowDemo.cpp",
+          "title": "open a window with a label in it",
+          "apis": [
+            "Window",
+            "Rectangle",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiHelloWindowDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/windows/ShellWindowDemo.cpp",
+          "title": "the application shell window, at the size it opens itself",
+          "apis": [
+            "SrishtiWindow",
+            "Window",
+            "Button",
+            "Label",
+            "Column"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiShellWindowDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/windows/MultiWindowDemo.cpp",
+          "title": "manage several windows in one application",
+          "apis": [
+            "Window",
+            "Application",
+            "Rectangle",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiMultiWindowDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/windows/DesktopFeaturesDemo.cpp",
+          "title": "window control and placement, gestures and kinetic scrolling, and the standard dialogs",
+          "apis": [
+            "Window",
+            "GestureEvent",
+            "InputDialog",
+            "ProgressDialog",
+            "FontDialog",
+            "Wizard",
+            "WizardPage"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDesktopFeaturesDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/windows/GesturePad.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/windows/TrayAndWindowFlagsDemo.cpp",
+          "title": "an icon in the notification area, and a window always on top, see-through or off the taskbar",
+          "apis": [
+            "SystemTray",
+            "TrayIcon",
+            "Window",
+            "Menu",
+            "Slider"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiTrayAndWindowFlagsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/ui/windows/TrayAndWindowFlagsParts.cpp"
+          ]
+        },
+        {
+          "file": "com/example/ui/windows/SplashScreenDemo.cpp",
+          "title": "a splash screen with a picture, a status line and progress, closed once the main window is up",
+          "apis": [
+            "SplashScreen",
+            "Window",
+            "EventQueue"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSplashScreenDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/windows/DesktopGapsPlayground.cpp",
+          "title": "animated images, visual effects, a live file tree, a shortcut recorder, undo history, taskbar progress, screen capture, desktop integration, and the window, screen, cursor, power, network, media, backdrop, share and taskbar-preview integration",
+          "apis": [
+            "AnimatedImage",
+            "ImageView",
+            "Effect",
+            "PdfPrinter",
+            "FileSystemModel",
+            "ShortcutField",
+            "UndoView",
+            "TaskbarProgress",
+            "ScreenCapture",
+            "OpenRequest",
+            "WakeLock",
+            "GlobalShortcut",
+            "SystemEvent",
+            "DragSource",
+            "CustomCursor",
+            "MediaSession",
+            "ShareRequest",
+            "TaskbarButton",
+            "WindowBackdrop",
+            "NetworkStatus"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDesktopGapsPlayground",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/windows/Box.cpp",
+            "com/example/ui/windows/CountStep.cpp",
+            "com/example/ui/windows/DragChip.cpp",
+            "com/example/ui/windows/Plate.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "charts",
+      "description": "Charts: the plot engine, its axes, and the series that draw themselves.",
+      "examples": [
+        {
+          "file": "com/example/ui/charts/ChartDashboardDemo.cpp",
+          "title": "the panels a dashboard is made of: gauges, heat maps, candles, boxes and a treemap",
+          "apis": [
+            "Gauge",
+            "HeatMapSeries",
+            "CandlestickSeries",
+            "BoxPlotSeries",
+            "Treemap",
+            "Chart",
+            "CategoryAxis",
+            "NumericAxis"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiChartDashboardDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/charts/ChartEngineDemo.cpp",
+          "title": "one chart control, three kinds of axis, and series that draw themselves",
+          "apis": [
+            "Chart",
+            "ChartAnnotation",
+            "Axis",
+            "NumericAxis",
+            "CategoryAxis",
+            "DateTimeAxis",
+            "Series",
+            "LineSeries",
+            "LegendPosition",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiChartEngineDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/charts/ChartGalleryDemo.cpp",
+          "title": "the chart types most applications need, from one engine",
+          "apis": [
+            "Chart",
+            "LineSeries",
+            "AreaSeries",
+            "BarSeries",
+            "ScatterSeries",
+            "HistogramSeries",
+            "PieChart",
+            "Sparkline",
+            "CategoryAxis",
+            "LegendPosition"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiChartGalleryDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "diagrams",
+      "description": "Diagrams: nodes joined by edges, laid out by hand or worked out from the edges.",
+      "examples": [
+        {
+          "file": "com/example/ui/diagrams/DiagramDemo.cpp",
+          "title": "a flowchart, a dependency graph and a node-and-edge editor from one control",
+          "apis": [
+            "DiagramView",
+            "DiagramNode",
+            "NodeShape",
+            "EdgeStyle",
+            "DiagramArrangement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiDiagramDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "math",
+      "description": "LaTeX math typeset natively through the shared shaper and the embedded OpenType MATH font.",
+      "examples": [
+        {
+          "file": "com/example/ui/math/MathViewDemo.cpp",
+          "title": "formulas, fractions, radicals, and the four error modes",
+          "apis": [
+            "MathView",
+            "MathErrorMode",
+            "LatexSupport"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiMathViewDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/math/MathTextDemo.cpp",
+          "title": "exam questions: prose with formulas on one baseline",
+          "apis": [
+            "MathTextView",
+            "SelectionScope"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiMathTextDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/math/MathPlayground.cpp",
+          "title": "two panes: LaTeX source live against its native rendering",
+          "apis": [
+            "MathTextView",
+            "LatexSupport",
+            "LatexValidationResult"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiMathPlayground",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "animation",
+      "description": "One engine for every moving value: easing, properties, springs, keyframes, sequences, paths and a stress test, on one playground.",
+      "examples": [
+        {
+          "file": "com/example/ui/animation/AnimationDemo.cpp",
+          "title": "an animation playground: easing, five properties at once, a tunable spring, keyframes, delayed sequences, circle and Bezier paths, and a crowd of up to a thousand runs; eight shapes, colours and sizes moved along eight independent motions; a duration slider with an exact field and presets; a timeline that previews the curve; play, pause, reset, end and a mid-run retarget; an inspector of measured fields and a lifecycle event log",
+          "apis": [
+            "Animation",
+            "Animator",
+            "Easing",
+            "Interpolators",
+            "Timeline",
+            "TabView",
+            "Slider",
+            "ComboBox",
+            "CheckBox",
+            "MarkdownView",
+            "Badge",
+            "Button",
+            "Label",
+            "SrishtiWindow",
+            "NumericField",
+            "ExpansionPanel",
+            "Path"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiAnimationDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/animation/FrameStats.cpp",
+            "com/example/ui/animation/Page.cpp",
+            "com/example/ui/animation/Playground.cpp",
+            "com/example/ui/animation/Preview.cpp",
+            "com/example/ui/animation/Stage.cpp",
+            "com/example/ui/animation/Subject.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/animation/TransformsDemo.cpp",
+          "title": "render transforms: turn, scale and slide a card without moving the layout around it, still clickable where it is drawn, and animated on the Animator",
+          "apis": [
+            "Component",
+            "Animation",
+            "Transform",
+            "Card",
+            "Slider"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiTransformsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "undo",
+      "description": "One history for every editable control: the shared undo framework, the Edit menu over the focused control, two controls on one stack, a document of the application's own, and a mark for saved.",
+      "examples": [
+        {
+          "file": "com/example/ui/undo/UndoDemo.cpp",
+          "title": "one Edit menu for every editable control: a text area, two fields sharing one history, a code view and a diagram each on their own stack; a counter that is the application's own document with a command of its own on an UndoGroup; a status line reading the focused stack; and a Mark saved that sets the clean point",
+          "apis": [
+            "UndoCommand",
+            "UndoStack",
+            "UndoGroup",
+            "TextArea",
+            "TextField",
+            "CodeView",
+            "DiagramView",
+            "DiagramNode",
+            "MenuBar",
+            "Menu",
+            "MenuItem",
+            "KeyGesture",
+            "UiStrings",
+            "SrishtiWindow",
+            "Label",
+            "Button"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiUndoDemo",
+          "macosBundle": true,
+          "supportSources": [
+            "com/example/ui/undo/CountStep.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "svg",
+      "description": "Static SVG parsed into a document, drawn as vectors by a view or rasterised into a bitmap.",
+      "examples": [
+        {
+          "file": "com/example/ui/svg/SvgDemo.cpp",
+          "title": "one SVG -- gradients with a transform, arcs, a clip path, a mask, a symbol used twice, text with a tspan, group opacity -- shown as vectors by SvgView under each scale mode beside the same document rasterised once into an ImageView",
+          "apis": [
+            "SvgDocument",
+            "SvgRenderer",
+            "SvgView",
+            "ImageView",
+            "Button",
+            "Label",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSvgDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "svg/playground/com/example/svgplayground/SvgPlayground.cpp",
+          "title": "the SVG Playground, laid out as a Java package, every class a header and a source side by side in com/example/: eight samples -- a landscape, shapes, gradients, paths and arcs, text, clipping, masks and symbols -- in tabs and a gallery, each drawn as vectors by SvgView beside the same document rasterised at 1x to 8x on a checkered ground that shows transparency, sized by fit, fill, stretch or a 25-800% zoom with the two panes panning together; beside them the document's facts, its outline from SvgDocument::outline() with what the profile skipped, timings of parsing, rasterising and repainting, and its source; Open SVG reads a file of your own (or run it with one's path) and Export PNG writes the bitmap through ImageIO",
+          "apis": [
+            "SvgDocument",
+            "SvgRenderer",
+            "SvgView",
+            "ImageView",
+            "ScrollView",
+            "Slider",
+            "ComboBox",
+            "StringListModel",
+            "CheckBox",
+            "Card",
+            "Chip",
+            "Stack",
+            "Container",
+            "Component",
+            "Canvas",
+            "Stroke",
+            "TextLayout",
+            "TabView",
+            "Tab",
+            "CodeView",
+            "WrapLayout",
+            "SvgElement",
+            "Button",
+            "FileDialog",
+            "FileDialogRequest",
+            "FileDialogFilter",
+            "Files",
+            "ImageIO",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiSvgPlayground",
+          "macosBundle": true,
+          "outputDir": "svg/playground",
+          "supportSources": [
+            "svg/playground/com/example/svgplayground/BoundsOverlay.cpp",
+            "svg/playground/com/example/svgplayground/Checkerboard.cpp",
+            "svg/playground/com/example/svgplayground/Counts.cpp",
+            "svg/playground/com/example/svgplayground/DocumentPanel.cpp",
+            "svg/playground/com/example/svgplayground/GalleryTile.cpp",
+            "svg/playground/com/example/svgplayground/OutlineReport.cpp",
+            "svg/playground/com/example/svgplayground/PaintClock.cpp",
+            "svg/playground/com/example/svgplayground/Picture.cpp",
+            "svg/playground/com/example/svgplayground/Placement.cpp",
+            "svg/playground/com/example/svgplayground/PlaygroundView.cpp",
+            "svg/playground/com/example/svgplayground/PlaygroundWindow.cpp",
+            "svg/playground/com/example/svgplayground/RenderPane.cpp",
+            "svg/playground/com/example/svgplayground/RenderingControls.cpp",
+            "svg/playground/com/example/svgplayground/Sample.cpp",
+            "svg/playground/com/example/svgplayground/SampleLibrary.cpp",
+            "svg/playground/com/example/svgplayground/ZoomScale.cpp",
+            "svg/playground/com/example/svgplayground/ZoomStage.cpp"
+          ],
+          "includeDirs": [
+            "svg/playground"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "modelview",
+      "description": "Lists, tables and trees over models that say what changed: proxies that sort, filter, transpose and concatenate, tree columns, a ready-made item model, forms mapped to rows, painters and editors, carrying rows, item providers and undo.",
+      "examples": [
+        {
+          "file": "modelview/com/example/modelview/ModelViewPlayground.cpp",
+          "title": "the Model/View Playground, laid out as a Java package, every class a header and a source side by side in com/example/: a list of names behind a SortFilterListModel with icons and tooltips from item providers, carried by the pointer or Primary+Alt and an arrow; the staff in a TableView with an IconCellPainter and a ChoiceCellEditor on the Team column, a bar and a tick for progress and on site, every cell typed into and rows carried; the company's teams and people in a TreeView behind a FilterTreeModel, carried as a drop validator allows; a StandardItemModel of files in a multi-column TreeView -- headings that sort and resize, values typed over in place, a current cell for the keyboard -- and as a table of its top-level rows; one record of the staff in a form through a DataWidgetMapper, written as each field is left or on Submit; one table through IdentityTableModel, TransposeTableModel and ConcatenateTableModel at once; every move and edit undone, and beside them every event the models fire",
+          "apis": [
+            "ListView",
+            "TableView",
+            "TreeView",
+            "DefaultListModel",
+            "DefaultTreeModel",
+            "SortFilterListModel",
+            "FilterTreeModel",
+            "StandardItem",
+            "StandardItemModel",
+            "TreeColumn",
+            "DataWidgetMapper",
+            "IdentityTableModel",
+            "TransposeTableModel",
+            "ConcatenateTableModel",
+            "ListModelEvent",
+            "TableModelEvent",
+            "TreeModelEvent",
+            "TableColumn",
+            "TableCellKind",
+            "TableCellPainter",
+            "IconCellPainter",
+            "TableCellEditor",
+            "ChoiceCellEditor",
+            "StringListModel",
+            "Icon",
+            "SvgDocument",
+            "TabView",
+            "Tab",
+            "SplitLayout",
+            "Card",
+            "TextField",
+            "CheckBox",
+            "Button",
+            "Label",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiModelViewPlayground",
+          "macosBundle": true,
+          "outputDir": "modelview",
+          "supportSources": [
+            "modelview/com/example/modelview/AddStep.cpp",
+            "modelview/com/example/modelview/AtLeast.cpp",
+            "modelview/com/example/modelview/ColumnsPane.cpp",
+            "modelview/com/example/modelview/EventLog.cpp",
+            "modelview/com/example/modelview/FormPane.cpp",
+            "modelview/com/example/modelview/ListPane.cpp",
+            "modelview/com/example/modelview/PaneIcons.cpp",
+            "modelview/com/example/modelview/Places.cpp",
+            "modelview/com/example/modelview/PlaygroundWindow.cpp",
+            "modelview/com/example/modelview/ProxiesPane.cpp",
+            "modelview/com/example/modelview/RemoveStep.cpp",
+            "modelview/com/example/modelview/RowStep.cpp",
+            "modelview/com/example/modelview/SampleStaff.cpp",
+            "modelview/com/example/modelview/SideOrBelow.cpp",
+            "modelview/com/example/modelview/StaffTable.cpp",
+            "modelview/com/example/modelview/TablePane.cpp",
+            "modelview/com/example/modelview/TreePane.cpp"
+          ],
+          "includeDirs": [
+            "modelview"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "icons",
+      "description": "Icons as a resource: named once, read through the application's opener, varied by theme, and shown by every control made from a command.",
+      "examples": [
+        {
+          "file": "com/example/ui/icons/IconDemo.cpp",
+          "title": "SVG icons registered by name and read through an opener, commands carrying them into a toolbar, a menu and tab headers, a logo with art for the dark theme, monochrome icons following the theme, and the toolkit's close cross replaced everywhere by registering its built-in name",
+          "apis": [
+            "Icon",
+            "IconRegistry",
+            "Command",
+            "ToolBar",
+            "MenuBar",
+            "Menu",
+            "MenuItem",
+            "TabView",
+            "Tab",
+            "SvgDocument",
+            "ThemeManager",
+            "SrishtiWindow",
+            "Button",
+            "Label"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiIconDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "icons/playground/com/example/iconplayground/IconPlayground.cpp",
+          "title": "the Icon Playground: every registered icon and built-in glyph as a gallery drawn through Icon::named, filtered by name, at 12 to 64 pixels, in the light and dark themes; the selected icon on real buttons in every state; commands carrying their icons into a toolbar, a menu, buttons and tabs; theme variants and built-in glyphs replaced and restored everywhere at once; an inspector of what IconRegistry::describe() reports without loading anything; a missing and a malformed resource drawn as nothing and reported; a resource read only when first drawn; and an SVG file of your own registered under a temporary name, with everything taken back when the window closes",
+          "apis": [
+            "Icon",
+            "IconRegistry",
+            "StandardIcon",
+            "SvgDocument",
+            "ThemeManager",
+            "ThemeColorToken",
+            "ComboBox",
+            "StringListModel",
+            "TabView",
+            "Tab",
+            "Card",
+            "ScrollView",
+            "WrapLayout",
+            "Column",
+            "Row",
+            "Label",
+            "Button",
+            "Container",
+            "Component",
+            "Canvas",
+            "SrishtiWindow",
+            "ToggleButton",
+            "Switch",
+            "ToolBar",
+            "MenuBar",
+            "Menu",
+            "MenuItem",
+            "Command",
+            "KeyGesture",
+            "ContextMenu",
+            "Application",
+            "IconRegistration",
+            "TextField",
+            "FileDialog",
+            "FileDialogRequest",
+            "FileDialogFilter",
+            "Files"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiIconPlayground",
+          "macosBundle": true,
+          "outputDir": "icons/playground",
+          "supportSources": [
+            "icons/playground/com/example/iconplayground/ComponentsPanel.cpp",
+            "icons/playground/com/example/iconplayground/DiagnosticsPanel.cpp",
+            "icons/playground/com/example/iconplayground/IconGallery.cpp",
+            "icons/playground/com/example/iconplayground/IconLibrary.cpp",
+            "icons/playground/com/example/iconplayground/IconSizes.cpp",
+            "icons/playground/com/example/iconplayground/IconSwatch.cpp",
+            "icons/playground/com/example/iconplayground/IconTile.cpp",
+            "icons/playground/com/example/iconplayground/InspectorPanel.cpp",
+            "icons/playground/com/example/iconplayground/PanelParts.cpp",
+            "icons/playground/com/example/iconplayground/PlaygroundView.cpp",
+            "icons/playground/com/example/iconplayground/PlaygroundWindow.cpp",
+            "icons/playground/com/example/iconplayground/RegistryPanel.cpp",
+            "icons/playground/com/example/iconplayground/SelectionPreview.cpp",
+            "icons/playground/com/example/iconplayground/StatesPanel.cpp"
+          ],
+          "includeDirs": [
+            "icons/playground"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "richtext",
+      "description": "Styled text edited in place: runs and paragraphs, a formatting toolbar, one history, and Markdown out.",
+      "examples": [
+        {
+          "file": "com/example/ui/richtext/RichTextDemo.cpp",
+          "title": "a rich text editor with character and paragraph toolbars, the framework's Edit menu over its history, and the Markdown it would save shown beside it as it changes",
+          "apis": [
+            "RichTextEditor",
+            "MarkdownFormat",
+            "LossPolicy",
+            "ParagraphStyle",
+            "UndoGroup",
+            "UiStrings",
+            "MenuBar",
+            "Menu",
+            "MenuItem",
+            "KeyGesture",
+            "ScrollView",
+            "CodeView",
+            "Button",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRichTextDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/richtext/RichTextIconsDemo.cpp",
+          "title": "the built-in rich text formatting glyphs, drawn from SVG in currentColor: a toolbar of commands carrying them drives an editor whose placeholder shows while it is empty, a gallery shows every glyph by its RichTextIcons name, the theme switch recolours them, and registering the bold glyph's name replaces it everywhere",
+          "apis": [
+            "RichTextIcons",
+            "RichTextEditor",
+            "IconRegistry",
+            "Icon",
+            "SvgDocument",
+            "Command",
+            "ToolBar",
+            "Button",
+            "WrapLayout",
+            "ScrollView",
+            "ThemeManager",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRichTextIconsDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/ui/richtext/RichTextFieldDemo.cpp",
+          "title": "a rich text field in a form: SrishtiRichTextEditor between a title field and a plain notes area, a few rows tall with its toolbar on a band and More for what does not fit, one Tab stop with Alt+F10 into the toolbar, its changes heard on the field, the preset, rows, read-only and toolbar switched live, and its content read back as plain text and as Markdown",
+          "apis": [
+            "SrishtiRichTextEditor",
+            "RichTextToolbarPreset",
+            "GraphemeText",
+            "MarkdownFormat",
+            "LossPolicy",
+            "FormLayout",
+            "TextField",
+            "TextArea",
+            "ComboBox",
+            "StringListModel",
+            "Switch",
+            "ValueEvent",
+            "UndoGroup",
+            "MenuBar",
+            "Menu",
+            "MenuItem",
+            "KeyGesture",
+            "CodeView",
+            "SrishtiWindow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRichTextFieldDemo",
+          "macosBundle": true,
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "richtext/editor/com/example/richtexteditor/RichTextEditorApp.cpp",
+          "title": "the Rich Text Editor playground, laid out as a Java package, every class a header and a source side by side in com/example/: the framework's RichTextToolbar, FULL and wrapping, of font family and size, bold, italic, underline, strikethrough, inline code, superscript and subscript, text colour and highlight palettes, a link dialog, paragraph styles and alignment, each marking what a mixed selection holds, and tables -- a sample one to begin with, Tab between its cells, rows, columns and a header from the toolbar and the context menu; a View tab with statistics and the Markdown pane, which names every kind of formatting Markdown would lose and asks before an export drops it; the editor's own context menu, find and replace, word and paragraph selection, links that Primary+click follows, and a clipboard that keeps formatting both ways -- the native fragment within the application and HTML to and from a browser or word processor",
+          "apis": [
+            "RichTextEditor",
+            "RichTextToolbarPreset",
+            "RichTextToolbar",
+            "RichTextDocument",
+            "RichTextBlock",
+            "RichTextRun",
+            "RichTextCursor",
+            "CharacterStyle",
+            "ParagraphStyle",
+            "SelectionStyle",
+            "TextBaseline",
+            "MarkdownFormat",
+            "FormatLoss",
+            "LossPolicy",
+            "FormatLossException",
+            "FontManager",
+            "TabView",
+            "Tab",
+            "Button",
+            "WrapLayout",
+            "Row",
+            "Column",
+            "Label",
+            "Chip",
+            "CodeView",
+            "ScrollView",
+            "MenuBar",
+            "Menu",
+            "MenuItem",
+            "Command",
+            "KeyGesture",
+            "UndoGroup",
+            "MessageDialog",
+            "ThemeManager",
+            "Canvas",
+            "Container",
+            "Component",
+            "SrishtiWindow",
+            "CharacterProperty",
+            "Color",
+            "CopyButton",
+            "DialogResult",
+            "MessageDialogButton",
+            "MessageType",
+            "FileDialog",
+            "FileDialogRequest",
+            "FileDialogFilter",
+            "FileDialogMode",
+            "FileDialogResult",
+            "Files",
+            "CompletableFuture",
+            "Thread",
+            "EventQueue",
+            "Application",
+            "UiStrings",
+            "ScrollBarPolicy",
+            "LayoutParameters",
+            "Font",
+            "Theme",
+            "ThemeColorToken",
+            "ThemeMetricToken",
+            "Paint",
+            "Pen",
+            "Window",
+            "WordBreaker",
+            "GraphemeText",
+            "CodePoint",
+            "EventType",
+            "Event",
+            "File",
+            "Size",
+            "Constraints",
+            "Rectangle",
+            "Insets",
+            "CornerRadius"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiRichTextEditor",
+          "macosBundle": true,
+          "outputDir": "richtext/editor",
+          "supportSources": [
+            "richtext/editor/com/example/richtexteditor/DocumentFiles.cpp",
+            "richtext/editor/com/example/richtexteditor/EditorView.cpp",
+            "richtext/editor/com/example/richtexteditor/EditorWindow.cpp",
+            "richtext/editor/com/example/richtexteditor/HtmlPane.cpp",
+            "richtext/editor/com/example/richtexteditor/MarkdownPane.cpp",
+            "richtext/editor/com/example/richtexteditor/OutlineDrawer.cpp",
+            "richtext/editor/com/example/richtexteditor/OutlineScrim.cpp",
+            "richtext/editor/com/example/richtexteditor/RecoveryCopy.cpp",
+            "richtext/editor/com/example/richtexteditor/RibbonPanel.cpp",
+            "richtext/editor/com/example/richtexteditor/SampleDocument.cpp",
+            "richtext/editor/com/example/richtexteditor/SdocPane.cpp",
+            "richtext/editor/com/example/richtexteditor/StyleReport.cpp"
+          ],
+          "includeDirs": [
+            "richtext/editor"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pdf",
+      "description": "The reusable ui::pdf::PdfEditor displays continuous or single pages, navigates bookmarks, searches and copies text, and edits PDFs with undo and save; inspection tabs expose the core PDF model.",
+      "examples": [
+        {
+          "file": "pdf/playground/com/example/pdfplayground/PdfPlayground.cpp",
+          "title": "PDF Playground using ui::pdf::PdfEditor: continuous scrolling, page and bookmark navigation, zoom and fit modes, search, text selection and copy, native page appearance on Windows, optional diagnostic overlays, and structured editing with undo/redo, Open, Save and Save As; inspection tabs show extracted text, content operations, objects, annotations and document metadata",
+          "apis": [
+            "PdfEditor",
+            "PdfDocument",
+            "PdfDocumentInfo",
+            "PdfDocumentMetadata",
+            "PdfPage",
+            "PdfPages",
+            "PdfRectangle",
+            "PdfLoadOptions",
+            "PdfParseOptions",
+            "PdfParseIssue",
+            "PdfPasswordException",
+            "PdfOutline",
+            "PdfOutlineItem",
+            "PdfOutlineWriter",
+            "PdfDestination",
+            "PdfAnnotation",
+            "PdfAnnotationType",
+            "PdfMarkupAnnotation",
+            "PdfForm",
+            "PdfFormField",
+            "PdfPageContentStream",
+            "PdfContentOperationSequence",
+            "PdfContentOperation",
+            "PdfDocumentTextExtractor",
+            "PdfTextExtractionOptions",
+            "PdfTextPage",
+            "PdfDictionary",
+            "PdfArray",
+            "PdfName",
+            "PdfObject",
+            "PdfObjectType",
+            "PdfObjectReference",
+            "PdfStream",
+            "PdfString",
+            "PdfReal",
+            "PdfInteger",
+            "PdfPrinter",
+            "PrintJob",
+            "Printable",
+            "PageSetup",
+            "Canvas",
+            "TextLayout",
+            "Font",
+            "Typeface",
+            "Paint",
+            "Pen",
+            "Color",
+            "Component",
+            "Container",
+            "TabView",
+            "Tab",
+            "SplitView",
+            "Stack",
+            "Row",
+            "Column",
+            "CodeView",
+            "ListView",
+            "DefaultListModel",
+            "TreeView",
+            "DefaultTreeModel",
+            "Slider",
+            "CheckBox",
+            "Button",
+            "Label",
+            "MenuBar",
+            "Menu",
+            "MenuItem",
+            "Command",
+            "KeyGesture",
+            "FileDialog",
+            "FileDialogRequest",
+            "FileDialogFilter",
+            "FileDialogMode",
+            "FileDialogResult",
+            "Files",
+            "CompletableFuture",
+            "SrishtiWindow",
+            "Application",
+            "PdfRotation",
+            "PdfPosition",
+            "PdfPassword",
+            "PdfDate",
+            "InputDialog",
+            "InputDialogResult",
+            "Dialog",
+            "DialogAction",
+            "DialogResult",
+            "FormLayout",
+            "TextField",
+            "PointerEvent",
+            "PointerButton"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "UiPdfPlayground",
+          "macosBundle": true,
+          "outputDir": "pdf/playground",
+          "supportSources": [
+            "pdf/playground/com/example/pdfplayground/BookmarkCell.cpp",
+            "pdf/playground/com/example/pdfplayground/DocumentEditor.cpp",
+            "pdf/playground/com/example/pdfplayground/DocumentReport.cpp",
+            "pdf/playground/com/example/pdfplayground/GuidePages.cpp",
+            "pdf/playground/com/example/pdfplayground/Navigator.cpp",
+            "pdf/playground/com/example/pdfplayground/PlaygroundView.cpp",
+            "pdf/playground/com/example/pdfplayground/PlaygroundWindow.cpp",
+            "pdf/playground/com/example/pdfplayground/SampleDocument.cpp",
+            "pdf/playground/com/example/pdfplayground/Session.cpp"
+          ],
+          "includeDirs": [
+            "pdf/playground"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "compute",
+    "concurrent",
+    "image",
+    "io",
+    "lang",
+    "pdf",
+    "time",
+    "unicode",
+    "util",
+    "xml"
+  ],
+  "notes": [
+    "Desktop only (Windows, macOS, Linux), and each example opens a window, so the group is excluded from the smoke run.",
+    "An SDK installed without the Desktop UI feature does not ship these."
+  ],
+  "packages": [
+    "ui",
+    "ui/accessibility",
+    "ui/animation",
+    "ui/animation/lottie",
+    "ui/chart",
+    "ui/control",
+    "ui/diagram",
+    "ui/event",
+    "ui/geometry",
+    "ui/graphics",
+    "ui/icon",
+    "ui/layout",
+    "ui/map",
+    "ui/math",
+    "ui/particles",
+    "ui/pdf",
+    "ui/print",
+    "ui/reflect",
+    "ui/richtext",
+    "ui/richtext/format",
+    "ui/scene",
+    "ui/scene3d",
+    "ui/state",
+    "ui/style",
+    "ui/svg",
+    "ui/theme",
+    "ui/undo"
+  ]
+}

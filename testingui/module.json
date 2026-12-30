@@ -1,0 +1,37 @@
+{
+  "module": "testingui",
+  "namespace": "com::srishticpp::testing::ui",
+  "installFeature": "ui",
+  "summary": "Headless UI tests that drive real controls",
+  "startHere": "com/example/testingui/robot/UiRobotDemo.cpp",
+  "capabilities": [
+    {
+      "name": "robot",
+      "description": "Run a component tree headlessly and act on it the way a person would.",
+      "examples": [
+        {
+          "file": "com/example/testingui/robot/UiRobotDemo.cpp",
+          "title": "fill in a form with a robot and read what each gesture did",
+          "apis": [
+            "UiTest",
+            "UiRobot",
+            "EventRecorder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TestingUiRobotDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "testing",
+    "ui"
+  ],
+  "packages": [
+    "testing/ui"
+  ]
+}

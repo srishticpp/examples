@@ -1,0 +1,89 @@
+{
+  "module": "resilience",
+  "namespace": "com::srishticpp::resilience",
+  "installFeature": "resilience",
+  "summary": "Circuit breakers, retries, rate limits and bulkheads",
+  "startHere": "com/example/resilience/RetryDemo.cpp",
+  "capabilities": [
+    {
+      "name": "resilience",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/resilience/CircuitBreakerDemo.cpp",
+          "title": "stop calling a service that is already failing",
+          "apis": [
+            "Function",
+            "IllegalStateException",
+            "Integer",
+            "CircuitBreaker",
+            "CircuitBreakerConfig",
+            "CircuitBreakerOpenException",
+            "CircuitBreakerState"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ResilienceCircuitBreakerDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/resilience/RateLimiterDemo.cpp",
+          "title": "cap how often something may happen",
+          "apis": [
+            "Duration",
+            "Function",
+            "Integer",
+            "RateLimitExceededException",
+            "RateLimiter"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ResilienceRateLimiterDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/resilience/RetryDemo.cpp",
+          "title": "retry a failing call with exponential backoff",
+          "apis": [
+            "Duration",
+            "Function",
+            "IllegalArgumentException",
+            "IllegalStateException",
+            "Integer",
+            "ExponentialBackoff",
+            "RetryPolicy"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ResilienceRetryDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "event",
+    "lang",
+    "time"
+  ],
+  "notes": [
+    "Policies are declared once and then wrap any callable, so the policy and the business logic stay separate.",
+    "Retry only what is transient. `ignore<E>()` exists so that a programming error is not retried three more times."
+  ],
+  "packages": [
+    "resilience",
+    "resilience/bulkhead",
+    "resilience/circuitbreaker",
+    "resilience/fallback",
+    "resilience/ratelimiter",
+    "resilience/retry",
+    "resilience/timeout"
+  ]
+}

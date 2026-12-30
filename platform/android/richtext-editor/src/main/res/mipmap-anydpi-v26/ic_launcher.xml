@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An adaptive icon of two vector drawables, so the app carries no bitmap:
+     every API level the app runs on (30 and up) reads mipmap-anydpi-v26. The
+     monochrome layer is what a themed launcher (Android 13) tints. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

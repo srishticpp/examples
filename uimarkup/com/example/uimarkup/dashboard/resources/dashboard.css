@@ -1,0 +1,24 @@
+/* The dashboard's style sheet: theme tokens only, so the light, dark and high-contrast themes each repaint it with
+   their own palette. The key figures stand out by size and weight, not by a colour of their own. */
+
+.figure {
+   background-color: var(--raised-surface);
+   border-color: var(--border);
+   border-width: 1px;
+   border-radius: 8px;
+}
+
+.figure-value {
+   font-size: 22px;
+   font-weight: bold;
+   color: var(--text);
+}
+
+.status-mark {
+   color: var(--accent);
+}
+
+Chart, PieChart, TableView {
+   border-color: var(--border);
+   border-width: 1px;
+}

@@ -1,0 +1,42 @@
+{
+  "module": "oauth",
+  "namespace": "com::srishticpp::oauth",
+  "installFeature": "oauth",
+  "summary": "OAuth 2.0 and OpenID Connect sign-in and tokens",
+  "startHere": "com/example/oauth/OAuthDemo.cpp",
+  "capabilities": [
+    {
+      "name": "oauth",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/oauth/OAuthDemo.cpp",
+          "title": "discover a provider, sign in through the browser or with a device code, and check the ID token",
+          "apis": [
+            "OAuthProvider",
+            "OAuthClient",
+            "AuthorizationRequest",
+            "DeviceAuthorization",
+            "TokenResponse",
+            "IdToken",
+            "OAuthException"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "target": "OAuthDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "net"
+  ],
+  "packages": [
+    "oauth"
+  ]
+}

@@ -1,0 +1,3 @@
+# Generated demo certificate + key -- do not commit private keys.
+# Run generate-cert.sh to (re)create these.
+*.pem

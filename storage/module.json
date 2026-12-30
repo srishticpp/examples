@@ -1,0 +1,43 @@
+{
+  "module": "storage",
+  "namespace": "com::srishticpp::storage",
+  "installFeature": "storage",
+  "summary": "Provider-neutral binary object storage",
+  "startHere": "com/example/storage/BasicDemo.cpp",
+  "capabilities": [
+    {
+      "name": "storage",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/storage/BasicDemo.cpp",
+          "title": "put an object, get it back, using the in-memory provider",
+          "apis": [
+            "StorageKey",
+            "StoredObject",
+            "InMemoryObjectStorage"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "StorageBasicDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "storage",
+    "storage/file",
+    "storage/memory"
+  ]
+}

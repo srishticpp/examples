@@ -1,0 +1,13 @@
+{
+  "server": {
+    "logging": {
+      "profile": "development"
+    },
+    "limits": {
+      "maxRequestBodyBytes": "2mb"
+    },
+    "accessControl": {
+      "requireTls": false
+    }
+  }
+}

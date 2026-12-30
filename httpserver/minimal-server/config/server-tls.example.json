@@ -1,0 +1,66 @@
+{
+  "server": {
+    "schemaVersion": 1,
+    "bindAddress": "127.0.0.1",
+
+    "http": {
+      "enabled": true,
+      "port": 8080
+    },
+
+    "https": {
+      "enabled": true,
+      "port": 8443,
+      "http3": {
+        "enabled": true
+      },
+      "tls": {
+        "certificateFile": "config/tls/fullchain.pem",
+        "privateKeyFile": "config/tls/privkey.pem"
+      }
+    },
+
+    "ping": {
+      "enabled": true,
+      "path": "/ping"
+    },
+
+    "staticFiles": {
+      "enabled": true,
+      "path": "/",
+      "directory": "static",
+      "index": "index.html",
+      "cacheControl": "no-cache"
+    },
+
+    "shutdown": {
+      "timeout": "30s"
+    },
+
+    "logging": {
+      "enabled": true,
+      "destination": "console",
+      "format": "text"
+    },
+
+    "metricsEndpoint": {
+      "enabled": true,
+      "path": "/metrics"
+    },
+
+    "configEndpoint": {
+      "enabled": true,
+      "path": "/config"
+    },
+
+    "accessControl": {
+      "enabled": true,
+      "usersFile": "config/access/users.json",
+      "rolesFile": "config/access/roles.json"
+    },
+
+    "abuseProtection": {
+      "mode": "disabled"
+    }
+  }
+}

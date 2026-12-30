@@ -1,0 +1,41 @@
+{
+  "module": "serial",
+  "namespace": "com::srishticpp::serial",
+  "installFeature": "serial",
+  "summary": "Serial ports read and written through streams",
+  "startHere": "com/example/serial/SerialDemo.cpp",
+  "capabilities": [
+    {
+      "name": "serial",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/serial/SerialDemo.cpp",
+          "title": "list the serial ports, then open one, send a line and print what comes back, telling a timeout from an unplugged device",
+          "apis": [
+            "SerialPort",
+            "SerialPortInfo",
+            "SerialPortConfig",
+            "SerialReadStatus",
+            "SerialException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SerialDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "serial"
+  ]
+}

@@ -1,0 +1,8 @@
+/* The customer management window's style sheet. It paints only with theme variables, so the light and the dark theme
+   each give it their own colours, and it sets padding only by logical side, so a right-to-left language mirrors it. */
+Label.title { font-size: 1.4em; font-weight: 600 }
+Label.name { font-weight: 600 }
+Label.status { color: var(--secondary-text) }
+Label.error { color: var(--error); font-size: 0.9em }
+TextField, SearchField { padding-inline-start: 10px; padding-inline-end: 10px; border-radius: 6px }
+TextField:focus, SearchField:focus { border-color: var(--accent) }

@@ -1,0 +1,270 @@
+{
+  "module": "lang",
+  "namespace": "com::srishticpp::lang",
+  "installFeature": "core",
+  "summary": "Core types, strings, memory handles, reflection and processes",
+  "startHere": "com/example/lang/basics/HelloDemo.cpp",
+  "capabilities": [
+    {
+      "name": "basics",
+      "description": "The everyday types: strings, numbers, objects, errors, absence.",
+      "examples": [
+        {
+          "file": "com/example/lang/basics/BoxedPrimitivesDemo.cpp",
+          "title": "boxed primitives Integer and Boolean",
+          "apis": [
+            "Boolean",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangBoxedPrimitivesDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/lang/basics/ExceptionsDemo.cpp",
+          "title": "throwing and catching framework exceptions",
+          "apis": [
+            "IllegalArgumentException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangExceptionsDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/lang/basics/HelloDemo.cpp",
+          "title": "Minimal Srishti Core program: print a line to standard output",
+          "apis": [],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangHelloDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/lang/basics/ObjectDemo.cpp",
+          "title": "extending DefaultObject for value semantics",
+          "apis": [
+            "HashCode",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangObjectDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/lang/basics/Point.cpp"
+          ]
+        },
+        {
+          "file": "com/example/lang/basics/OptionalDemo.cpp",
+          "title": "the Optional container",
+          "apis": [],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangOptionalDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/lang/basics/StringBuilderDemo.cpp",
+          "title": "the mutable StringBuilder",
+          "apis": [
+            "StringBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangStringBuilderDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/lang/basics/StringDemo.cpp",
+          "title": "String value operations",
+          "apis": [],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangStringDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "numbers",
+      "description": "Arbitrary-precision integers and decimals.",
+      "examples": [
+        {
+          "file": "com/example/lang/numbers/BigDecimalDemo.cpp",
+          "title": "exact decimal arithmetic for money and other decimal data",
+          "apis": [
+            "BigDecimal",
+            "MathContext",
+            "RoundingMode"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangBigDecimalDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/lang/numbers/BigIntegerDemo.cpp",
+          "title": "integers with no width limit",
+          "apis": [
+            "BigInteger"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangBigIntegerDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "reflection",
+      "description": "Inspect and invoke types at runtime.",
+      "examples": [
+        {
+          "file": "com/example/lang/reflection/AnnotationsDemo.cpp",
+          "title": "declaring and reading annotations",
+          "apis": [
+            "Annotation",
+            "Field",
+            "Class"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangReflectionAnnotationsDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/lang/reflection/PersonRecord.reflect.cpp"
+          ]
+        },
+        {
+          "file": "com/example/lang/reflection/ConstructorDemo.cpp",
+          "title": "constructing objects reflectively",
+          "apis": [
+            "Constructor",
+            "Class"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangReflectionConstructorDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/lang/reflection/Contact.cpp",
+            "com/example/lang/reflection/Contact.reflect.cpp"
+          ]
+        },
+        {
+          "file": "com/example/lang/reflection/FieldAccessDemo.cpp",
+          "title": "reading and writing fields reflectively",
+          "apis": [
+            "Field",
+            "Any",
+            "Class"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangReflectionFieldAccessDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/lang/reflection/Student.reflect.cpp"
+          ]
+        },
+        {
+          "file": "com/example/lang/reflection/MetadataDemo.cpp",
+          "title": "Class metadata introspection",
+          "apis": [
+            "Field",
+            "Method",
+            "Class"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangReflectionMetadataDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/lang/reflection/Author.cpp",
+            "com/example/lang/reflection/Author.reflect.cpp"
+          ]
+        },
+        {
+          "file": "com/example/lang/reflection/MethodInvokeDemo.cpp",
+          "title": "invoking methods reflectively",
+          "apis": [
+            "Method",
+            "Any",
+            "Class"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangReflectionMethodInvokeDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/lang/reflection/Assistant.cpp",
+            "com/example/lang/reflection/Assistant.reflect.cpp"
+          ]
+        },
+        {
+          "file": "com/example/lang/reflection/ReflectionGuide.cpp",
+          "title": "A tour of the runtime reflection API",
+          "apis": [
+            "Any",
+            "Class",
+            "Annotation",
+            "Constructor",
+            "EnumConstant",
+            "Field",
+            "Method",
+            "Parameter",
+            "TypeDescriptor"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LangReflectionGuideDemo",
+          "supportSources": [
+            "com/example/lang/reflection/Person.cpp",
+            "com/example/lang/reflection/Person.reflect.cpp",
+            "com/example/lang/reflection/PersonStatus.reflect.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [],
+  "packages": [
+    "lang",
+    "lang/management",
+    "lang/reflect",
+    "lang/serialize"
+  ]
+}

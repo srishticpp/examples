@@ -1,0 +1,286 @@
+{
+  "module": "video",
+  "namespace": "com::srishticpp::video",
+  "installFeature": "video",
+  "summary": "Video containers, frames, processing and playback",
+  "startHere": "com/example/video/capabilities/VideoCapabilitiesDemo.cpp",
+  "capabilities": [
+    {
+      "name": "capabilities",
+      "description": "Ask what the platform supports before depending on it.",
+      "examples": [
+        {
+          "file": "com/example/video/capabilities/VideoCapabilitiesDemo.cpp",
+          "title": "what this runtime's video stack supports",
+          "apis": [
+            "VideoCapabilities",
+            "VideoCodec",
+            "VideoContainer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoCapabilitiesDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/video/capabilities/VideoProbeDemo.cpp",
+          "title": "read a container's header without decoding any media",
+          "apis": [
+            "VideoIO",
+            "VideoMetadata",
+            "VideoTrack"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoProbeDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "decode",
+      "description": "Read an encoded stream into frames or samples.",
+      "examples": [
+        {
+          "file": "com/example/video/decode/VideoAsyncReadDemo.cpp",
+          "title": "queue reads on a worker thread, collect futures in order",
+          "apis": [
+            "AsyncVideoReader",
+            "VideoFrame",
+            "VideoSource"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoAsyncReadDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/video/decode/VideoReadDemo.cpp",
+          "title": "decode a file frame by frame and print timing",
+          "apis": [
+            "VideoFrame",
+            "VideoIO",
+            "VideoReader"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoReadDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "encode",
+      "description": "Write frames or samples into an encoded stream.",
+      "examples": [
+        {
+          "file": "com/example/video/encode/VideoWriteDemo.cpp",
+          "title": "synthesize a moving gradient and write an SRV clip",
+          "apis": [
+            "FrameRate",
+            "TimeBase",
+            "VideoCodec",
+            "VideoContainer",
+            "VideoFrame",
+            "VideoPixelFormat",
+            "VideoTime",
+            "VideoWriterBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoWriteDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "description": "Avoid the copy, or the work, when it is not needed.",
+      "examples": [
+        {
+          "file": "com/example/video/performance/VideoZeroCopyDemo.cpp",
+          "title": "adopt caller-owned arrays and read planes without copies",
+          "apis": [
+            "TimeBase",
+            "VideoFrame",
+            "VideoPixelFormat",
+            "VideoTime"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoZeroCopyDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "pipeline",
+      "description": "Chain stages into one processing run.",
+      "examples": [
+        {
+          "file": "com/example/video/pipeline/VideoPipelineDemo.cpp",
+          "title": "compose per-frame processing once, apply it per frame",
+          "apis": [
+            "VideoCodec",
+            "VideoContainer",
+            "VideoPipeline",
+            "VideoSource",
+            "VideoTranscodeOptions",
+            "VideoTranscoder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoPipelineDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/video/pipeline/VideoSyncDemo.cpp",
+          "title": "drive presentation decisions from a manual clock",
+          "apis": [
+            "MediaClock",
+            "MediaSynchronizer",
+            "SyncDecision",
+            "TimeBase",
+            "VideoTime",
+            "Duration"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoSyncDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "processing",
+      "description": "Transform the data: convert, trim, mix, resample, scale.",
+      "examples": [
+        {
+          "file": "com/example/video/processing/VideoConvertDemo.cpp",
+          "title": "one-call transcoding with progress reporting",
+          "apis": [
+            "VideoCodec",
+            "VideoContainer",
+            "VideoPixelFormat",
+            "VideoProgressListener",
+            "VideoSource",
+            "VideoTime",
+            "VideoTranscodeOptions",
+            "VideoTranscoder",
+            "File"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoConvertDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/video/processing/PrintProgress.cpp"
+          ]
+        },
+        {
+          "file": "com/example/video/processing/VideoFrameRateDemo.cpp",
+          "title": "retime a clip onto a different output grid",
+          "apis": [
+            "FrameRate",
+            "FrameRateConversionMethod",
+            "VideoCodec",
+            "VideoContainer",
+            "VideoSource",
+            "VideoTranscodeOptions",
+            "VideoTranscoder",
+            "File",
+            "Long"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoFrameRateDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/video/processing/VideoThumbnailDemo.cpp",
+          "title": "seek into a file and save one frame as a PNG",
+          "apis": [
+            "VideoFrame",
+            "VideoIO",
+            "VideoPixelFormat",
+            "VideoProcessor",
+            "VideoReader",
+            "ImageIO",
+            "Long",
+            "Duration"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoThumbnailDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "provider",
+      "description": "Add a format of the application's own.",
+      "examples": [
+        {
+          "file": "com/example/video/provider/CustomVideoFormatDemo.cpp",
+          "title": "implementing a provider that reads a video format of your own",
+          "apis": [
+            "VideoMediaProvider",
+            "VideoMedia",
+            "VideoMediaInput",
+            "VideoMediaSink",
+            "VideoIO",
+            "VideoCapabilities"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "VideoCustomFormatDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/video/provider/GreyVideo.cpp",
+            "com/example/video/provider/GreyVideoProvider.cpp"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "audio",
+    "collection",
+    "compute",
+    "concurrent",
+    "image",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "video",
+    "video/camera",
+    "video/spi"
+  ]
+}

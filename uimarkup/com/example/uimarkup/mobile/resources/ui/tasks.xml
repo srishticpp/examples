@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The task list: a summary, the tasks through an item template, an empty state while there are none, and New task.
+     A tap on a row opens it; its handlers and bindings are the including window's controller's. -->
+<Column xmlns="https://srishticpp.com/ui/markup/1"
+        xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+        xmlns:app="cpp:com::example::uimarkup::mobile"
+        spacing="8" visible="${onTasks}">
+   <Row spacing="8">
+      <Label s:id="summary" text="${summary}" secondary="true" Row.grow="1" Row.verticalAlignment="CENTER"/>
+      <Button s:id="add" text="%mobile.tasks.add" primary="true" onAction="#addTask"/>
+   </Row>
+   <ListView s:id="taskList" itemType="app:Task" model="${tasks}" accessibleName="%mobile.tasks.list" rowHeight="48"
+             visible="${hasTasks}" onSelectionChanged="#openChosen" onAction="#activateChosen" Column.grow="1">
+      <ListView.itemTemplate>
+         <Row spacing="8">
+            <Label text="${item.title}" overflow="ELLIPSIS" Row.grow="1" Row.verticalAlignment="CENTER"/>
+            <Badge text="%mobile.tasks.doneBadge" kind="SUCCESS" visible="${item.done}"
+                   Row.verticalAlignment="CENTER"/>
+         </Row>
+      </ListView.itemTemplate>
+   </ListView>
+   <EmptyState s:id="empty" title="%mobile.empty.title" detail="%mobile.empty.detail" visible="${empty}"
+               Column.grow="1"/>
+</Column>

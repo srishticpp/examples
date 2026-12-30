@@ -1,0 +1,85 @@
+{
+  "module": "xml",
+  "namespace": "com::srishticpp::xml",
+  "installFeature": "xml",
+  "summary": "XML parsing, writing and document models",
+  "startHere": "com/example/xml/ParseDemo.cpp",
+  "capabilities": [
+    {
+      "name": "mapper",
+      "description": "Bind a document to a class instead of walking it by hand.",
+      "examples": [
+        {
+          "file": "com/example/xml/mapper/MapperGuide.cpp",
+          "title": "Map XML to and from reflected classes with annotations",
+          "apis": [
+            "XmlMapper",
+            "ArrayList",
+            "Date",
+            "TimeZone"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "XmlMapperGuide",
+          "supportSources": [
+            "com/example/xml/mapper/Person.cpp",
+            "com/example/xml/mapper/AccessCodeConverter.cpp",
+            "com/example/xml/mapper/AccessCodeConverter.reflect.cpp",
+            "com/example/xml/mapper/Person.reflect.cpp",
+            "com/example/xml/mapper/PersonStatus.reflect.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "xml",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/xml/BuildDemo.cpp",
+          "title": "build an XmlDocument/XmlElement tree by hand and serialize it",
+          "apis": [
+            "Xml",
+            "XmlDocument",
+            "XmlElement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "XmlBuildDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/xml/ParseDemo.cpp",
+          "title": "parse a document, read its structure, and pretty-print it",
+          "apis": [
+            "Xml",
+            "XmlDocument",
+            "XmlElement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "XmlParseDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "xml"
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "module": "httpclient",
+  "namespace": "com::srishticpp::http::client",
+  "installFeature": "httpclient",
+  "summary": "HTTP client requests, responses and connections",
+  "startHere": "com/example/httpclient/requests/GetDemo.cpp",
+  "capabilities": [
+    {
+      "name": "authentication",
+      "description": "Prove who the caller is before the request proceeds.",
+      "examples": [
+        {
+          "file": "com/example/httpclient/authentication/BasicAuthDemo.cpp",
+          "title": "answering HTTP authentication challenges",
+          "apis": [
+            "HttpAuthenticator",
+            "HttpClient",
+            "HttpCredentialsAuthenticator",
+            "HttpRequest",
+            "HttpResponse",
+            "URI"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientBasicAuthDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "caching",
+      "description": "Reuse a previous response instead of repeating the round trip.",
+      "examples": [
+        {
+          "file": "com/example/httpclient/caching/CacheDemo.cpp",
+          "title": "caching responses to avoid repeat round-trips",
+          "apis": [
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "URI"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientCacheDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cookies",
+      "description": "Keep session cookies across requests.",
+      "examples": [
+        {
+          "file": "com/example/httpclient/cookies/CookieDemo.cpp",
+          "title": "automatic cookie handling with a CookieManager",
+          "apis": [
+            "CookieManager",
+            "CookiePolicy",
+            "CookieStore",
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "URI"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientCookieDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "requests",
+      "description": "Build and send a request.",
+      "examples": [
+        {
+          "file": "com/example/httpclient/requests/GetDemo.cpp",
+          "title": "perform a synchronous HTTP GET and print the result",
+          "apis": [
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "URI"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientGetDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/httpclient/requests/PostJsonDemo.cpp",
+          "title": "POST a JSON request body with a content-type header",
+          "apis": [
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "URI",
+            "HttpBody"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientPostJsonDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/httpclient/requests/RedirectDemo.cpp",
+          "title": "follow HTTP redirects automatically",
+          "apis": [
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "RedirectPolicy",
+            "URI"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientRedirectDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resilience",
+      "description": "Automatic retries with backoff via retrypolicy.",
+      "examples": [
+        {
+          "file": "com/example/httpclient/resilience/RetryDemo.cpp",
+          "title": "automatic retries with backoff via RetryPolicy",
+          "apis": [
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "RetryPolicy",
+            "URI",
+            "Duration"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientRetryDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/httpclient/resilience/TimeoutDemo.cpp",
+          "title": "configure timeouts and handle a timeout failure",
+          "apis": [
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "HttpTimeoutException",
+            "URI",
+            "Duration"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientTimeoutDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "responses",
+      "description": "Read what came back.",
+      "examples": [
+        {
+          "file": "com/example/httpclient/responses/GzipResponseDemo.cpp",
+          "title": "request gzip and read the transparently decoded body",
+          "apis": [
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse",
+            "URI"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "target": "HttpClientGzipResponseDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "http",
+    "http3",
+    "io",
+    "json",
+    "lang",
+    "log",
+    "net",
+    "nio",
+    "quic",
+    "time",
+    "unicode",
+    "util",
+    "xml"
+  ],
+  "packages": [
+    "http/client"
+  ]
+}

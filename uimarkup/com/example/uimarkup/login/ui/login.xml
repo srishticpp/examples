@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The login window. Every text is a %key from strings/login*.properties; every value the reader changes is bound two
+  ways to the controller; the validators below judge each keystroke; the style sheet paints with theme variables, so
+  it reads the same in the light and the dark theme the title bar's theme control picks. The content root hears the keys the focus does not take: Escape.
+-->
+<SrishtiWindow xmlns="https://srishticpp.com/ui/markup/1"
+               xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+               xmlns:app="cpp:com::example::uimarkup::login"
+               s:controller="app:LoginController"
+               s:stylesheets="@style/styles/login.css"
+               title="%login.window.title" statusShown="false">
+   <s:define>
+      <!-- A user name: letters, digits, dots, dashes and underscores, 3 to 32 of them. Any other character is refused
+           as it is typed; fewer than 3 is a prefix, kept but refused at commit. -->
+      <RegexValidator s:id="userNameRule" regex="[A-Za-z0-9._-]{3,32}"/>
+      <!-- A password: 8 to 64 characters of any kind. -->
+      <RegexValidator s:id="passwordRule" regex=".{8,64}"/>
+   </s:define>
+   <Column styleClass="page" onKeyDown="#keyPressed">
+      <!-- The language; the theme is the title bar's own control, which the style sheet follows. -->
+      <Row spacing="12" Column.margin="12 16 0 16">
+         <SegmentedControl s:id="language" selectedIndex="${language, twoWay}" enabled="${idle}"
+                           accessibleName="%login.language">
+            <SegmentedControl.segments>
+               <Segment s:factory="of" text="English"/>
+               <Segment s:factory="of" text="Español"/>
+               <Segment s:factory="of" text="العربية"/>
+            </SegmentedControl.segments>
+         </SegmentedControl>
+      </Row>
+      <Column spacing="14" Column.margin="28 40 24 40" Column.grow="1">
+         <Label s:id="heading" text="%login.heading" heading="true" styleClass="title"/>
+         <Label s:id="subheading" text="%login.subheading" secondary="true" visible="${signedOut}"/>
+         <Column s:id="form" spacing="14" visible="${signedOut}">
+            <Column spacing="4">
+               <Label text="%login.userName"/>
+               <TextField s:id="userField" text="${userName, twoWay}" validator="$userNameRule" enabled="${idle}"
+                          placeholder="%login.userName.placeholder" accessibleName="%login.userName"
+                          onAction="#signIn" onFocusLost="#fieldLeft"/>
+               <!-- Always laid out, empty when there is no error: an error that comes as the focus leaves the field,
+                    on a press on Sign in, moves nothing under the pointer, so the press still lands. -->
+               <Label s:id="userNameError" styleClass="error" text="${userNameError}"/>
+            </Column>
+            <Column spacing="4">
+               <Label text="%login.password"/>
+               <PasswordField s:id="passwordField" text="${password, twoWay}" validator="$passwordRule"
+                              enabled="${idle}" placeholder="%login.password.placeholder"
+                              accessibleName="%login.password" onAction="#signIn"
+                              onFocusLost="#fieldLeft"/>
+               <Label s:id="passwordError" styleClass="error" text="${passwordError}"/>
+            </Column>
+            <CheckBox s:id="remember" text="%login.remember" selected="${remember, twoWay}" enabled="${idle}"/>
+            <Row spacing="10">
+               <Button s:id="signInButton" text="%login.signIn" primary="true" styleClass="wide" enabled="${idle}"
+                       onAction="#signIn"/>
+               <Button s:id="cancelButton" text="%login.cancel" onAction="#cancel"/>
+               <Spinner s:id="spinner" diameter="20" spinning="${busy}" visible="${busy}"
+                        Row.verticalAlignment="CENTER"/>
+            </Row>
+            <!-- Below the buttons: a message that comes as a check starts or ends moves only what is under it, never
+                 Sign in or Cancel from under the pointer. -->
+            <Banner s:id="banner" visible="${messageShown}"/>
+            <Label text="%login.hint" styleClass="hint"/>
+         </Column>
+         <Column s:id="welcomePanel" spacing="14" visible="${signedIn}">
+            <Label s:id="welcome" text="${welcome}" heading="true"/>
+            <Label text="%login.welcome.detail" secondary="true"/>
+            <Row>
+               <Button s:id="signOutButton" text="%login.signOut" onAction="#signOut"/>
+            </Row>
+         </Column>
+      </Column>
+   </Column>
+</SrishtiWindow>

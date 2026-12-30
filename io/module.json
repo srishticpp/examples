@@ -1,0 +1,159 @@
+{
+  "module": "io",
+  "namespace": "com::srishticpp::io",
+  "installFeature": "core",
+  "summary": "Files, streams and compression",
+  "startHere": "com/example/io/files/FileReadWriteDemo.cpp",
+  "capabilities": [
+    {
+      "name": "archive",
+      "description": "Read and write ZIP and TAR archives.",
+      "examples": [
+        {
+          "file": "com/example/io/archive/TarArchiveDemo.cpp",
+          "title": "create, inspect and extract TAR archives",
+          "apis": [
+            "File",
+            "Files",
+            "Tar",
+            "TarFile",
+            "TarOutputStream"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "IoTarArchiveDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/io/archive/ZipArchiveDemo.cpp",
+          "title": "create, inspect and extract a ZIP archive",
+          "apis": [
+            "File",
+            "Files",
+            "Zip",
+            "ZipFile",
+            "ZipOutputStream"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "IoZipArchiveDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "buffers",
+      "description": "Fill a buffer, flip it, drain it -- the cursor discipline every channel read and write depends on.",
+      "examples": [
+        {
+          "file": "com/example/io/buffers/ByteBufferDemo.cpp",
+          "title": "a ByteBuffer is a cursor over bytes, not a byte array",
+          "apis": [
+            "ByteBuffer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "IoByteBufferDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "compression",
+      "description": "Compress and decompress a stream.",
+      "examples": [
+        {
+          "file": "com/example/io/compression/CompressionDemo.cpp",
+          "title": "deflate round-trip",
+          "apis": [
+            "Deflater",
+            "Inflater"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "IoCompressionDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "files",
+      "description": "Read and write files on disk.",
+      "examples": [
+        {
+          "file": "com/example/io/files/FileReadWriteDemo.cpp",
+          "title": "round-tripping text through a filesystem file",
+          "apis": [
+            "FileReader",
+            "FileWriter"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "IoFileReadWriteDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "streams",
+      "description": "Read and write byte and character streams.",
+      "examples": [
+        {
+          "file": "com/example/io/streams/BufferedStreamsDemo.cpp",
+          "title": "buffered character streams",
+          "apis": [
+            "BufferedReader",
+            "BufferedWriter",
+            "StringReader",
+            "StringWriter"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "IoBufferedStreamsDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/io/streams/StringStreamsDemo.cpp",
+          "title": "in-memory streams and writers",
+          "apis": [
+            "ByteArrayOutputStream",
+            "StringWriter"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "IoStringStreamsDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "lang",
+    "time"
+  ],
+  "notes": [
+    "ByteBuffer and its friends live in the `nio` namespace but are owned and linked by this module, which is why their example is here. The channel classes are in [`nio`](../nio/)."
+  ],
+  "packages": [
+    "io",
+    "io/archive",
+    "io/archive/tar",
+    "io/archive/zip",
+    "io/compression",
+    "nio"
+  ]
+}

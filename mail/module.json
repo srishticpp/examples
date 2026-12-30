@@ -1,0 +1,51 @@
+{
+  "module": "mail",
+  "namespace": "com::srishticpp::mail",
+  "installFeature": "mail",
+  "summary": "Email messages, addresses, MIME and templated mail",
+  "startHere": "com/example/mail/EmailMessageDemo.cpp",
+  "capabilities": [
+    {
+      "name": "mail",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/mail/EmailMessageDemo.cpp",
+          "title": "build an email message without choosing a transport",
+          "apis": [
+            "EmailAddress",
+            "EmailAddressList",
+            "EmailHtmlBody",
+            "EmailMessage",
+            "EmailTextBody"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "MailEmailMessageDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "io",
+    "json",
+    "lang",
+    "templates",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "notes": [
+    "The email model only. smtpclient sends and imapclient reads; both speak these types."
+  ],
+  "packages": [
+    "mail",
+    "mail/templating"
+  ]
+}

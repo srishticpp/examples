@@ -1,0 +1,126 @@
+{
+  "module": "event",
+  "namespace": "com::srishticpp::event",
+  "installFeature": "event",
+  "summary": "Typed in-process application events",
+  "startHere": "com/example/event/PublishSubscribeDemo.cpp",
+  "capabilities": [
+    {
+      "name": "event",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/event/AsyncPublishDemo.cpp",
+          "title": "publish without blocking the calling thread",
+          "apis": [
+            "Event",
+            "EventBus",
+            "EventDispatchResult",
+            "ThreadPoolExecutor",
+            "Function"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "EventAsyncPublishDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/event/ReportRequested.cpp"
+          ]
+        },
+        {
+          "file": "com/example/event/ErrorHandlingDemo.cpp",
+          "title": "one failing listener must not stop the others",
+          "apis": [
+            "Event",
+            "EventBus",
+            "EventDispatchResult",
+            "EventErrorHandler",
+            "Function",
+            "IllegalStateException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "EventErrorHandlingDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/event/UserRegistered.cpp",
+            "com/example/event/ReportingErrorHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/event/FilteredSubscriptionDemo.cpp",
+          "title": "deliver only the events a listener actually cares about",
+          "apis": [
+            "Event",
+            "EventBus",
+            "EventDispatchResult",
+            "Function"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "EventFilteredSubscriptionDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/event/PaymentReceived.cpp"
+          ]
+        },
+        {
+          "file": "com/example/event/ListenerPriorityDemo.cpp",
+          "title": "control the order listeners run in for one event type",
+          "apis": [
+            "Event",
+            "EventBus",
+            "ListenerPriority",
+            "Function"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "EventListenerPriorityDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/event/ConfigurationChanged.cpp"
+          ]
+        },
+        {
+          "file": "com/example/event/PublishSubscribeDemo.cpp",
+          "title": "publish a typed event and receive it on a subscriber",
+          "apis": [
+            "Event",
+            "EventBus",
+            "EventDispatchResult",
+            "EventSubscription",
+            "Function"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "EventPublishSubscribeDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/event/OrderCreated.cpp"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time"
+  ],
+  "notes": [
+    "Delivery is local and transient: there is no transport, persistence, retry, or backpressure. Every example is self-contained and needs no broker."
+  ],
+  "packages": [
+    "event"
+  ]
+}

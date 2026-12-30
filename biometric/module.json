@@ -1,0 +1,43 @@
+{
+  "module": "biometric",
+  "namespace": "com::srishticpp::biometric",
+  "installFeature": "biometric",
+  "summary": "Fingerprint, face and device PIN verification",
+  "startHere": "com/example/biometric/BiometricDemo.cpp",
+  "capabilities": [
+    {
+      "name": "biometric",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/biometric/BiometricDemo.cpp",
+          "title": "ask whether the device can verify its owner, then show the system's prompt and report how it ended, from a console program",
+          "apis": [
+            "BiometricAuthenticator",
+            "BiometricRequest",
+            "BiometricResult",
+            "BiometricAvailability",
+            "BiometricPolicy",
+            "BiometricOutcome"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "requiresUser": true,
+          "target": "BiometricDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "biometric"
+  ]
+}

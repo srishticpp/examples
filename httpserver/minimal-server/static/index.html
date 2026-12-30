@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#173f35">
+  <title>Srishti Service Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#/overview" aria-label="Srishti Service Console home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>
+          <strong>Srishti</strong>
+          <small>Service console</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#/overview" data-nav="overview">Overview</a>
+        <a href="#/users" data-nav="users">Users</a>
+        <a href="#/playground" data-nav="playground">Playground</a>
+        <a href="#/admin" data-nav="admin">Admin</a>
+      </nav>
+
+      <div id="server-status" class="status-pill status-checking" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Checking server</span>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer>
+      <span>Srishti minimal HTTP server</span>
+      <span>Framework-free UI · Same-origin API</span>
+    </footer>
+  </div>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

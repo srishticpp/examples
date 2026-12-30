@@ -1,0 +1,170 @@
+{
+  "module": "crypto",
+  "namespace": "com::srishticpp::crypto",
+  "installFeature": "core",
+  "summary": "Cryptographic keys, signatures, hashes and ciphers",
+  "startHere": "com/example/crypto/digest/MessageDigestDemo.cpp",
+  "capabilities": [
+    {
+      "name": "cipher",
+      "description": "Encrypt and decrypt with symmetric algorithms.",
+      "examples": [
+        {
+          "file": "com/example/crypto/cipher/CipherAesCbcDemo.cpp",
+          "title": "AES-CBC encryption from a raw key + IV",
+          "apis": [
+            "Cipher",
+            "IvParameterSpec",
+            "SecretKeySpec",
+            "Charset",
+            "HexFormat"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoCipherAesCbcDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/crypto/cipher/CipherAesGcmDemo.cpp",
+          "title": "authenticated encryption with AES-GCM",
+          "apis": [
+            "Cipher",
+            "GCMParameterSpec",
+            "KeyGenerator",
+            "SecretKey",
+            "Charset",
+            "SecureRandom",
+            "HexFormat"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoCipherAesGcmDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "digest",
+      "description": "Hash and authenticate a message.",
+      "examples": [
+        {
+          "file": "com/example/crypto/digest/MacDemo.cpp",
+          "title": "a keyed message authentication code (HMAC)",
+          "apis": [
+            "Mac",
+            "SecretKey",
+            "HexFormat"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoMacDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/crypto/digest/MessageDigestDemo.cpp",
+          "title": "hashing with a MessageDigest",
+          "apis": [
+            "MessageDigest",
+            "HexFormat"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoMessageDigestDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "keys",
+      "description": "Generate, store, and distribute key material.",
+      "examples": [
+        {
+          "file": "com/example/crypto/keys/CertificateDemo.cpp",
+          "title": "parsing an X.509 certificate",
+          "apis": [
+            "Charset",
+            "CertificateFactory",
+            "X509Certificate"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoCertificateDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/crypto/keys/KeyGeneratorDemo.cpp",
+          "title": "generating a symmetric key with KeyGenerator",
+          "apis": [
+            "KeyGenerator",
+            "SecretKey"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoKeyGeneratorDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/crypto/keys/KeyStoreDemo.cpp",
+          "title": "storing certificates in a KeyStore",
+          "apis": [
+            "Charset",
+            "Certificate",
+            "CertificateFactory",
+            "KeyStore"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoKeyStoreDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "random",
+      "description": "Generate unpredictable values safely.",
+      "examples": [
+        {
+          "file": "com/example/crypto/random/SecureRandomDemo.cpp",
+          "title": "cryptographically strong random bytes",
+          "apis": [
+            "SecureRandom",
+            "Base64",
+            "HexFormat"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CryptoSecureRandomDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "crypto",
+    "security"
+  ]
+}

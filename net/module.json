@@ -1,0 +1,92 @@
+{
+  "module": "net",
+  "namespace": "com::srishticpp::net",
+  "installFeature": "core",
+  "summary": "Sockets, TLS and network addresses",
+  "startHere": "com/example/net/UriUrlDemo.cpp",
+  "capabilities": [
+    {
+      "name": "net",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/net/DatagramEchoDemo.cpp",
+          "title": "a UDP datagram round-trip over loopback",
+          "apis": [
+            "DatagramPacket",
+            "DatagramSocket",
+            "InetAddress",
+            "Charset"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "NetDatagramEchoDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/net/InetAddressDemo.cpp",
+          "title": "inspecting an IP address with InetAddress",
+          "apis": [
+            "InetAddress"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "NetInetAddressDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/net/TcpEchoDemo.cpp",
+          "title": "a minimal TCP echo over loopback",
+          "apis": [
+            "InetAddress",
+            "InetSocketAddress",
+            "ServerSocket",
+            "Socket",
+            "InputStream",
+            "OutputStream",
+            "StringBuilder",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "NetTcpEchoDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/net/UriUrlDemo.cpp",
+          "title": "parsing URLs and URIs (no sockets)",
+          "apis": [
+            "URI",
+            "URL"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "NetUriUrlDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "io",
+    "lang",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "packages": [
+    "net",
+    "net/ssl"
+  ]
+}

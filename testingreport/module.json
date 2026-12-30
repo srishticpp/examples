@@ -1,0 +1,60 @@
+{
+  "module": "testingreport",
+  "namespace": "com::srishticpp::testing::report",
+  "installFeature": "testing",
+  "summary": "Console, JUnit XML and JSON test reports",
+  "startHere": "com/example/testingreport/ReportingExample.cpp",
+  "capabilities": [
+    {
+      "name": "reports",
+      "description": "Emit a report a CI server can read.",
+      "examples": [
+        {
+          "file": "com/example/testingreport/ReportingExample.cpp",
+          "title": "Produce a JUnit XML report a CI server can ingest",
+          "apis": [
+            "JUnitXmlTestReporter",
+            "ConsoleTestReporter",
+            "JsonTestReporter",
+            "TestDescriptor"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TestingReportDemo",
+          "supportSources": [
+            "com/example/testingreport/test_TestingReportExamples.cpp",
+            "com/example/testingreport/test_TestingReportAdvancedExamples.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/testingreport/test_TestingReportExamples.cpp",
+          "title": "Check the generated report's structure",
+          "apis": [],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        },
+        {
+          "file": "com/example/testingreport/test_TestingReportAdvancedExamples.cpp",
+          "title": "Report failures, skips, and timings",
+          "apis": [],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "json",
+    "testing",
+    "xml"
+  ],
+  "notes": [
+    "The report format is the machine boundary between the test run and CI, so it is asserted on rather than eyeballed."
+  ],
+  "packages": [
+    "testing/report"
+  ]
+}

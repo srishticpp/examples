@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon's foreground: resources/RichTextEditorIcon.svg (in the
+     desktop example) as a vector drawable, a page of styled text with a
+     formula on it, drawn at 62% about the centre, inside the circle every
+     launcher's mask keeps (66 of the 108 dp). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <group android:pivotX="512" android:pivotY="512" android:scaleX="0.62" android:scaleY="0.62">
+        <!-- The page's shadow. -->
+        <group android:translateX="14" android:translateY="22">
+            <path android:fillColor="#1B1F5E" android:fillAlpha="0.28"
+                android:pathData="M262,186 H646 L782,322 V846 Q782,870 758,870 H262 Q238,870 238,846 V210 Q238,186 262,186 Z" />
+        </group>
+        <!-- The page, and its turned-down corner. -->
+        <path android:fillColor="#FFFFFF" android:pathData="M262,186 H646 L782,322 V846 Q782,870 758,870 H262 Q238,870 238,846 V210 Q238,186 262,186 Z" />
+        <path android:pathData="M646,186 L782,322 H670 Q646,322 646,298 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="646" android:startY="186"
+                    android:endX="782" android:endY="322">
+                    <item android:offset="0" android:color="#FFDCE3F5" />
+                    <item android:offset="1" android:color="#FFB9C4E2" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <!-- A heading, then body lines, a highlighted word on the last. -->
+        <path android:fillColor="#1F2A5C" android:pathData="M328.0,262 h226.0 a22.0,22.0 0 0 1 0,44.0 h-226.0 a22.0,22.0 0 0 1 0,-44.0 z" />
+        <path android:fillColor="#9AA6C8" android:pathData="M317.0,350 h386.0 a11.0,11.0 0 0 1 0,22.0 h-386.0 a11.0,11.0 0 0 1 0,-22.0 z" />
+        <path android:fillColor="#9AA6C8" android:pathData="M317.0,400 h350.0 a11.0,11.0 0 0 1 0,22.0 h-350.0 a11.0,11.0 0 0 1 0,-22.0 z" />
+        <path android:fillColor="#9AA6C8" android:pathData="M317.0,450 h386.0 a11.0,11.0 0 0 1 0,22.0 h-386.0 a11.0,11.0 0 0 1 0,-22.0 z" />
+        <path android:fillColor="#FFC23D" android:pathData="M317.0,500 h128.0 a11.0,11.0 0 0 1 0,22.0 h-128.0 a11.0,11.0 0 0 1 0,-22.0 z" />
+        <path android:fillColor="#9AA6C8" android:pathData="M485.0,500 h138.0 a11.0,11.0 0 0 1 0,22.0 h-138.0 a11.0,11.0 0 0 1 0,-22.0 z" />
+        <!-- The formula: a summation sign and x squared, in the accent colour. -->
+        <path android:fillColor="#4A5BFF"
+            android:pathData="M330,590 H470 V630 H392 L446,690 L392,750 H474 V790 H330 V754 L392,690 L330,626 Z" />
+        <path android:strokeColor="#4A5BFF" android:strokeWidth="30" android:strokeLineCap="round"
+            android:pathData="M520,640 L620,780 M620,640 L520,780" />
+        <path android:strokeColor="#4A5BFF" android:strokeWidth="20" android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M648,630 Q648,596 684,596 Q718,596 718,628 Q718,652 690,676 L650,712 H722" />
+    </group>
+</vector>

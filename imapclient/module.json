@@ -1,0 +1,158 @@
+{
+  "module": "imapclient",
+  "namespace": "com::srishticpp::mail::imap",
+  "installFeature": "imapclient",
+  "summary": "IMAP client for reading and managing mailboxes",
+  "startHere": "com/example/imapclient/ReadOnlyAgentDemo.cpp",
+  "capabilities": [
+    {
+      "name": "imapclient",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/imapclient/ConnectOAuthDemo.cpp",
+          "title": "connect with TLS and authenticate with OAuth",
+          "apis": [
+            "SSLParameters",
+            "SSLSocket",
+            "SSLSocketFactory",
+            "ImapAccessToken",
+            "ImapAccessTokenProvider",
+            "ImapClient",
+            "Socket",
+            "Base64"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_IMAP_DEMO_HOST",
+            "SRISHTI_IMAP_DEMO_PORT",
+            "SRISHTI_IMAP_DEMO_TOKEN",
+            "SRISHTI_IMAP_DEMO_USER"
+          ],
+          "target": "ImapConnectOAuthDemo",
+          "supportSources": [
+            "com/example/imapclient/DemoConfig.cpp",
+            "com/example/imapclient/EnvTokenProvider.cpp",
+            "com/example/imapclient/ImapExampleSupport.cpp",
+            "com/example/imapclient/TagGenerator.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/imapclient/ConnectTlsDemo.cpp",
+          "title": "connect with implicit TLS and authenticate",
+          "apis": [
+            "SSLParameters",
+            "SSLSocket",
+            "SSLSocketFactory",
+            "ImapClient",
+            "ImapCredentials",
+            "Socket",
+            "Duration"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_IMAP_DEMO_HOST",
+            "SRISHTI_IMAP_DEMO_PASS",
+            "SRISHTI_IMAP_DEMO_PORT",
+            "SRISHTI_IMAP_DEMO_USER"
+          ],
+          "target": "ImapConnectTlsDemo",
+          "supportSources": [
+            "com/example/imapclient/DemoConfig.cpp",
+            "com/example/imapclient/ImapExampleSupport.cpp",
+            "com/example/imapclient/TagGenerator.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/imapclient/DiagnosticCliDemo.cpp",
+          "title": "a small diagnostic CLI (\"simap\") for live servers",
+          "apis": [
+            "SSLParameters",
+            "SSLSocket",
+            "SSLSocketFactory",
+            "Integer",
+            "Reader",
+            "StringBuilder",
+            "Writer",
+            "Socket"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_IMAP_CLI_HOST",
+            "SRISHTI_IMAP_CLI_PASS",
+            "SRISHTI_IMAP_CLI_PORT",
+            "SRISHTI_IMAP_CLI_SECURITY",
+            "SRISHTI_IMAP_CLI_USER"
+          ],
+          "target": "ImapDiagnosticCliDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/imapclient/ImapClientTourDemo.cpp",
+          "title": "a self-contained tour of the common operations",
+          "apis": [
+            "Thread",
+            "InetAddress",
+            "InetSocketAddress",
+            "ServerSocket",
+            "Socket"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ImapClientTourDemo",
+          "supportSources": [
+            "com/example/imapclient/ImapExampleSupport.cpp",
+            "com/example/imapclient/TagGenerator.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/imapclient/ReadOnlyAgentDemo.cpp",
+          "title": "read-only access for autonomous agents",
+          "apis": [
+            "MailAccessPolicy",
+            "MailOperationContext",
+            "MailPermission",
+            "MailboxId"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ImapReadOnlyAgentDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "io",
+    "json",
+    "lang",
+    "mail",
+    "net",
+    "templates",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "packages": [
+    "mail/imap"
+  ]
+}

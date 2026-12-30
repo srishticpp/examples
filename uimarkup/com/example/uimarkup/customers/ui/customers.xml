@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The customer management window: a list page and a detail page, one shown at a time. The table's every cell is a
+  template bound to its row's customer; the search field filters the table through the controller's proxy; the detail
+  form edits a copy of the customer's fields and validates the email address as it is typed. The commands are declared
+  once and carried by the menu bar, the tool bar and the buttons alike, each asking the controller whether it may run.
+-->
+<SrishtiWindow xmlns="https://srishticpp.com/ui/markup/1"
+               xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+               xmlns:app="cpp:com::example::uimarkup::customers"
+               s:controller="app:CustomersController"
+               s:stylesheets="@style/styles/customers.css"
+               title="%customers.window.title">
+   <s:define>
+      <!-- An address: something, an @, something, a dot, something; no spaces and one @. A shorter prefix of one is kept
+           while typing and refused at commit. -->
+      <RegexValidator s:id="emailRule" regex="[^@ ]+@[^@ ]+\.[^@ ]+"/>
+      <!-- A name: anything but spaces alone. Empty or blank is refused at commit, so the
+           field wears the error border its error stands under, as the email field does. -->
+      <RegexValidator s:id="nameRule" regex="[\s\S]*\S[\s\S]*"/>
+      <Command s:id="newCommand" s:factory="ofConditional" id="customers.new" execute="#newCustomer"
+               canExecute="#canAdd"/>
+      <Command s:id="editCommand" s:factory="ofConditional" id="customers.edit" execute="#editChosen"
+               canExecute="#canChange"/>
+      <Command s:id="deleteCommand" s:factory="ofConditional" id="customers.delete" execute="#deleteChosen"
+               canExecute="#canChange"/>
+      <Command s:id="undoCommand" s:factory="ofConditional" id="customers.undo" execute="#undo"
+               canExecute="#canUndo"/>
+      <Command s:id="redoCommand" s:factory="ofConditional" id="customers.redo" execute="#redo"
+               canExecute="#canRedo"/>
+      <!-- New, Edit and Delete stand beside the search, where the rows they act on are; the bar holds the history. -->
+      <ToolBar s:id="mainBar">
+         <ToolBar.items>
+            <Button text="%customers.action.undo" command="$undoCommand"/>
+            <Button text="%customers.action.redo" command="$redoCommand"/>
+         </ToolBar.items>
+      </ToolBar>
+   </s:define>
+   <SrishtiWindow.menuBar>
+      <MenuBar>
+         <MenuBar.menus>
+            <Menu title="%customers.menu.customer">
+               <Menu.items>
+                  <MenuItem text="%customers.action.new" command="$newCommand" shortcut="Primary+N"/>
+                  <MenuItem text="%customers.action.edit" command="$editCommand"/>
+                  <MenuItem text="%customers.action.delete" command="$deleteCommand"/>
+               </Menu.items>
+            </Menu>
+            <Menu title="%customers.menu.edit">
+               <Menu.items>
+                  <MenuItem text="%customers.action.undo" command="$undoCommand" shortcut="Primary+Z"/>
+                  <MenuItem text="%customers.action.redo" command="$redoCommand" shortcut="Primary+Shift+Z"/>
+               </Menu.items>
+            </Menu>
+            <Menu title="%customers.menu.view">
+               <Menu.items>
+                  <MenuItem text="%customers.view.direction" onAction="#toggleDirection"/>
+                  <Separator/>
+                  <MenuItem text="English" kind="RADIO" selected="${inEnglish}" onAction="#useEnglish"/>
+                  <MenuItem text="Español" kind="RADIO" selected="${inSpanish}" onAction="#useSpanish"/>
+                  <MenuItem text="العربية" kind="RADIO" selected="${inArabic}" onAction="#useArabic"/>
+               </Menu.items>
+            </Menu>
+         </MenuBar.menus>
+      </MenuBar>
+   </SrishtiWindow.menuBar>
+   <Column onKeyDown="#keyPressed">
+      <ToolBarArea s:id="toolBars" Column.grow="1">
+         <ToolBarArea.toolBars>
+            <ToolBarPlacement s:factory="of" id="main" title="%customers.toolbar" bar="$mainBar" edge="TOP"/>
+         </ToolBarArea.toolBars>
+         <Stack>
+            <Column s:id="listPage" spacing="10" visible="${listShown}" Stack.margin="12 16">
+               <Row spacing="8">
+                  <SearchField s:id="searchField" text="${query, twoWay}" clearable="true"
+                               placeholder="%customers.search" accessibleName="%customers.search" Row.grow="1"/>
+                  <Button s:id="newButton" text="%customers.action.new" primary="true" command="$newCommand"/>
+                  <!-- The commands the menu carries; enabled is bound as well, so the buttons change the moment a row is
+                       chosen rather than when they are next painted, which is when a command is asked. -->
+                  <Button s:id="editButton" text="%customers.action.edit" command="$editCommand"
+                          enabled="${chosen}"/>
+                  <Button s:id="deleteButton" text="%customers.action.delete" command="$deleteCommand"
+                          enabled="${chosen}"/>
+               </Row>
+               <TableView s:id="table" itemType="app:Customer" selectionUnit="ROW" model="${customers}"
+                          defaultRowHeight="38"
+                          alternatingRowsShown="true" visible="${somethingFound}" accessibleName="%customers.table"
+                          onSelectionChanged="#chooseRow" onKeyDown="#tableKeyPressed" Column.grow="1">
+                  <TableView.columns>
+                     <TableColumn source="0" title="%customers.column.name" width="200">
+                        <TableColumn.cellTemplate>
+                           <Label text="${item.name}" styleClass="name"/>
+                        </TableColumn.cellTemplate>
+                     </TableColumn>
+                     <TableColumn source="1" title="%customers.column.email" minimumWidth="200">
+                        <TableColumn.cellTemplate>
+                           <Label text="${item.email}"/>
+                        </TableColumn.cellTemplate>
+                     </TableColumn>
+                     <TableColumn source="2" title="%customers.column.city" width="130">
+                        <TableColumn.cellTemplate>
+                           <Label text="${item.city}"/>
+                        </TableColumn.cellTemplate>
+                     </TableColumn>
+                     <TableColumn source="3" title="%customers.column.status" width="100">
+                        <TableColumn.cellTemplate>
+                           <Label text="${item.active, converter=customerStatus}" styleClass="status"/>
+                        </TableColumn.cellTemplate>
+                     </TableColumn>
+                     <TableColumn source="4" title="%customers.column.actions" width="96" sortable="false">
+                        <TableColumn.cellTemplate>
+                           <Button text="%customers.action.edit" onAction="#editCustomer"/>
+                        </TableColumn.cellTemplate>
+                     </TableColumn>
+                  </TableView.columns>
+               </TableView>
+               <EmptyState s:id="nothingFound" title="%customers.empty.title" detail="%customers.empty.detail"
+                           visible="${nothingFound}" Column.grow="1"/>
+            </Column>
+            <Column s:id="detailPage" spacing="14" visible="${detailShown}" Stack.margin="16 24">
+               <Row spacing="12">
+                  <Button s:id="backButton" text="%customers.action.back" onAction="#back"/>
+                  <Label s:id="detailTitle" text="${detailTitle}" heading="true" styleClass="title"
+                         Row.verticalAlignment="CENTER"/>
+               </Row>
+               <!-- Each error is a row of its own with no name, so it stands under its field, in the field's column,
+                    and the name stays level with the field. The rows are always laid out, empty when there is no
+                    error, so an error that comes as the focus leaves a field, on a press on Save, moves nothing under
+                    the pointer. The fields stop at a reading width. -->
+               <FormLayout rowSpacing="8" columnSpacing="12" fieldWidth="520">
+                  <TextField s:id="nameField" text="${editName, twoWay}" validator="$nameRule"
+                             accessibleName="%customers.field.name" FormLayout.name="%customers.field.name"
+                             FormLayout.required="true" onAction="#save" onFocusLost="#fieldLeft"/>
+                  <Label s:id="nameError" styleClass="error" text="${nameError}"/>
+                  <TextField s:id="emailField" text="${editEmail, twoWay}" validator="$emailRule"
+                             accessibleName="%customers.field.email" FormLayout.name="%customers.field.email"
+                             FormLayout.required="true" FormLayout.hint="%customers.field.email.hint"
+                             onAction="#save" onFocusLost="#fieldLeft"/>
+                  <Label s:id="emailError" styleClass="error" text="${emailError}"/>
+                  <TextField s:id="cityField" text="${editCity, twoWay}" accessibleName="%customers.field.city"
+                             FormLayout.name="%customers.field.city" onAction="#save"/>
+                  <CheckBox s:id="activeBox" text="%customers.field.active" selected="${editActive, twoWay}"
+                            FormLayout.name="%customers.column.status"/>
+               </FormLayout>
+               <Row spacing="8">
+                  <Button s:id="saveButton" text="%customers.action.save" primary="true" onAction="#save"/>
+                  <Button s:id="cancelButton" text="%customers.action.cancel" onAction="#back"/>
+               </Row>
+            </Column>
+         </Stack>
+      </ToolBarArea>
+   </Column>
+   <SrishtiWindow.status>
+      <Label s:id="count" text="${countText}"/>
+   </SrishtiWindow.status>
+   <SrishtiWindow.trailingStatus>
+      <Label s:id="status" text="${status}"/>
+   </SrishtiWindow.trailingStatus>
+</SrishtiWindow>

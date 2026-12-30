@@ -1,0 +1,71 @@
+{
+  "module": "templates",
+  "namespace": "com::srishticpp::templates",
+  "installFeature": "templates",
+  "summary": "Server-side templates with context-aware escaping",
+  "startHere": "com/example/templates/TemplatesEmailRenderingDemo.cpp",
+  "capabilities": [
+    {
+      "name": "templates",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/templates/TemplatesEmailRenderingDemo.cpp",
+          "title": "render a subject, a text body, and an HTML body from one",
+          "apis": [
+            "MemoryTemplateLoader",
+            "TemplateEngine"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TemplatesEmailRenderingDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/templates/TemplatesHtmlPageDemo.cpp",
+          "title": "render an HTML page, with escaping decided by context",
+          "apis": [
+            "MemoryTemplateLoader",
+            "TemplateEngine"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TemplatesHtmlPageDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/templates/TemplatesLayoutRenderingDemo.cpp",
+          "title": "a base layout, header and footer fragments, a content",
+          "apis": [
+            "MemoryTemplateLoader",
+            "TemplateEngine",
+            "TemplateSecurityException"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TemplatesLayoutRenderingDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "json",
+    "lang",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "packages": [
+    "templates"
+  ]
+}

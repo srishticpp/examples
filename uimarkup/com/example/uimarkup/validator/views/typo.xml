@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The same view with two mistakes: a misspelled attribute, reported first, and a handler the controller does not
+     have, reported once the attribute is fixed (the controller's checks run on a structurally clean document). -->
+<Column xmlns="https://srishticpp.com/ui/markup/1"
+        xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+        xmlns:app="cpp:com::example::uimarkup::validator"
+        s:controller="app:MeterController">
+   <app:LevelMeter s:id="meter" segments="10" levle="4"/>
+   <Button text="Raise" onAction="#rise"/>
+</Column>

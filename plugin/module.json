@@ -1,0 +1,92 @@
+{
+  "module": "plugin",
+  "namespace": "com::srishticpp::plugin",
+  "installFeature": "plugin",
+  "summary": "Plugin hosting, lifecycle and service registry",
+  "startHere": "com/example/plugin/PluginPaymentDemo.cpp",
+  "capabilities": [
+    {
+      "name": "plugin",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/plugin/PluginDynamicHostDemo.cpp",
+          "title": "host a separately built plugin shared library",
+          "apis": [
+            "Config",
+            "SrishtiVersion",
+            "File",
+            "Files",
+            "Json",
+            "JsonArray",
+            "JsonObject",
+            "PluginEvent",
+            "PluginEventListener",
+            "PluginManager"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "PluginDynamicHostDemo",
+          "supportSources": [
+            "com/example/plugin/DynamicEventPrinter.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/plugin/PluginPaymentDemo.cpp",
+          "title": "host an application that extends itself with static plugins",
+          "apis": [
+            "Config",
+            "JsonObject",
+            "Plugin",
+            "PluginContext",
+            "PluginDescriptorBuilder",
+            "PluginEvent",
+            "PluginEventListener",
+            "PluginManager",
+            "PluginState",
+            "Workflow"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "PluginPaymentDemo",
+          "supportSources": [
+            "com/example/plugin/PaymentProvider.cpp",
+            "com/example/plugin/ReserveStockStep.cpp",
+            "com/example/plugin/InventoryPlugin.cpp",
+            "com/example/plugin/StripeProvider.cpp",
+            "com/example/plugin/ChargeCardStep.cpp",
+            "com/example/plugin/StripePaymentPlugin.cpp",
+            "com/example/plugin/EventPrinter.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "config",
+    "context",
+    "io",
+    "json",
+    "lang",
+    "log",
+    "time",
+    "util",
+    "workflow",
+    "xml"
+  ],
+  "notes": [
+    "`PluginPaymentDemo` is the static-plugin path and builds everywhere. `PluginDynamicHostDemo` loads a real dynamic plugin over the pure-C ABI, which iOS forbids, so it is desktop and Android only. The CMake project builds the plugin (`dynamic/EchoPlugin.c`) and tells the demo where it landed. Compiled on its own, the demo looks in its working directory for `srishti-echo-plugin.dylib` (`.so` on Linux, `.dll` on Windows), so build the plugin under that name with any C compiler and run the demo from that directory:",
+    "Set `SRISHTI_SDK` to the root reported by `srishti sdk info` before these commands. In a Windows developer command prompt, set the variable with `set \"SRISHTI_SDK=<reported root>\"`.\n\n```sh\n# macOS\ncc -shared -fPIC -I\"$SRISHTI_SDK/include\" dynamic/EchoPlugin.c \\\n   -o srishti-echo-plugin.dylib\n# Linux\ncc -shared -fPIC -I\"$SRISHTI_SDK/include\" dynamic/EchoPlugin.c \\\n   -o srishti-echo-plugin.so\n# Windows (Developer Command Prompt)\ncl /LD /I \"%SRISHTI_SDK%\\include\" dynamic\\EchoPlugin.c /Fe:srishti-echo-plugin.dll\n\nsrishtic -I. com/example/plugin/PluginDynamicHostDemo.cpp \\\n   com/example/plugin/DynamicEventPrinter.cpp -o PluginDynamicHostDemo && ./PluginDynamicHostDemo\n```"
+  ],
+  "packages": [
+    "plugin"
+  ]
+}

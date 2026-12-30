@@ -1,0 +1,124 @@
+plugins {
+    id 'com.android.application' version '9.2.0'
+}
+
+// The installed Srishti SDK version root -- the directory holding include/,
+// cmake/, android/lib/<abi>/ and android/aar/ once the Android add-on is installed on top of
+// the host SDK. Resolved from, in order:
+//   -Psrishti.sdk.dir=DIR (or srishti.sdk.dir in gradle.properties)
+//   the SRISHTI_SDK_DIR environment variable
+//   four directories up, which is the version root when this example is the
+//   installed copy under <version>/examples/platform/android/richtext-editor
+def srishtiSdkDir = file(providers.gradleProperty('srishti.sdk.dir')
+    .orElse(providers.environmentVariable('SRISHTI_SDK_DIR'))
+    .orElse(layout.projectDirectory.dir('../../../..').asFile.path)
+    .get())
+if (!new File(srishtiSdkDir, 'cmake/SrishtiConfig.cmake').isFile()) {
+    throw new GradleException("No Srishti SDK at ${srishtiSdkDir}: pass -Psrishti.sdk.dir=<root>/sdk/current " +
+        "or set SRISHTI_SDK_DIR.")
+}
+if (!new File(srishtiSdkDir, 'android/cmake/SrishtiConfig.cmake').isFile()) {
+    throw new GradleException("The Srishti SDK at ${srishtiSdkDir} has no Android libraries: install the " +
+        "Android add-on (srishti-sdk-<version>-android-addon.zip) on top of it.")
+}
+
+// SrishtiActivity, the Java host every Srishti UI application declares, ships
+// precompiled with the add-on when it carries ui: the app depends on the AAR
+// and writes no Java of its own. Its keep rules come with it, so a release
+// build that R8 shrinks keeps what the native side reaches by name.
+def srishtiUiAar = new File(srishtiSdkDir, 'android/aar/srishti-ui.aar')
+if (!srishtiUiAar.isFile()) {
+    throw new GradleException("The Srishti SDK at ${srishtiSdkDir} has no android/aar/srishti-ui.aar: " +
+        "install an Android add-on that carries the UI module.")
+}
+
+// Linkage follows what the installed add-on carries unless `-Psrishti.linkage`
+// (or srishti.linkage in gradle.properties) says otherwise. `static` links the
+// Srishti archives (android/lib/<abi>/libsrishticpp*.a) into the app's own
+// library, and the APK carries nothing else. `shared` links the SDK's shared
+// libraries (android/lib/<abi>/shared/); they are then packaged with the app,
+// and every native library in the process shares one C++ runtime (c++_shared).
+// An add-on that carries both, as every packaged one does, defaults to static.
+def srishtiAbiDirs = (new File(srishtiSdkDir, 'android/lib').listFiles() ?: new File[0]).findAll { it.isDirectory() }
+def srishtiHasArchives = srishtiAbiDirs.any { new File(it, 'libsrishticpplang.a').isFile() }
+def srishtiHasShared = srishtiAbiDirs.any { new File(it, 'shared').isDirectory() }
+def srishtiLinkage = providers.gradleProperty('srishti.linkage')
+    .orElse(srishtiHasArchives ? 'static' : 'shared').get()
+if (!(srishtiLinkage in ['static', 'shared'])) {
+    throw new GradleException("srishti.linkage must be static or shared, not '${srishtiLinkage}'.")
+}
+if (srishtiLinkage == 'static' && !srishtiHasArchives) {
+    throw new GradleException("The Srishti SDK at ${srishtiSdkDir} contains no static Android archives " +
+        "(android/lib/<abi>/libsrishticpp*.a); this add-on ships shared libraries only. Build with " +
+        "-Psrishti.linkage=shared, or leave srishti.linkage unset to use what the add-on carries.")
+}
+if (srishtiLinkage == 'shared' && !srishtiHasShared) {
+    throw new GradleException("The Srishti SDK at ${srishtiSdkDir} contains no shared Android libraries " +
+        "(android/lib/<abi>/shared/); build with -Psrishti.linkage=static.")
+}
+// CMake copies the shared libraries the app links into <abi> subdirectories
+// here, and the APK packages them from there.
+def srishtiSharedLibraries = layout.buildDirectory.dir('srishti-jniLibs')
+
+android {
+    namespace = 'com.srishticpp.examples.richtexteditor'
+    compileSdk = 36
+    // The NDK the Srishti Android archives are built with. A different NDK
+    // major can mismatch the C++ runtime the archives were compiled against.
+    ndkVersion = '27.0.12077973'
+
+    defaultConfig {
+        applicationId = 'com.srishticpp.examples.richtexteditor'
+        // The API level the add-on's archives target, and the UI module's
+        // floor (AImageDecoder and AFontMatcher); lower cannot link them.
+        minSdk = 30
+        targetSdk = 36
+        versionCode = 1
+        versionName = '1.0'
+
+        ndk {
+            // Exactly the ABIs the Android add-on ships (android/lib/<abi>/).
+            // Drop any the app does not need; adding another has nothing to
+            // link against.
+            abiFilters += ['arm64-v8a', 'armeabi-v7a', 'x86_64']
+        }
+
+        externalNativeBuild {
+            cmake {
+                // Srishti_DIR, not CMAKE_PREFIX_PATH: the NDK toolchain only
+                // searches its own sysroot for packages.
+                arguments += ["-DSrishti_DIR=${srishtiSdkDir}/cmake",
+                              "-DSRISHTI_LINKAGE=${srishtiLinkage}"]
+                if (srishtiLinkage == 'shared') {
+                    // The NDK defaults to c++_static; the SDK's shared
+                    // libraries refuse that, because two libc++ copies in one
+                    // process do not recognize each other's exceptions.
+                    arguments += ["-DANDROID_STL=c++_shared",
+                                  "-DSRISHTI_JNILIBS_DIR=${srishtiSharedLibraries.get().asFile}"]
+                }
+            }
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs += srishtiSharedLibraries
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file('src/main/cpp/CMakeLists.txt')
+            version = '3.22.1'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation files(srishtiUiAar)
+}

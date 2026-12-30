@@ -1,0 +1,48 @@
+{
+  "module": "workflow",
+  "namespace": "com::srishticpp::workflow",
+  "installFeature": "workflow",
+  "summary": "Workflow steps, context, retries and compensation",
+  "startHere": "com/example/workflow/WorkflowCheckoutDemo.cpp",
+  "capabilities": [
+    {
+      "name": "workflow",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/workflow/WorkflowCheckoutDemo.cpp",
+          "title": "compose steps, retry a flaky one, fan out in parallel,",
+          "apis": [
+            "Executors",
+            "Future",
+            "ActivityStep",
+            "RetryPolicy",
+            "Workflow",
+            "WorkflowBuilder",
+            "WorkflowExecution"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "WorkflowCheckoutDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "context",
+    "io",
+    "json",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "workflow",
+    "workflow/context"
+  ]
+}

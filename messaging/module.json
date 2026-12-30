@@ -1,0 +1,57 @@
+{
+  "module": "messaging",
+  "namespace": "com::srishticpp::messaging",
+  "installFeature": "messaging",
+  "summary": "Broker-neutral typed messaging between processes",
+  "startHere": "com/example/messaging/MessageModelDemo.cpp",
+  "capabilities": [
+    {
+      "name": "messaging",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/messaging/MessageModelDemo.cpp",
+          "title": "build a typed message the way a broker adapter expects it",
+          "apis": [
+            "DeliveryMode",
+            "Message",
+            "MessageHeaders",
+            "Queue",
+            "Duration"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "MessagingMessageModelDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "event",
+    "io",
+    "json",
+    "lang",
+    "observability",
+    "resilience",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "notes": [
+    "Contracts only: the module ships no broker, so these examples stay in the message model and need nothing running."
+  ],
+  "packages": [
+    "messaging",
+    "messaging/core",
+    "messaging/integration",
+    "messaging/listener",
+    "messaging/provider",
+    "messaging/serialization",
+    "messaging/transaction"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "module": "ldapclient",
+  "namespace": "com::srishticpp::ldap",
+  "installFeature": "ldapclient",
+  "summary": "LDAPv3 directory searches, binds and updates",
+  "startHere": "com/example/ldapclient/DirectoryQueryDemo.cpp",
+  "capabilities": [
+    {
+      "name": "ldapclient",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/ldapclient/DirectoryQueryDemo.cpp",
+          "title": "build a directory query safely, without contacting a server",
+          "apis": [
+            "DistinguishedName",
+            "LdapClient",
+            "LdapFilter",
+            "LdapSearchRequest",
+            "LdapSearchScope"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LdapDirectoryQueryDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "io",
+    "lang",
+    "net",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "notes": [
+    "Building a client description, a DN, a filter and a search request contacts nothing, so this example is deterministic and offline.",
+    "LdapFilter's factory methods escape their arguments, which is what stops an injected wildcard from changing the query."
+  ],
+  "packages": [
+    "ldap"
+  ]
+}

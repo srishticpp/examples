@@ -1,0 +1,42 @@
+/* The Tasks application's style sheet. Every colour is a theme token, so the one sheet serves the light and the dark
+   appearance alike: switching the theme repaints with the other palette, and nothing here names a colour of its
+   own. Sizes are for a finger: tabs and buttons are at least 44 points tall, and the list's rows 48 (its rowHeight).
+   Where things sit is the documents' business: margins are layout constraints there, not padding here. */
+
+.app {
+   background-color: var(--surface);
+}
+
+.header {
+   background-color: var(--raised-surface);
+}
+
+.navigation {
+   background-color: var(--raised-surface);
+   border-color: var(--separator);
+}
+
+.tab {
+   min-height: 48px;
+   border-width: 0px;
+   background-color: var(--raised-surface);
+   color: var(--secondary-text);
+}
+
+.tab-marker {
+   color: var(--accent);
+   border-color: var(--accent);
+   accent-color: var(--accent);
+}
+
+.notes {
+   min-height: 120px;
+}
+
+.error {
+   color: var(--error);
+}
+
+Button, Switch, TextField {
+   min-height: 44px;
+}

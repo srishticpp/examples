@@ -1,0 +1,218 @@
+{
+  "module": "sshclient",
+  "namespace": "com::srishticpp::ssh::client",
+  "installFeature": "sshclient",
+  "summary": "SSH client sessions, authentication and remote commands",
+  "startHere": "com/example/sshclient/commands/SshPasswordCommandDemo.cpp",
+  "capabilities": [
+    {
+      "name": "commands",
+      "description": "Run a single command on the remote host and collect its output.",
+      "examples": [
+        {
+          "file": "com/example/sshclient/commands/SshKeyCommandDemo.cpp",
+          "title": "Execute one command with private-key authentication and strict host-key",
+          "apis": [
+            "SshCommandResult",
+            "SshException",
+            "SshHostKeyPolicy",
+            "SshSecret",
+            "SshClient",
+            "SshClientBuilder",
+            "SshSession",
+            "File",
+            "Integer"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SSH_DEMO_COMMAND",
+            "SRISHTI_SSH_DEMO_HOST",
+            "SRISHTI_SSH_DEMO_KEY",
+            "SRISHTI_SSH_DEMO_KEY_PASSPHRASE",
+            "SRISHTI_SSH_DEMO_KNOWN_HOSTS",
+            "SRISHTI_SSH_DEMO_PORT",
+            "SRISHTI_SSH_DEMO_USER"
+          ],
+          "target": "SshKeyCommandDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sshclient/commands/SshPasswordCommandDemo.cpp",
+          "title": "Execute one buffered command with password authentication",
+          "apis": [
+            "SshCommandResult",
+            "SshException",
+            "SshHostKeyPolicy",
+            "SshSecret",
+            "SshClient",
+            "SshClientBuilder",
+            "SshSession",
+            "Integer"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SSH_DEMO_COMMAND",
+            "SRISHTI_SSH_DEMO_HOST",
+            "SRISHTI_SSH_DEMO_PASSWORD",
+            "SRISHTI_SSH_DEMO_PORT",
+            "SRISHTI_SSH_DEMO_USER"
+          ],
+          "target": "SshPasswordCommandDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sshclient/commands/SshStreamCommandDemo.cpp",
+          "title": "Stream stdin, stdout, and stderr for one command. The two output streams are",
+          "apis": [
+            "SshException",
+            "SshHostKeyPolicy",
+            "SshSecret",
+            "SshClient",
+            "SshClientBuilder",
+            "SshCommand",
+            "SshSession",
+            "InputStream",
+            "Integer",
+            "OutputStream"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SSH_DEMO_HOST",
+            "SRISHTI_SSH_DEMO_INPUT",
+            "SRISHTI_SSH_DEMO_PASSWORD",
+            "SRISHTI_SSH_DEMO_PORT",
+            "SRISHTI_SSH_DEMO_USER"
+          ],
+          "target": "SshStreamCommandDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "shell",
+      "description": "Hold an interactive session open.",
+      "examples": [
+        {
+          "file": "com/example/sshclient/shell/SshInteractiveShellDemo.cpp",
+          "title": "Open a pseudo-terminal shell, send input, resize it, and drain both output",
+          "apis": [
+            "SshException",
+            "SshHostKeyPolicy",
+            "SshSecret",
+            "SshTerminalOptions",
+            "SshClient",
+            "SshClientBuilder",
+            "SshSession",
+            "SshShell",
+            "InputStream",
+            "Integer"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SSH_DEMO_HOST",
+            "SRISHTI_SSH_DEMO_PASSWORD",
+            "SRISHTI_SSH_DEMO_PORT",
+            "SRISHTI_SSH_DEMO_USER"
+          ],
+          "target": "SshInteractiveShellDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tunneling",
+      "description": "Forward ports and hop through jump hosts.",
+      "examples": [
+        {
+          "file": "com/example/sshclient/tunneling/SshJumpHostDemo.cpp",
+          "title": "Connect to an internal SSH server through an authenticated jump-host",
+          "apis": [
+            "SshCommandResult",
+            "SshException",
+            "SshHostKeyPolicy",
+            "SshSecret",
+            "SshClient",
+            "SshClientBuilder",
+            "SshJumpHostProxy",
+            "SshSession",
+            "Integer"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SSH_DEMO_COMMAND",
+            "SRISHTI_SSH_DEMO_HOST",
+            "SRISHTI_SSH_DEMO_JUMP_HOST",
+            "SRISHTI_SSH_DEMO_JUMP_PASSWORD",
+            "SRISHTI_SSH_DEMO_JUMP_PORT",
+            "SRISHTI_SSH_DEMO_JUMP_USER",
+            "SRISHTI_SSH_DEMO_PASSWORD",
+            "SRISHTI_SSH_DEMO_PORT",
+            "SRISHTI_SSH_DEMO_USER"
+          ],
+          "target": "SshJumpHostDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sshclient/tunneling/SshLocalForwardDemo.cpp",
+          "title": "Send one payload through a loopback-only local SSH forward. The configured",
+          "apis": [
+            "SshException",
+            "SshHostKeyPolicy",
+            "SshSecret",
+            "SshClient",
+            "SshClientBuilder",
+            "SshLocalPortForward",
+            "SshSession",
+            "InputStream",
+            "Integer",
+            "OutputStream"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SSH_DEMO_FORWARD_HOST",
+            "SRISHTI_SSH_DEMO_FORWARD_PAYLOAD",
+            "SRISHTI_SSH_DEMO_FORWARD_PORT",
+            "SRISHTI_SSH_DEMO_HOST",
+            "SRISHTI_SSH_DEMO_PASSWORD",
+            "SRISHTI_SSH_DEMO_PORT",
+            "SRISHTI_SSH_DEMO_USER"
+          ],
+          "target": "SshLocalForwardDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "crypto",
+    "io",
+    "lang",
+    "net",
+    "ssh",
+    "time",
+    "unicode",
+    "util"
+  ],
+  "packages": [
+    "ssh/client"
+  ]
+}

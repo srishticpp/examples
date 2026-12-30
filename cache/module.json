@@ -1,0 +1,55 @@
+{
+  "module": "cache",
+  "namespace": "com::srishticpp::cache",
+  "installFeature": "core",
+  "summary": "Temporary object caching in the JCache style",
+  "startHere": "com/example/cache/BasicCacheDemo.cpp",
+  "capabilities": [
+    {
+      "name": "cache",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/cache/BasicCacheDemo.cpp",
+          "title": "create a named cache and store values in it",
+          "apis": [
+            "Cache",
+            "CacheManager",
+            "Caching",
+            "MutableConfiguration",
+            "CachingProvider",
+            "Integer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "CacheBasicCacheDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "notes": [
+    "The API follows JCache (JSR-107), so application code written against it runs unchanged over an in-process or a distributed provider.",
+    "A `const SafePointer<CacheManager>` or `const SafePointer<Cache>` will not compile against put()/remove()/destroyCache(): those mutate, so the handle must be non-const."
+  ],
+  "packages": [
+    "cache",
+    "cache/annotation",
+    "cache/configuration",
+    "cache/event",
+    "cache/expiry",
+    "cache/integration",
+    "cache/management",
+    "cache/processor",
+    "cache/spi"
+  ]
+}

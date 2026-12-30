@@ -1,0 +1,273 @@
+{
+  "module": "sftpclient",
+  "namespace": "com::srishticpp::sftp",
+  "installFeature": "sftpclient",
+  "summary": "SFTP client for remote files over SSH",
+  "startHere": "com/example/sftpclient/connection/QuickStartDemo.cpp",
+  "capabilities": [
+    {
+      "name": "authentication",
+      "description": "Prove who the caller is before the request proceeds.",
+      "examples": [
+        {
+          "file": "com/example/sftpclient/authentication/KeyAuthDemo.cpp",
+          "title": "key authentication and host-key verification",
+          "apis": [
+            "SftpClient",
+            "SftpSession",
+            "SftpPath",
+            "File",
+            "Integer",
+            "SshAuthenticationException",
+            "SshHostKeyException"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_DIR",
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_KEY",
+            "SRISHTI_SFTP_DEMO_KEY_PASSPHRASE",
+            "SRISHTI_SFTP_DEMO_KNOWN_HOSTS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpKeyAuthDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "connection",
+      "description": "Open, inspect, and close a session.",
+      "examples": [
+        {
+          "file": "com/example/sftpclient/connection/QuickStartDemo.cpp",
+          "title": "connect, inspect, and list a remote directory",
+          "apis": [
+            "SftpClient",
+            "SftpException",
+            "SftpPath",
+            "SftpSession",
+            "ArrayList",
+            "File",
+            "Integer",
+            "SshException"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_DIR",
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_KEY",
+            "SRISHTI_SFTP_DEMO_PASS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpQuickStartDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sftpclient/connection/SftpSharedSshSessionDemo.cpp",
+          "title": "Open SFTP on a caller-owned SSH session. Closing the SFTP subsystem leaves",
+          "apis": [
+            "SftpException",
+            "SftpPath",
+            "SftpSession",
+            "Integer",
+            "SshCommandResult",
+            "SshException",
+            "SshHostKeyPolicy",
+            "SshSecret",
+            "SshClient",
+            "SshClientBuilder"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_DIRECTORY",
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_PASS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpSharedSshSessionDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "directories",
+      "description": "List and traverse remote directories.",
+      "examples": [
+        {
+          "file": "com/example/sftpclient/directories/DirectoryWalkDemo.cpp",
+          "title": "streaming directory traversal and remote file ops",
+          "apis": [
+            "SftpClient",
+            "SftpException",
+            "SftpPath",
+            "SftpSession",
+            "File",
+            "Integer",
+            "StringBuilder",
+            "SshException"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_DIR",
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_KEY",
+            "SRISHTI_SFTP_DEMO_PASS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpDirectoryWalkDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sftpclient/directories/SftpDirectoryStreamDemo.cpp",
+          "title": "Iterate a remote directory without materializing its complete listing",
+          "apis": [
+            "SftpClient",
+            "SftpClientBuilder",
+            "SftpDirectoryEntry",
+            "SftpDirectoryStream",
+            "SftpException",
+            "SftpFileAttributes",
+            "SftpPath",
+            "SftpSession",
+            "Integer",
+            "SshException"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_DIRECTORY",
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_PASS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpDirectoryStreamDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "transfers",
+      "description": "Upload and download files, with progress and resume.",
+      "examples": [
+        {
+          "file": "com/example/sftpclient/transfers/SftpDownloadDemo.cpp",
+          "title": "Download one remote file with staged local replacement",
+          "apis": [
+            "SftpClient",
+            "SftpClientBuilder",
+            "SftpCommitMode",
+            "SftpConflictPolicy",
+            "SftpException",
+            "SftpPath",
+            "SftpSession",
+            "SftpTransferOptions",
+            "SftpTransferResult",
+            "File"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_LOCAL",
+            "SRISHTI_SFTP_DEMO_PASS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_REMOTE",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpDownloadDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sftpclient/transfers/SftpUploadDemo.cpp",
+          "title": "Upload one local file with staged commit semantics",
+          "apis": [
+            "SftpClient",
+            "SftpClientBuilder",
+            "SftpCommitMode",
+            "SftpConflictPolicy",
+            "SftpException",
+            "SftpPath",
+            "SftpSession",
+            "SftpTransferOptions",
+            "SftpTransferResult",
+            "File"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_LOCAL",
+            "SRISHTI_SFTP_DEMO_PASS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_REMOTE",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpUploadDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sftpclient/transfers/UploadDownloadDemo.cpp",
+          "title": "transfers with progress, cancellation, and resume",
+          "apis": [
+            "SftpClient",
+            "SftpException",
+            "SftpPath",
+            "SftpSession",
+            "SftpTransferCancelledException",
+            "File",
+            "Files",
+            "Integer",
+            "SshException"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": true,
+          "environment": [
+            "SRISHTI_SFTP_DEMO_DIR",
+            "SRISHTI_SFTP_DEMO_HOST",
+            "SRISHTI_SFTP_DEMO_KEY",
+            "SRISHTI_SFTP_DEMO_PASS",
+            "SRISHTI_SFTP_DEMO_PORT",
+            "SRISHTI_SFTP_DEMO_USER"
+          ],
+          "target": "SftpUploadDownloadDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "io",
+    "ssh",
+    "sshclient"
+  ],
+  "packages": [
+    "sftp"
+  ]
+}

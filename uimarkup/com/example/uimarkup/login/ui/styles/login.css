@@ -1,0 +1,8 @@
+/* The login window's style sheet. It paints only with theme variables, so the light and the dark theme each give it
+   their own colours, and it changes no layout direction: a right-to-left language mirrors the window by itself. */
+Label.title { font-size: 1.6em; font-weight: 600 }
+Label.error { color: var(--error); font-size: 0.9em }
+Label.hint { color: var(--secondary-text); font-size: 0.9em }
+TextField, PasswordField { padding: 6px 10px; border-radius: 6px }
+TextField:focus, PasswordField:focus { border-color: var(--accent) }
+Button.wide { padding-inline-start: 24px; padding-inline-end: 24px }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Settings: the language, which also sets the direction (Arabic lays every page out right to left), the
+     appearance, and what the device reports of its safe area and keyboard. -->
+<ScrollView xmlns="https://srishticpp.com/ui/markup/1"
+            xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+            horizontalPolicy="NEVER" visible="${onSettings}">
+   <Column spacing="12">
+      <Label text="%mobile.settings.language" heading="true"/>
+      <SegmentedControl s:id="language" selectedIndex="${language, twoWay}"
+                        accessibleName="%mobile.settings.language">
+         <SegmentedControl.segments>
+            <Segment s:factory="of" text="English"/>
+            <Segment s:factory="of" text="العربية"/>
+         </SegmentedControl.segments>
+      </SegmentedControl>
+      <Label text="%mobile.settings.appearance" heading="true"/>
+      <Switch s:id="dark" text="%mobile.settings.dark" selected="${darkAppearance, twoWay}"/>
+      <Label text="%mobile.settings.device" heading="true"/>
+      <Label s:id="safeArea" text="${safeAreaText}" secondary="true"/>
+      <Label s:id="keyboard" text="${keyboardText}" secondary="true"/>
+      <Label s:id="orientation" text="${orientationText}" secondary="true"/>
+      <Button s:id="reset" text="%mobile.settings.reset" onAction="#reset"/>
+   </Column>
+</ScrollView>

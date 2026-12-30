@@ -1,0 +1,121 @@
+{
+  "module": "pdf",
+  "namespace": "com::srishticpp::pdf",
+  "installFeature": "pdf",
+  "summary": "PDF documents, pages, fonts, rendering and text extraction",
+  "startHere": "com/example/pdf/CommentsDemo.cpp",
+  "capabilities": [
+    {
+      "name": "pdf",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/pdf/CommentsDemo.cpp",
+          "title": "read the conversation a commented document has with itself",
+          "apis": [
+            "PdfArray",
+            "PdfBoolean",
+            "PdfDictionary",
+            "PdfInteger",
+            "PdfName",
+            "PdfObject",
+            "PdfObjectId",
+            "PdfObjectReference",
+            "PdfString",
+            "PdfDocument"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "PdfCommentsDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/pdf/RoundTripDemo.cpp",
+          "title": "write a one-page document, save it, read it back, extract it",
+          "apis": [
+            "PdfArray",
+            "PdfDictionary",
+            "PdfInteger",
+            "PdfName",
+            "PdfObject",
+            "PdfObjectReference",
+            "PdfReal",
+            "PdfStream",
+            "PdfStreamData",
+            "PdfDocument"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "PdfRoundTripDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "compute",
+    "concurrent",
+    "crypto",
+    "image",
+    "io",
+    "lang",
+    "time",
+    "unicode",
+    "util",
+    "xml"
+  ],
+  "packages": [
+    "pdf",
+    "pdf/action",
+    "pdf/annotation",
+    "pdf/attachment",
+    "pdf/common",
+    "pdf/contentstream",
+    "pdf/detection",
+    "pdf/fdf",
+    "pdf/filter",
+    "pdf/fixup",
+    "pdf/font",
+    "pdf/font/encoding",
+    "pdf/form",
+    "pdf/function",
+    "pdf/graphics",
+    "pdf/graphics/blend",
+    "pdf/graphics/color",
+    "pdf/graphics/form",
+    "pdf/graphics/image",
+    "pdf/graphics/pattern",
+    "pdf/graphics/shading",
+    "pdf/graphics/state",
+    "pdf/layer",
+    "pdf/markedcontent",
+    "pdf/measurement",
+    "pdf/metadata",
+    "pdf/multipdf",
+    "pdf/navigation",
+    "pdf/navigation/destination",
+    "pdf/navigation/outline",
+    "pdf/navigation/page",
+    "pdf/object",
+    "pdf/parser",
+    "pdf/policy",
+    "pdf/prepress",
+    "pdf/printing",
+    "pdf/rendering",
+    "pdf/security",
+    "pdf/signature",
+    "pdf/structure",
+    "pdf/tagged",
+    "pdf/text",
+    "pdf/util",
+    "pdf/validation",
+    "pdf/viewer",
+    "pdf/writer",
+    "pdf/xfdf"
+  ]
+}

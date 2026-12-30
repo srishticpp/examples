@@ -1,0 +1,239 @@
+{
+  "module": "concurrent",
+  "namespace": "com::srishticpp::concurrent",
+  "installFeature": "core",
+  "summary": "Threads, executors, futures and synchronization",
+  "startHere": "com/example/concurrent/threads/ThreadDemo.cpp",
+  "capabilities": [
+    {
+      "name": "coordination",
+      "description": "Make threads wait for each other: latches, barriers, semaphores, queues.",
+      "examples": [
+        {
+          "file": "com/example/concurrent/coordination/CountDownLatchDemo.cpp",
+          "title": "waiting for a group of tasks with CountDownLatch",
+          "apis": [
+            "CountDownLatch",
+            "Atomic",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentCountDownLatchDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/concurrent/coordination/CyclicBarrierDemo.cpp",
+          "title": "synchronizing threads in rounds with CyclicBarrier",
+          "apis": [
+            "CyclicBarrier",
+            "RunnableTask",
+            "Atomic",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentCyclicBarrierDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/concurrent/coordination/SemaphoreDemo.cpp",
+          "title": "bounding concurrency with a Semaphore",
+          "apis": [
+            "Semaphore",
+            "Atomic",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentSemaphoreDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "executors",
+      "description": "Run work on a pool instead of a thread you manage.",
+      "examples": [
+        {
+          "file": "com/example/concurrent/executors/ExecutorDemo.cpp",
+          "title": "running tasks on a thread pool",
+          "apis": [
+            "Executors",
+            "ThreadPoolExecutor",
+            "Atomic",
+            "TimeUnit"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentExecutorDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/concurrent/executors/ForkJoinDemo.cpp",
+          "title": "divide-and-conquer with fork/join",
+          "apis": [
+            "RecursiveTask"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentForkJoinDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/concurrent/executors/SumTask.cpp"
+          ]
+        },
+        {
+          "file": "com/example/concurrent/executors/ScheduledExecutorDemo.cpp",
+          "title": "delayed and periodic tasks with a scheduler",
+          "apis": [
+            "Callable",
+            "RunnableTask",
+            "ScheduledFuture",
+            "ScheduledThreadPoolExecutor",
+            "Atomic",
+            "Void",
+            "TimeUnit"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentScheduledExecutorDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/concurrent/executors/TaskGraphDemo.cpp",
+          "title": "scheduling dependent work with a task graph",
+          "apis": [
+            "Callable",
+            "TaskGraphBuilder",
+            "TaskGraphExecutor",
+            "TaskGraphResult",
+            "TaskNode"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentTaskGraphDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "futures",
+      "description": "Compose asynchronous results.",
+      "examples": [
+        {
+          "file": "com/example/concurrent/futures/CompletableFutureDemo.cpp",
+          "title": "promises with CompletableFuture",
+          "apis": [
+            "CompletableFuture",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentCompletableFutureDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/concurrent/futures/FutureDemo.cpp",
+          "title": "getting a result back from a pooled task",
+          "apis": [
+            "Callable",
+            "Executors",
+            "Future",
+            "ThreadPoolExecutor",
+            "TimeUnit"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentFutureDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "locks",
+      "description": "Mutual exclusion and condition waiting.",
+      "examples": [
+        {
+          "file": "com/example/concurrent/locks/ConditionDemo.cpp",
+          "title": "waiting and signalling with a Condition",
+          "apis": [
+            "Condition",
+            "ReentrantLock",
+            "Atomic",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentConditionDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/concurrent/locks/ReentrantLockDemo.cpp",
+          "title": "mutual exclusion with ReentrantLock",
+          "apis": [
+            "ReentrantLock",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentReentrantLockDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "threads",
+      "description": "Start a thread and wait for it.",
+      "examples": [
+        {
+          "file": "com/example/concurrent/threads/ThreadDemo.cpp",
+          "title": "starting threads and sharing state safely",
+          "apis": [
+            "Atomic",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "ConcurrentThreadDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/concurrent/threads/Counter.cpp"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "concurrent"
+  ]
+}

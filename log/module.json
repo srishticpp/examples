@@ -1,0 +1,99 @@
+{
+  "module": "log",
+  "namespace": "com::srishticpp::log",
+  "installFeature": "logger",
+  "summary": "Loggers, handlers, formatters and configuration",
+  "startHere": "com/example/log/ConsoleDemo.cpp",
+  "capabilities": [
+    {
+      "name": "log",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/log/ConsoleDemo.cpp",
+          "title": "the named-logger basics",
+          "apis": [
+            "Logger",
+            "LoggerFactory"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LogConsoleDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/log/CustomHandlerDemo.cpp",
+          "title": "writing your own sink by subclassing LogHandler",
+          "apis": [
+            "LogHandler",
+            "LogLevel",
+            "LogManager",
+            "LogRecord",
+            "Logger",
+            "LoggerFactory",
+            "DynamicArray"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LogCustomHandlerDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/log/CapturingHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/log/FileHandlerDemo.cpp",
+          "title": "writing records to a file with FileHandler",
+          "apis": [
+            "FileHandler",
+            "LogLevel",
+            "LogManager",
+            "Logger",
+            "LoggerFactory",
+            "File",
+            "Files"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LogFileHandlerDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/log/JsonFormatterDemo.cpp",
+          "title": "structured JSON output with JsonFormatter",
+          "apis": [
+            "JsonFormatter",
+            "LogLevel",
+            "LogRecord",
+            "Instant"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "LogJsonFormatterDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "json",
+    "lang",
+    "time",
+    "util",
+    "xml"
+  ],
+  "packages": [
+    "log"
+  ]
+}

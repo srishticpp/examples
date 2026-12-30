@@ -1,0 +1,85 @@
+{
+  "module": "json",
+  "namespace": "com::srishticpp::json",
+  "installFeature": "json",
+  "summary": "JSON parsing, writing and object mapping",
+  "startHere": "com/example/json/ParseDemo.cpp",
+  "capabilities": [
+    {
+      "name": "json",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/json/BuildDemo.cpp",
+          "title": "build a JSON document programmatically and stringify it",
+          "apis": [
+            "Json",
+            "JsonArray",
+            "JsonObject"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JsonBuildDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/json/ParseDemo.cpp",
+          "title": "parse a document, read a field, and pretty-print it",
+          "apis": [
+            "Json",
+            "JsonElement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JsonParseDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mapper",
+      "description": "Bind a document to a class instead of walking it by hand.",
+      "examples": [
+        {
+          "file": "com/example/json/mapper/MapperGuide.cpp",
+          "title": "Map JSON to and from reflected classes with annotations",
+          "apis": [
+            "Json",
+            "JsonMapper",
+            "ArrayList",
+            "Date",
+            "TimeZone"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "JsonMapperGuide",
+          "supportSources": [
+            "com/example/json/mapper/Person.cpp",
+            "com/example/json/mapper/AccessCodeConverter.cpp",
+            "com/example/json/mapper/AccessCodeConverter.reflect.cpp",
+            "com/example/json/mapper/Person.reflect.cpp",
+            "com/example/json/mapper/PersonStatus.reflect.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "io",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "json"
+  ]
+}

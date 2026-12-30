@@ -1,0 +1,59 @@
+{
+  "module": "testingcli",
+  "namespace": "com::srishticpp::testing::cli",
+  "installFeature": "testing",
+  "summary": "Test entry point, filtering and command-line execution",
+  "startHere": "com/example/testingcli/CliTestingExample.cpp",
+  "capabilities": [
+    {
+      "name": "commands",
+      "description": "Drive a command-line program and assert on what it did.",
+      "examples": [
+        {
+          "file": "com/example/testingcli/CliTestingExample.cpp",
+          "title": "Run a command-line program and capture its output",
+          "apis": [
+            "TestCommandLineRunner"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TestingCliDemo",
+          "supportSources": [
+            "com/example/testingcli/test_TestingCliExamples.cpp",
+            "com/example/testingcli/test_TestingCliAdvancedExamples.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/testingcli/test_TestingCliExamples.cpp",
+          "title": "Assert on exit status, stdout, and stderr",
+          "apis": [],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        },
+        {
+          "file": "com/example/testingcli/test_TestingCliAdvancedExamples.cpp",
+          "title": "Pass arguments and environment, and assert on a failing exit status",
+          "apis": [
+            "Assertions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "io",
+    "testing",
+    "testingreport"
+  ],
+  "notes": [
+    "The program under test runs as a real child process, so what is asserted is what a user would see."
+  ],
+  "packages": [
+    "testing/cli"
+  ]
+}

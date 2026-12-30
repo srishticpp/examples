@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The store dashboard's window: its controller, its style sheet, its view (view.xml) and a status line. -->
+<SrishtiWindow xmlns="https://srishticpp.com/ui/markup/1"
+               xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+               xmlns:app="cpp:com::example::uimarkup::dashboard"
+               s:controller="app:DashboardController"
+               s:stylesheets="@style/dashboard.css"
+               title="%dash.title" subtitle="%dash.subtitle">
+   <Column>
+      <s:include s:id="view" source="view.xml" Column.margin="12 16" Column.grow="1"/>
+   </Column>
+   <SrishtiWindow.status><Label s:id="status" text="${statusText}"/></SrishtiWindow.status>
+</SrishtiWindow>

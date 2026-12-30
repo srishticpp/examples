@@ -1,0 +1,6 @@
+# The demo's file-backed SQLite database (created in the working directory on
+# startup, dropped and reseeded on every run).
+minimal-server.db
+minimal-server.db-journal
+minimal-server.db-wal
+minimal-server.db-shm

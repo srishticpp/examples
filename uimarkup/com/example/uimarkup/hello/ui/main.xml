@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SrishtiWindow xmlns="https://srishticpp.com/ui/markup/1"
+               xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+               xmlns:app="cpp:com::example::uimarkup::hello"
+               s:controller="app:GreeterController"
+               title="Hello, markup">
+   <Column>
+      <Column spacing="12" Column.margin="20">
+         <Label s:id="greeting" text="Hello!" heading="true"/>
+         <Label text="Enter your name and press the button." secondary="true"/>
+         <TextField s:id="nameField" placeholder="Your name"/>
+         <Button text="Say hello" primary="true" onAction="#greet"/>
+      </Column>
+   </Column>
+</SrishtiWindow>

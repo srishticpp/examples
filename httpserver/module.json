@@ -1,0 +1,561 @@
+{
+  "module": "httpserver",
+  "namespace": "com::srishticpp::http::server",
+  "installFeature": "httpserver",
+  "summary": "HTTP server, routing, controllers, filters and views",
+  "startHere": "com/example/httpserver/basic/HelloDemo.cpp",
+  "capabilities": [
+    {
+      "name": "basic",
+      "description": "The smallest program that works. Read this first.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/basic/HelloDemo.cpp",
+          "title": "build a server, register a route, start it and stop it",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerHelloDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/basic/HelloHandler.cpp"
+          ]
+        },
+        {
+          "file": "minimal-server/com/example/httpserver/minimal/MinimalServer.cpp",
+          "title": "copy-ready application starter: JSON-configured listeners, layered controller/service/repository code, static console, access control, graceful shutdown",
+          "apis": [
+            "HttpServerConfigLoader",
+            "HttpServerGroup",
+            "HttpServerBuilder",
+            "ContextBean",
+            "Connection"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": true,
+          "target": "srishti-example-httpserver-minimal",
+          "supportSources": [
+            "minimal-server/com/example/httpserver/minimal/DatabaseSetup.cpp",
+            "minimal-server/com/example/httpserver/minimal/ResponseWriter.cpp",
+            "minimal-server/com/example/httpserver/minimal/bean/UserBean.cpp",
+            "minimal-server/com/example/httpserver/minimal/controller/UserController.cpp",
+            "minimal-server/com/example/httpserver/minimal/entity/UserEntity.cpp",
+            "minimal-server/com/example/httpserver/minimal/handler/EchoHandler.cpp",
+            "minimal-server/com/example/httpserver/minimal/handler/ErrorHandler.cpp",
+            "minimal-server/com/example/httpserver/minimal/handler/HelloHandler.cpp",
+            "minimal-server/com/example/httpserver/minimal/handler/HomeHandler.cpp",
+            "minimal-server/com/example/httpserver/minimal/repository/UserRepository.cpp",
+            "minimal-server/com/example/httpserver/minimal/request/UserRequest.cpp",
+            "minimal-server/com/example/httpserver/minimal/response/ErrorResponse.cpp",
+            "minimal-server/com/example/httpserver/minimal/response/MessageResponse.cpp",
+            "minimal-server/com/example/httpserver/minimal/response/UserResponse.cpp",
+            "minimal-server/com/example/httpserver/minimal/response/UsersResponse.cpp",
+            "minimal-server/com/example/httpserver/minimal/service/UserService.cpp"
+          ],
+          "includeDirs": [
+            ".",
+            "minimal-server"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "configuration",
+      "description": "Shape behaviour through builder options rather than code.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/configuration/BuilderOptionsDemo.cpp",
+          "title": "grouped builder options for production configuration",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "HttpServerHttpOptions",
+            "HttpServerLimitsOptions",
+            "HttpServerOptions",
+            "HttpServerTimeoutOptions",
+            "HttpServerWorkerOptions",
+            "Duration"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerBuilderOptionsDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/configuration/HelloHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/configuration/ConfigEndpointDemo.cpp",
+          "title": "built-in read-only /config endpoint (loopback-only by default)",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "HttpServerConfigEndpointOptions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerConfigEndpointDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/configuration/AppHandler.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "filters",
+      "description": "Cross-cutting request and response processing.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/filters/CompressionFilterDemo.cpp",
+          "title": "gzip responses with a compression filter",
+          "apis": [
+            "HttpCompressionFilter",
+            "HttpExchange",
+            "HttpFilter",
+            "HttpHandler",
+            "HttpServer",
+            "StringBuilder",
+            "URI",
+            "ContentDecodingPolicy",
+            "HttpClient",
+            "HttpRequest"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerCompressionFilterDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/filters/ReportHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/filters/CorsFilterDemo.cpp",
+          "title": "enabling CORS with a built-in filter",
+          "apis": [
+            "HttpCorsFilter",
+            "HttpExchange",
+            "HttpFilter",
+            "HttpHandler",
+            "HttpServer",
+            "URI",
+            "HttpMethod",
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerCorsFilterDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/filters/DataHandler.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "operations",
+      "description": "Run it in production: health, metrics, draining, limits.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/operations/ConcurrencyLimitPatternsDemo.cpp",
+          "title": "per-URL-pattern concurrency limits",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "HttpServerHttpOptions",
+            "HttpServerWorkerOptions",
+            "Pair"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerConcurrencyLimitPatternsDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/operations/EchoHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/operations/MetricsEndpointDemo.cpp",
+          "title": "built-in /metrics endpoint (Prometheus + JSON)",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "HttpServerMetricsEndpointOptions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerMetricsEndpointDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/operations/AppHandler.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "routing",
+      "description": "Map a path to the code that answers it.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/routing/JsonEndpointDemo.cpp",
+          "title": "a route that returns a JSON document",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "Json",
+            "JsonObject",
+            "Charset"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerJsonEndpointDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/routing/StatusHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/routing/RouteGroupDemo.cpp",
+          "title": "grouping routes under a shared prefix",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpRouteGroup",
+            "HttpServer",
+            "HttpServerBuilder",
+            "URI",
+            "HttpClient",
+            "HttpRequest",
+            "HttpResponse"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerRouteGroupDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/routing/TextHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/routing/StaticFileDemo.cpp",
+          "title": "serve a file's contents from a handler",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "File",
+            "Files"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerStaticFileDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/routing/FileHandler.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "description": "The controls that decide who gets in and how much they may do.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/security/AbuseProtectionDemo.cpp",
+          "title": "generic abuse protection with AbuseProtectionOptions",
+          "apis": [
+            "AbuseMode",
+            "AbuseProtectionOptions",
+            "ForwardedHeadersOptions",
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "HttpServerMetricsEndpointOptions",
+            "Duration"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerAbuseProtectionDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/security/HelloHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/security/AccessControlDemo.cpp",
+          "title": "file-based access control (Basic Auth + roles + URL rules)",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "HttpServerAccessControlOptions",
+            "PasswordHash",
+            "File",
+            "Files",
+            "UUID"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerAccessControlDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/security/AppHandler.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/security/ClientAddressDemo.cpp",
+          "title": "resolving the originating client address behind trusted proxies",
+          "apis": [
+            "ForwardedHeadersOptions",
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerClientAddressDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/security/WhoAmIHandler.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "websocket",
+      "description": "Upgrade a request to a WebSocket connection.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/websocket/WebSocketUpgradeDemo.cpp",
+          "title": "register a WebSocket route (HTTP Upgrade)",
+          "apis": [
+            "HttpServer",
+            "WebSocketHandler",
+            "WebSocketSession",
+            "WebSocketCloseStatus"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerWebSocketUpgradeDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/websocket/EchoSocketHandler.cpp"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "workers",
+      "description": "Serve from several processes so one crash cannot take the service down.",
+      "examples": [
+        {
+          "file": "com/example/httpserver/workers/WorkersCommandDemo.cpp",
+          "title": "workers(...).command() -- spawning workers when main() cannot",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "Integer",
+            "Process",
+            "Reader",
+            "StringBuilder",
+            "Thread",
+            "Writer",
+            "InetAddress"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerWorkersCommandDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/workers/PidHandler.cpp",
+            "com/example/httpserver/workers/WorkerProbe.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/workers/WorkersDemo.cpp",
+          "title": "crash-proof serving with multi-process workers",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "Integer",
+            "Process",
+            "Reader",
+            "Runtime",
+            "StringBuilder",
+            "Thread",
+            "Writer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerWorkersDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/workers/PidHandler.cpp",
+            "com/example/httpserver/workers/CrashHandler.cpp",
+            "com/example/httpserver/workers/WorkerProbe.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/workers/WorkersGracefulShutdownDemo.cpp",
+          "title": "graceful shutdown of a worker fleet -- in-flight",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "Atomic",
+            "Integer",
+            "Process",
+            "Reader",
+            "StringBuilder",
+            "Thread",
+            "Writer"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerWorkersGracefulShutdownDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/workers/PidHandler.cpp",
+            "com/example/httpserver/workers/SlowHandler.cpp",
+            "com/example/httpserver/workers/WorkerProbe.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/workers/WorkersMonitoringDemo.cpp",
+          "title": "observing a worker fleet -- health counters, crash",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "DynamicArray",
+            "Integer",
+            "LockGuard",
+            "Mutex",
+            "Process",
+            "Reader",
+            "Runtime"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerWorkersMonitoringDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/workers/PidHandler.cpp",
+            "com/example/httpserver/workers/DieHandler.cpp",
+            "com/example/httpserver/workers/LogWatch.cpp",
+            "com/example/httpserver/workers/WorkerProbe.cpp"
+          ]
+        },
+        {
+          "file": "com/example/httpserver/workers/WorkersRestartBudgetDemo.cpp",
+          "title": "worker restart budgets -- when a worker keeps dying,",
+          "apis": [
+            "HttpExchange",
+            "HttpHandler",
+            "HttpServer",
+            "DynamicArray",
+            "LockGuard",
+            "Mutex",
+            "Runtime",
+            "Thread",
+            "LogHandler",
+            "LogManager"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "HttpServerWorkersRestartBudgetDemo",
+          "includeDirs": [
+            "."
+          ],
+          "supportSources": [
+            "com/example/httpserver/workers/NeverHandler.cpp",
+            "com/example/httpserver/workers/LogWatch.cpp"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "auth",
+    "collection",
+    "concurrent",
+    "config",
+    "context",
+    "crypto",
+    "http",
+    "http3",
+    "io",
+    "json",
+    "lang",
+    "log",
+    "net",
+    "nio",
+    "quic",
+    "templates",
+    "time",
+    "unicode",
+    "util",
+    "ws",
+    "xml"
+  ],
+  "notes": [
+    "`RouteGroupDemo`, `CorsFilterDemo` and `CompressionFilterDemo` verify their own server by calling it back with the HTTP client, so they are built only when the HTTP Client feature is also installed. The rest need only the server.",
+    "`minimal-server/` is a copy-ready starter application rather than a demo: it is configuration-driven, keeps running until Ctrl+C, and shuts down gracefully. It has its own [README](minimal-server/README.md) covering `server.json`, the optional HTTPS + HTTP/3 listener, and creating `config/access/users.json` -- it ships no default password and refuses to start without one.",
+    "The directory is a standalone CMake project too, so it can be copied out of the SDK and built on its own against an installed Srishti."
+  ],
+  "packages": [
+    "http/server",
+    "http/server/controller",
+    "http/server/view",
+    "http/server/websocket"
+  ]
+}

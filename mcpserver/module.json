@@ -1,0 +1,280 @@
+{
+  "module": "mcpserver",
+  "namespace": "com::srishticpp::mcp::server",
+  "installFeature": "mcpserver",
+  "summary": "MCP server for tools, resources, prompts and tasks",
+  "startHere": "com/example/mcpserver/tools/ToolServerDemo.cpp",
+  "capabilities": [
+    {
+      "name": "discovery",
+      "description": "Let a client page through and complete what the server offers.",
+      "examples": [
+        {
+          "file": "com/example/mcpserver/discovery/CompletionDemo.cpp",
+          "title": "argument completion (completion/complete)",
+          "apis": [
+            "McpCompletionCodec",
+            "McpCompletionResult",
+            "McpCompletionArgument",
+            "McpCompletionProvider",
+            "McpServerBuilder",
+            "ArrayList",
+            "Json"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerCompletionDemo",
+          "supportSources": [
+            "com/example/mcpserver/discovery/LanguageCompletionProvider.cpp",
+            "com/example/mcpserver/discovery/ReviewPrompt.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/mcpserver/discovery/PaginationDemo.cpp",
+          "title": "paginated list results with opaque cursors",
+          "apis": [
+            "McpServerBuilder",
+            "Json",
+            "JsonArray",
+            "JsonObject",
+            "McpConstants",
+            "McpInitializeCodec",
+            "McpRequest",
+            "McpNotification",
+            "McpResponse",
+            "McpToolCodec"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerPaginationDemo",
+          "supportSources": [
+            "com/example/mcpserver/discovery/NamedTool.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lifecycle",
+      "description": "Progress reporting, cancellation, and timeouts.",
+      "examples": [
+        {
+          "file": "com/example/mcpserver/lifecycle/ProgressAndCancellationDemo.cpp",
+          "title": "progress reporting, cooperative cancellation, timeouts",
+          "apis": [
+            "McpProgressCodec",
+            "McpProgressNotification",
+            "McpProgressReporter",
+            "McpServerBuilder",
+            "Json",
+            "JsonObject",
+            "Thread"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerProgressAndCancellationDemo",
+          "supportSources": [
+            "com/example/mcpserver/lifecycle/CountdownTool.cpp",
+            "com/example/mcpserver/lifecycle/PrintingReporter.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "logging",
+      "description": "Emit and control diagnostic output.",
+      "examples": [
+        {
+          "file": "com/example/mcpserver/logging/LoggingLevelDemo.cpp",
+          "title": "client-controlled log levels (logging/setLevel)",
+          "apis": [
+            "McpLoggingLevel",
+            "McpLoggingCodec",
+            "McpLogMessage",
+            "McpServerBuilder",
+            "Json",
+            "JsonElement",
+            "McpConstants"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerLoggingLevelDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "resources",
+      "description": "Expose data and prompts, not just callable tools.",
+      "examples": [
+        {
+          "file": "com/example/mcpserver/resources/ResourcesAndPromptsDemo.cpp",
+          "title": "expose resources and prompts alongside tools",
+          "apis": [
+            "McpServerBuilder",
+            "Json",
+            "JsonObject",
+            "McpConstants",
+            "McpInitializeCodec",
+            "McpMessageCodec",
+            "McpNotification",
+            "McpRequest",
+            "McpResponse"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerResourcesAndPromptsDemo",
+          "supportSources": [
+            "com/example/mcpserver/resources/ReleaseNotesProvider.cpp",
+            "com/example/mcpserver/resources/ReviewPrompt.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "security",
+      "description": "The controls that decide who gets in and how much they may do.",
+      "examples": [
+        {
+          "file": "com/example/mcpserver/security/HttpSecurityDemo.cpp",
+          "title": "the Streamable HTTP authorization policy",
+          "apis": [
+            "McpPrincipal",
+            "StreamableHttpMcpHandler",
+            "ArrayList"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerHttpSecurityDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tools",
+      "description": "Let the model call your code, under your control.",
+      "examples": [
+        {
+          "file": "com/example/mcpserver/tools/ToolServerDemo.cpp",
+          "title": "expose an ordinary application service as an MCP tool",
+          "apis": [
+            "McpServerBuilder",
+            "Json",
+            "JsonElement",
+            "JsonObject",
+            "McpConstants",
+            "McpInitializeCodec",
+            "McpMessageCodec",
+            "McpNotification",
+            "McpRequest",
+            "McpResponse"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerToolDemo",
+          "supportSources": [
+            "com/example/mcpserver/tools/GreetTool.cpp",
+            "com/example/mcpserver/tools/GreetingService.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "transports",
+      "description": "Carry the protocol over STDIO or HTTP.",
+      "examples": [
+        {
+          "file": "com/example/mcpserver/transports/HttpHandlerDemo.cpp",
+          "title": "mount the Streamable HTTP transport on an HttpServer",
+          "apis": [
+            "McpServerBuilder",
+            "StreamableHttpMcpHandler",
+            "Json",
+            "HttpServer",
+            "HttpServerBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerHttpHandlerDemo",
+          "supportSources": [
+            "com/example/mcpserver/transports/PingTool.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/mcpserver/transports/StdioServerDemo.cpp",
+          "title": "serve the protocol over newline-framed STDIO",
+          "apis": [
+            "McpServerBuilder",
+            "StdioMcpServerTransport",
+            "ByteArrayInputStream",
+            "ByteArrayOutputStream",
+            "Json",
+            "JsonObject",
+            "StringBuilder",
+            "McpConstants",
+            "McpInitializeCodec",
+            "McpMessageCodec"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "McpServerStdioDemo",
+          "supportSources": [
+            "com/example/mcpserver/transports/TextLengthTool.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "config",
+    "context",
+    "crypto",
+    "http",
+    "http3",
+    "httpserver",
+    "io",
+    "json",
+    "lang",
+    "log",
+    "mcp",
+    "net",
+    "nio",
+    "quic",
+    "time",
+    "unicode",
+    "util",
+    "xml"
+  ],
+  "packages": [
+    "mcp/server",
+    "mcp/server/transport",
+    "mcp/server/transport/http",
+    "mcp/server/transport/stdio"
+  ]
+}

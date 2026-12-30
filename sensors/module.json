@@ -1,0 +1,42 @@
+{
+  "module": "sensors",
+  "namespace": "com::srishticpp::sensors",
+  "installFeature": "sensors",
+  "summary": "Motion, light and location sensors",
+  "startHere": "com/example/sensors/SensorsDemo.cpp",
+  "capabilities": [
+    {
+      "name": "sensors",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/sensors/SensorsDemo.cpp",
+          "title": "list the device's sensors, read each one present for a second, and ask where the device is, from a console program",
+          "apis": [
+            "Sensor",
+            "SensorType",
+            "SensorReading",
+            "Geolocator",
+            "Location",
+            "LocationError"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SensorsDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "sensors"
+  ]
+}

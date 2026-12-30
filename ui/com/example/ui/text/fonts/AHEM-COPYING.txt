@@ -1,0 +1,8 @@
+Ahem.ttf -- the W3C's layout-testing font (http://dev.w3.org/CSS/fonts/ahem/), copied unchanged from
+ui/test/data/fonts/Ahem.ttf. Its licence, as the font's own name table states it (name IDs 0 and 14):
+
+The Ahem font belongs to the public domain. In jurisdictions that do not recognize public domain ownership of these
+files, the following Creative Commons Zero declaration applies:
+http://labs.creativecommons.org/licenses/zero-waive/1.0/us/legalcode
+
+Licence URL: http://dev.w3.org/CSS/fonts/ahem/COPYING

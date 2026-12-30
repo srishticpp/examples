@@ -1,0 +1,46 @@
+{
+  "module": "bluetooth",
+  "namespace": "com::srishticpp::bluetooth",
+  "installFeature": "bluetooth",
+  "summary": "Bluetooth Low Energy scanning, connections and GATT",
+  "startHere": "com/example/bluetooth/BluetoothDemo.cpp",
+  "capabilities": [
+    {
+      "name": "bluetooth",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/bluetooth/BluetoothDemo.cpp",
+          "title": "list the paired devices, scan for nearby devices, then connect to one you name and list its services and characteristics, reading what can be read",
+          "apis": [
+            "BluetoothAdapter",
+            "BluetoothPairedDevice",
+            "BluetoothDeviceType",
+            "BluetoothScanner",
+            "BluetoothScanResult",
+            "BluetoothDevice",
+            "GattClient",
+            "GattService",
+            "GattCharacteristic",
+            "GattProperty"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "BluetoothDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "concurrent",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "bluetooth"
+  ]
+}

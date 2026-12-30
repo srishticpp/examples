@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One task, edited through two-way bindings to the controller's draft. The title is validated as it is typed: the
+     message under it and Save's enabled state follow the controller. The form is in a scroll view, so the soft
+     keyboard, which the window keeps clear of, never hides the field that has the focus. -->
+<ScrollView xmlns="https://srishticpp.com/ui/markup/1"
+            xmlns:s="https://srishticpp.com/ui/markup/1/directive"
+            horizontalPolicy="NEVER" visible="${onDetail}">
+   <Column spacing="12">
+      <FormLayout s:id="form" rowSpacing="10" nameTopAligned="true">
+         <TextField s:id="titleField" text="${draftTitle, twoWay}" placeholder="%mobile.detail.titlePlaceholder"
+                    FormLayout.name="%mobile.detail.title" FormLayout.required="true"/>
+         <Label s:id="titleError" styleClass="error" text="${titleError}" visible="${titleInvalid}"
+                FormLayout.role="SPANNING"/>
+         <TextArea s:id="notesField" styleClass="notes" text="${draftNotes, twoWay}" lineWrapped="true"
+                   placeholder="%mobile.detail.notesPlaceholder" FormLayout.name="%mobile.detail.notes"/>
+         <Label s:id="notesCount" text="${notesCount}" secondary="true" visible="${notesWithin}"
+                FormLayout.role="SPANNING"/>
+         <Label s:id="notesError" styleClass="error" text="${notesCount}" visible="${notesInvalid}"
+                FormLayout.role="SPANNING"/>
+         <Switch s:id="doneSwitch" text="%mobile.detail.done" selected="${draftDone, twoWay}"
+                 FormLayout.role="SPANNING"/>
+      </FormLayout>
+      <Row spacing="8">
+         <Button s:id="save" text="%mobile.detail.save" primary="true" enabled="${canSave}" onAction="#save"/>
+         <Button s:id="delete" text="%mobile.detail.delete" visible="${editing}" onAction="#deleteTask"/>
+      </Row>
+   </Column>
+</ScrollView>

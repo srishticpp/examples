@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Rich Text Editor's whole Java side: Srishti's own activity, told which
+     native library holds main(). The app writes no Java; its code is the
+     desktop example's (examples/ui/richtext/editor), unchanged. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Asked for the first time a notification is shown (Desktop::notify). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- The launcher icon is vector drawables (res/drawable,
+         res/mipmap-anydpi-v26), drawn from the editor's
+         resources/RichTextEditorIcon.svg: no bitmap at any density. -->
+    <application
+        android:allowBackup="false"
+        android:hasCode="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Rich Text">
+        <!-- configChanges: the application lays itself out again when the
+             screen turns, folds or changes theme. Without them Android
+             recreates the activity, which would restart main().
+             windowSoftInputMode adjustNothing: the window keeps its size when
+             the keyboard opens and lays its content out above it from the
+             keyboard insets instead. -->
+        <activity
+            android:name="com.srishticpp.ui.SrishtiActivity"
+            android:exported="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:windowSoftInputMode="adjustNothing"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale">
+            <!-- The library CMake builds (src/main/cpp/CMakeLists.txt). -->
+            <meta-data
+                android:name="com.srishticpp.ui.lib_name"
+                android:value="richtexteditor" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

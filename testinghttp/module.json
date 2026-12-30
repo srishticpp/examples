@@ -1,0 +1,68 @@
+{
+  "module": "testinghttp",
+  "namespace": "com::srishticpp::testing::http",
+  "installFeature": "testing",
+  "summary": "In-process and live HTTP application testing",
+  "startHere": "com/example/testinghttp/HttpTestingExample.cpp",
+  "capabilities": [
+    {
+      "name": "requests",
+      "description": "Issue HTTP requests against a handler and assert on the response.",
+      "examples": [
+        {
+          "file": "com/example/testinghttp/HttpTestingExample.cpp",
+          "title": "Stand up a handler in process and issue requests against it",
+          "apis": [
+            "HttpTestClient",
+            "LiveHttpServer",
+            "HttpServerBuilder"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "TestingHttpDemo",
+          "supportSources": [
+            "com/example/testinghttp/ExampleHttpHandler.cpp",
+            "com/example/testinghttp/test_TestingHttpExamples.cpp",
+            "com/example/testinghttp/test_TestingHttpAdvancedExamples.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/testinghttp/test_TestingHttpExamples.cpp",
+          "title": "Assert on status, headers, and body",
+          "apis": [
+            "Assertions",
+            "HttpAssertions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        },
+        {
+          "file": "com/example/testinghttp/test_TestingHttpAdvancedExamples.cpp",
+          "title": "Test JSON endpoints, error responses, and redirects",
+          "apis": [
+            "Assertions",
+            "HttpAssertions"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "http",
+    "httpclient",
+    "httpserver",
+    "testing",
+    "testingjson"
+  ],
+  "notes": [
+    "In-process testing binds no fixed port and starts no external server, so the tests stay parallel-safe and offline."
+  ],
+  "packages": [
+    "testing/http"
+  ]
+}

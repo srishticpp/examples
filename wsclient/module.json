@@ -1,0 +1,160 @@
+{
+  "module": "wsclient",
+  "namespace": "com::srishticpp::wsclient",
+  "installFeature": "wsclient",
+  "summary": "WebSocket client connections and sessions",
+  "startHere": "com/example/wsclient/ConnectDemo.cpp",
+  "capabilities": [
+    {
+      "name": "wsclient",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/wsclient/BackpressureDemo.cpp",
+          "title": "bounding the outbound queue (backpressure)",
+          "apis": [
+            "WebSocketClient",
+            "WebSocketListener",
+            "WebSocketOutboundQueueOverflowPolicy",
+            "WebSocketRequest",
+            "WebSocketSession",
+            "URI",
+            "WebSocketCloseStatus"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "environment": [
+            "WS_URL"
+          ],
+          "target": "WebSocketClientBackpressureDemo",
+          "supportSources": [
+            "com/example/wsclient/QuietListener.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/wsclient/CompressionDemo.cpp",
+          "title": "per-message compression (permessage-deflate)",
+          "apis": [
+            "WebSocketClient",
+            "WebSocketListener",
+            "WebSocketRequest",
+            "WebSocketSession",
+            "URI",
+            "WebSocketCloseStatus"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "environment": [
+            "WS_URL"
+          ],
+          "target": "WebSocketClientCompressionDemo",
+          "supportSources": [
+            "com/example/wsclient/CompressListener.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/wsclient/ConnectDemo.cpp",
+          "title": "connect to a server, react to events, send a frame",
+          "apis": [
+            "WebSocketClient",
+            "WebSocketListener",
+            "WebSocketRequest",
+            "WebSocketSession",
+            "CountDownLatch",
+            "URI",
+            "WebSocketCloseStatus",
+            "Duration"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "environment": [
+            "WS_URL"
+          ],
+          "target": "WebSocketClientConnectDemo",
+          "supportSources": [
+            "com/example/wsclient/EchoListener.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/wsclient/ReconnectDemo.cpp",
+          "title": "auto-reconnecting client with backoff",
+          "apis": [
+            "WebSocketManagedSession",
+            "WebSocketReconnectClient",
+            "WebSocketReconnectListener",
+            "WebSocketRequest",
+            "WebSocketSession",
+            "CountDownLatch",
+            "URI",
+            "WebSocketCloseStatus",
+            "Duration"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "environment": [
+            "WS_URL"
+          ],
+          "target": "WebSocketClientReconnectDemo",
+          "supportSources": [
+            "com/example/wsclient/ManagedListener.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/wsclient/TextStreamingDemo.cpp",
+          "title": "stream a single text message in multiple fragments",
+          "apis": [
+            "WebSocketClient",
+            "WebSocketListener",
+            "WebSocketRequest",
+            "WebSocketSession",
+            "CountDownLatch",
+            "URI",
+            "WebSocketCloseStatus",
+            "Duration"
+          ],
+          "requiresNetwork": true,
+          "requiresCredentials": false,
+          "environment": [
+            "WS_URL"
+          ],
+          "target": "WebSocketClientTextStreamingDemo",
+          "supportSources": [
+            "com/example/wsclient/StreamingListener.cpp"
+          ],
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "crypto",
+    "http",
+    "io",
+    "lang",
+    "net",
+    "nio",
+    "time",
+    "unicode",
+    "util",
+    "ws"
+  ],
+  "packages": [
+    "wsclient"
+  ]
+}

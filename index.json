@@ -1,0 +1,1328 @@
+{
+  "formatVersion": 1,
+  "modules": [
+    {
+      "name": "audio",
+      "path": "audio",
+      "summary": "Audio formats, codecs, capture, processing and playback",
+      "namespace": "com::srishticpp::audio",
+      "installFeature": "audio",
+      "startHere": "audio/com/example/audio/capabilities/ProbeDemo.cpp",
+      "capabilities": [
+        "capabilities",
+        "capture",
+        "decode",
+        "encode",
+        "engine",
+        "playback",
+        "processing",
+        "provider"
+      ],
+      "packages": [
+        "audio",
+        "audio/spi"
+      ],
+      "exampleCount": 13
+    },
+    {
+      "name": "auth",
+      "path": "auth",
+      "summary": "Authentication and authorization contracts",
+      "namespace": "com::srishticpp::auth",
+      "installFeature": "auth",
+      "startHere": "auth/com/example/auth/authorization/AuthorizationDemo.cpp",
+      "capabilities": [
+        "authorization",
+        "postgresdeployment"
+      ],
+      "packages": [
+        "auth"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "biometric",
+      "path": "biometric",
+      "summary": "Fingerprint, face and device PIN verification",
+      "namespace": "com::srishticpp::biometric",
+      "installFeature": "biometric",
+      "startHere": "biometric/com/example/biometric/BiometricDemo.cpp",
+      "capabilities": [
+        "biometric"
+      ],
+      "packages": [
+        "biometric"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "bluetooth",
+      "path": "bluetooth",
+      "summary": "Bluetooth Low Energy scanning, connections and GATT",
+      "namespace": "com::srishticpp::bluetooth",
+      "installFeature": "bluetooth",
+      "startHere": "bluetooth/com/example/bluetooth/BluetoothDemo.cpp",
+      "capabilities": [
+        "bluetooth"
+      ],
+      "packages": [
+        "bluetooth"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "cache",
+      "path": "cache",
+      "summary": "Temporary object caching in the JCache style",
+      "namespace": "com::srishticpp::cache",
+      "installFeature": "core",
+      "startHere": "cache/com/example/cache/BasicCacheDemo.cpp",
+      "capabilities": [
+        "cache"
+      ],
+      "packages": [
+        "cache",
+        "cache/annotation",
+        "cache/configuration",
+        "cache/event",
+        "cache/expiry",
+        "cache/integration",
+        "cache/management",
+        "cache/processor",
+        "cache/spi"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "collection",
+      "path": "collection",
+      "summary": "Lists, sets, maps and collection algorithms",
+      "namespace": "com::srishticpp::collection",
+      "installFeature": "core",
+      "startHere": "collection/com/example/collection/lists/ArrayListDemo.cpp",
+      "capabilities": [
+        "algorithms",
+        "iteration",
+        "lists",
+        "maps",
+        "queues",
+        "sets"
+      ],
+      "packages": [
+        "collection"
+      ],
+      "exampleCount": 19
+    },
+    {
+      "name": "compute",
+      "path": "compute",
+      "summary": "Typed vectors, matrices, tensors and portable computation",
+      "namespace": "com::srishticpp::compute",
+      "installFeature": "compute",
+      "startHere": "compute/com/example/compute/MatrixDemo.cpp",
+      "capabilities": [
+        "compute"
+      ],
+      "packages": [
+        "compute"
+      ],
+      "exampleCount": 4
+    },
+    {
+      "name": "concurrent",
+      "path": "concurrent",
+      "summary": "Threads, executors, futures and synchronization",
+      "namespace": "com::srishticpp::concurrent",
+      "installFeature": "core",
+      "startHere": "concurrent/com/example/concurrent/threads/ThreadDemo.cpp",
+      "capabilities": [
+        "coordination",
+        "executors",
+        "futures",
+        "locks",
+        "threads"
+      ],
+      "packages": [
+        "concurrent"
+      ],
+      "exampleCount": 12
+    },
+    {
+      "name": "config",
+      "path": "config",
+      "summary": "Application configuration and layered settings",
+      "namespace": "com::srishticpp::config",
+      "installFeature": "config",
+      "startHere": "config/com/example/config/EnvPlaceholderDemo.cpp",
+      "capabilities": [
+        "config",
+        "mapper"
+      ],
+      "packages": [
+        "config"
+      ],
+      "exampleCount": 4
+    },
+    {
+      "name": "context",
+      "path": "context",
+      "summary": "Application context, dependency injection and bean lifecycles",
+      "namespace": "com::srishticpp::context",
+      "installFeature": "core",
+      "startHere": "context/com/example/context/BeanLifecycleDemo.cpp",
+      "capabilities": [
+        "context"
+      ],
+      "packages": [
+        "context"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "crypto",
+      "path": "crypto",
+      "summary": "Cryptographic keys, signatures, hashes and ciphers",
+      "namespace": "com::srishticpp::crypto",
+      "installFeature": "core",
+      "startHere": "crypto/com/example/crypto/digest/MessageDigestDemo.cpp",
+      "capabilities": [
+        "cipher",
+        "digest",
+        "keys",
+        "random"
+      ],
+      "packages": [
+        "crypto",
+        "security"
+      ],
+      "exampleCount": 8
+    },
+    {
+      "name": "csv",
+      "path": "csv",
+      "summary": "Streaming CSV parsing and printing",
+      "namespace": "com::srishticpp::csv",
+      "installFeature": "csv",
+      "startHere": "csv/com/example/csv/StreamingDemo.cpp",
+      "capabilities": [
+        "csv"
+      ],
+      "packages": [
+        "csv"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "event",
+      "path": "event",
+      "summary": "Typed in-process application events",
+      "namespace": "com::srishticpp::event",
+      "installFeature": "event",
+      "startHere": "event/com/example/event/PublishSubscribeDemo.cpp",
+      "capabilities": [
+        "event"
+      ],
+      "packages": [
+        "event"
+      ],
+      "exampleCount": 5
+    },
+    {
+      "name": "httpclient",
+      "path": "httpclient",
+      "summary": "HTTP client requests, responses and connections",
+      "namespace": "com::srishticpp::http::client",
+      "installFeature": "httpclient",
+      "startHere": "httpclient/com/example/httpclient/requests/GetDemo.cpp",
+      "capabilities": [
+        "authentication",
+        "caching",
+        "cookies",
+        "requests",
+        "resilience",
+        "responses"
+      ],
+      "packages": [
+        "http/client"
+      ],
+      "exampleCount": 9
+    },
+    {
+      "name": "httpgateway",
+      "path": "httpgateway",
+      "summary": "Reverse proxy, routing and load balancing for HTTP",
+      "namespace": "com::srishticpp::http::gateway",
+      "installFeature": "httpgateway",
+      "startHere": "httpgateway/com/example/httpgateway/basic/HelloDemo.cpp",
+      "capabilities": [
+        "basic",
+        "configuration",
+        "operations",
+        "proxy",
+        "staticsite",
+        "virtualhosts"
+      ],
+      "packages": [
+        "http/gateway",
+        "http/gateway/config",
+        "http/gateway/health",
+        "http/gateway/host",
+        "http/gateway/loadbalancer",
+        "http/gateway/observability",
+        "http/gateway/proxy",
+        "http/gateway/route",
+        "http/gateway/staticresource",
+        "http/gateway/tls",
+        "http/gateway/upstream"
+      ],
+      "exampleCount": 7
+    },
+    {
+      "name": "httpserver",
+      "path": "httpserver",
+      "summary": "HTTP server, routing, controllers, filters and views",
+      "namespace": "com::srishticpp::http::server",
+      "installFeature": "httpserver",
+      "startHere": "httpserver/com/example/httpserver/basic/HelloDemo.cpp",
+      "capabilities": [
+        "basic",
+        "configuration",
+        "filters",
+        "operations",
+        "routing",
+        "security",
+        "websocket",
+        "workers"
+      ],
+      "packages": [
+        "http/server",
+        "http/server/controller",
+        "http/server/view",
+        "http/server/websocket"
+      ],
+      "exampleCount": 20
+    },
+    {
+      "name": "image",
+      "path": "image",
+      "summary": "Immutable images, pixel formats, codecs and transformations",
+      "namespace": "com::srishticpp::image",
+      "installFeature": "image",
+      "startHere": "image/com/example/image/ImageDemo.cpp",
+      "capabilities": [
+        "image",
+        "barcode"
+      ],
+      "packages": [
+        "image",
+        "image/barcode"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "imapclient",
+      "path": "imapclient",
+      "summary": "IMAP client for reading and managing mailboxes",
+      "namespace": "com::srishticpp::mail::imap",
+      "installFeature": "imapclient",
+      "startHere": "imapclient/com/example/imapclient/ReadOnlyAgentDemo.cpp",
+      "capabilities": [
+        "imapclient"
+      ],
+      "packages": [
+        "mail/imap"
+      ],
+      "exampleCount": 5
+    },
+    {
+      "name": "io",
+      "path": "io",
+      "summary": "Files, streams and compression",
+      "namespace": "com::srishticpp::io",
+      "installFeature": "core",
+      "startHere": "io/com/example/io/files/FileReadWriteDemo.cpp",
+      "capabilities": [
+        "archive",
+        "buffers",
+        "compression",
+        "files",
+        "streams"
+      ],
+      "packages": [
+        "io",
+        "io/archive",
+        "io/archive/tar",
+        "io/archive/zip",
+        "io/compression",
+        "nio"
+      ],
+      "exampleCount": 7
+    },
+    {
+      "name": "json",
+      "path": "json",
+      "summary": "JSON parsing, writing and object mapping",
+      "namespace": "com::srishticpp::json",
+      "installFeature": "json",
+      "startHere": "json/com/example/json/ParseDemo.cpp",
+      "capabilities": [
+        "json",
+        "mapper"
+      ],
+      "packages": [
+        "json"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "jwt",
+      "path": "jwt",
+      "summary": "JSON Web Token signing, verification and claims",
+      "namespace": "com::srishticpp::jwt",
+      "installFeature": "jwt",
+      "startHere": "jwt/com/example/jwt/signing/Hs256IssueVerifyDemo.cpp",
+      "capabilities": [
+        "integration",
+        "keys",
+        "signing",
+        "tokens",
+        "validation"
+      ],
+      "packages": [
+        "jwt"
+      ],
+      "exampleCount": 16
+    },
+    {
+      "name": "lang",
+      "path": "lang",
+      "summary": "Core types, strings, memory handles, reflection and processes",
+      "namespace": "com::srishticpp::lang",
+      "installFeature": "core",
+      "startHere": "lang/com/example/lang/basics/HelloDemo.cpp",
+      "capabilities": [
+        "basics",
+        "numbers",
+        "reflection"
+      ],
+      "packages": [
+        "lang",
+        "lang/management",
+        "lang/reflect",
+        "lang/serialize"
+      ],
+      "exampleCount": 15
+    },
+    {
+      "name": "ldapclient",
+      "path": "ldapclient",
+      "summary": "LDAPv3 directory searches, binds and updates",
+      "namespace": "com::srishticpp::ldap",
+      "installFeature": "ldapclient",
+      "startHere": "ldapclient/com/example/ldapclient/DirectoryQueryDemo.cpp",
+      "capabilities": [
+        "ldapclient"
+      ],
+      "packages": [
+        "ldap"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "log",
+      "path": "log",
+      "summary": "Loggers, handlers, formatters and configuration",
+      "namespace": "com::srishticpp::log",
+      "installFeature": "logger",
+      "startHere": "log/com/example/log/ConsoleDemo.cpp",
+      "capabilities": [
+        "log"
+      ],
+      "packages": [
+        "log"
+      ],
+      "exampleCount": 4
+    },
+    {
+      "name": "mail",
+      "path": "mail",
+      "summary": "Email messages, addresses, MIME and templated mail",
+      "namespace": "com::srishticpp::mail",
+      "installFeature": "mail",
+      "startHere": "mail/com/example/mail/EmailMessageDemo.cpp",
+      "capabilities": [
+        "mail"
+      ],
+      "packages": [
+        "mail",
+        "mail/templating"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "math",
+      "path": "math",
+      "summary": "Portable mathematics, numerical algorithms and geometry",
+      "namespace": "com::srishticpp::math",
+      "installFeature": "core",
+      "startHere": "math/com/example/math/ArrayMathDemo.cpp",
+      "capabilities": [
+        "math"
+      ],
+      "packages": [
+        "math",
+        "math/analysis",
+        "math/analysis/differentiation",
+        "math/analysis/function",
+        "math/analysis/integration",
+        "math/analysis/integration/gauss",
+        "math/analysis/interpolation",
+        "math/analysis/polynomials",
+        "math/analysis/solvers",
+        "math/filter",
+        "math/fitting",
+        "math/fitting/leastsquares",
+        "math/genetics",
+        "math/geometry",
+        "math/geometry/enclosing",
+        "math/geometry/euclidean",
+        "math/geometry/euclidean/oned",
+        "math/geometry/euclidean/threed",
+        "math/geometry/euclidean/twod",
+        "math/geometry/euclidean/twod/hull",
+        "math/geometry/hull",
+        "math/geometry/partitioning",
+        "math/geometry/partitioning/utilities",
+        "math/geometry/spherical",
+        "math/geometry/spherical/oned",
+        "math/geometry/spherical/twod",
+        "math/ml",
+        "math/ml/clustering",
+        "math/ml/clustering/evaluation",
+        "math/ml/distance",
+        "math/ml/neuralnet",
+        "math/ml/neuralnet/oned",
+        "math/ml/neuralnet/sofm",
+        "math/ml/neuralnet/sofm/util",
+        "math/ml/neuralnet/twod",
+        "math/ode",
+        "math/ode/events",
+        "math/ode/nonstiff",
+        "math/ode/sampling",
+        "math/optim",
+        "math/optim/linear",
+        "math/optim/nonlinear",
+        "math/optim/nonlinear/scalar",
+        "math/optim/nonlinear/scalar/gradient",
+        "math/optim/nonlinear/scalar/noderiv",
+        "math/optim/univariate",
+        "math/random",
+        "math/statistics",
+        "math/statistics/correlation",
+        "math/statistics/descriptive",
+        "math/statistics/descriptive/moment",
+        "math/statistics/descriptive/rank",
+        "math/statistics/descriptive/summary",
+        "math/statistics/distribution",
+        "math/statistics/inference",
+        "math/statistics/interval",
+        "math/statistics/ranking",
+        "math/statistics/regression",
+        "math/transform"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "mcpclient",
+      "path": "mcpclient",
+      "summary": "MCP client for tools, resources and prompts",
+      "namespace": "com::srishticpp::mcp::client",
+      "installFeature": "mcpclient",
+      "startHere": "mcpclient/com/example/mcpclient/ClientHandlersDemo.cpp",
+      "capabilities": [
+        "mcpclient"
+      ],
+      "packages": [
+        "mcp/client",
+        "mcp/client/transport",
+        "mcp/client/transport/http",
+        "mcp/client/transport/stdio"
+      ],
+      "exampleCount": 4
+    },
+    {
+      "name": "mcpserver",
+      "path": "mcpserver",
+      "summary": "MCP server for tools, resources, prompts and tasks",
+      "namespace": "com::srishticpp::mcp::server",
+      "installFeature": "mcpserver",
+      "startHere": "mcpserver/com/example/mcpserver/tools/ToolServerDemo.cpp",
+      "capabilities": [
+        "discovery",
+        "lifecycle",
+        "logging",
+        "resources",
+        "security",
+        "tools",
+        "transports"
+      ],
+      "packages": [
+        "mcp/server",
+        "mcp/server/transport",
+        "mcp/server/transport/http",
+        "mcp/server/transport/stdio"
+      ],
+      "exampleCount": 9
+    },
+    {
+      "name": "messaging",
+      "path": "messaging",
+      "summary": "Broker-neutral typed messaging between processes",
+      "namespace": "com::srishticpp::messaging",
+      "installFeature": "messaging",
+      "startHere": "messaging/com/example/messaging/MessageModelDemo.cpp",
+      "capabilities": [
+        "messaging"
+      ],
+      "packages": [
+        "messaging",
+        "messaging/core",
+        "messaging/integration",
+        "messaging/listener",
+        "messaging/provider",
+        "messaging/serialization",
+        "messaging/transaction"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "net",
+      "path": "net",
+      "summary": "Sockets, TLS and network addresses",
+      "namespace": "com::srishticpp::net",
+      "installFeature": "core",
+      "startHere": "net/com/example/net/UriUrlDemo.cpp",
+      "capabilities": [
+        "net"
+      ],
+      "packages": [
+        "net",
+        "net/ssl"
+      ],
+      "exampleCount": 4
+    },
+    {
+      "name": "nio",
+      "path": "nio",
+      "summary": "File and socket channels",
+      "namespace": "com::srishticpp::nio",
+      "installFeature": "core",
+      "startHere": "nio/com/example/nio/FileChannelDemo.cpp",
+      "capabilities": [
+        "nio"
+      ],
+      "packages": [
+        "nio",
+        "nio/channels"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "oauth",
+      "path": "oauth",
+      "summary": "OAuth 2.0 and OpenID Connect sign-in and tokens",
+      "namespace": "com::srishticpp::oauth",
+      "installFeature": "oauth",
+      "startHere": "oauth/com/example/oauth/OAuthDemo.cpp",
+      "capabilities": [
+        "oauth"
+      ],
+      "packages": [
+        "oauth"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "observability",
+      "path": "observability",
+      "summary": "Metrics, tracing, health and exporters",
+      "namespace": "com::srishticpp::observability",
+      "installFeature": "observability",
+      "startHere": "observability/com/example/observability/HealthDemo.cpp",
+      "capabilities": [
+        "observability"
+      ],
+      "packages": [
+        "observability",
+        "observability/context",
+        "observability/exporter",
+        "observability/health",
+        "observability/integration",
+        "observability/metrics",
+        "observability/tracing"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "pdf",
+      "path": "pdf",
+      "summary": "PDF documents, pages, fonts, rendering and text extraction",
+      "namespace": "com::srishticpp::pdf",
+      "installFeature": "pdf",
+      "startHere": "pdf/com/example/pdf/CommentsDemo.cpp",
+      "capabilities": [
+        "pdf"
+      ],
+      "packages": [
+        "pdf",
+        "pdf/action",
+        "pdf/annotation",
+        "pdf/attachment",
+        "pdf/common",
+        "pdf/contentstream",
+        "pdf/detection",
+        "pdf/fdf",
+        "pdf/filter",
+        "pdf/fixup",
+        "pdf/font",
+        "pdf/font/encoding",
+        "pdf/form",
+        "pdf/function",
+        "pdf/graphics",
+        "pdf/graphics/blend",
+        "pdf/graphics/color",
+        "pdf/graphics/form",
+        "pdf/graphics/image",
+        "pdf/graphics/pattern",
+        "pdf/graphics/shading",
+        "pdf/graphics/state",
+        "pdf/layer",
+        "pdf/markedcontent",
+        "pdf/measurement",
+        "pdf/metadata",
+        "pdf/multipdf",
+        "pdf/navigation",
+        "pdf/navigation/destination",
+        "pdf/navigation/outline",
+        "pdf/navigation/page",
+        "pdf/object",
+        "pdf/parser",
+        "pdf/policy",
+        "pdf/prepress",
+        "pdf/printing",
+        "pdf/rendering",
+        "pdf/security",
+        "pdf/signature",
+        "pdf/structure",
+        "pdf/tagged",
+        "pdf/text",
+        "pdf/util",
+        "pdf/validation",
+        "pdf/viewer",
+        "pdf/writer",
+        "pdf/xfdf"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "plugin",
+      "path": "plugin",
+      "summary": "Plugin hosting, lifecycle and service registry",
+      "namespace": "com::srishticpp::plugin",
+      "installFeature": "plugin",
+      "startHere": "plugin/com/example/plugin/PluginPaymentDemo.cpp",
+      "capabilities": [
+        "plugin"
+      ],
+      "packages": [
+        "plugin"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "postgres",
+      "path": "postgres",
+      "summary": "PostgreSQL database driver for SDBC",
+      "namespace": "com::srishticpp::sdbc::postgres",
+      "installFeature": "postgres",
+      "startHere": "postgres/com/example/postgres/QuickStartDemo.cpp",
+      "capabilities": [
+        "postgres"
+      ],
+      "packages": [
+        "sdbc/postgres"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "resilience",
+      "path": "resilience",
+      "summary": "Circuit breakers, retries, rate limits and bulkheads",
+      "namespace": "com::srishticpp::resilience",
+      "installFeature": "resilience",
+      "startHere": "resilience/com/example/resilience/RetryDemo.cpp",
+      "capabilities": [
+        "resilience"
+      ],
+      "packages": [
+        "resilience",
+        "resilience/bulkhead",
+        "resilience/circuitbreaker",
+        "resilience/fallback",
+        "resilience/ratelimiter",
+        "resilience/retry",
+        "resilience/timeout"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "sdbc",
+      "path": "sdbc",
+      "summary": "Database access, SQLite, transactions and ORM",
+      "namespace": "com::srishticpp::sdbc",
+      "installFeature": "core",
+      "startHere": "sdbc/com/example/sdbc/ConnectionDemo.cpp",
+      "capabilities": [
+        "sdbc"
+      ],
+      "packages": [
+        "sdbc",
+        "sdbc/context",
+        "sdbc/orm",
+        "sdbc/templates"
+      ],
+      "exampleCount": 5
+    },
+    {
+      "name": "sensors",
+      "path": "sensors",
+      "summary": "Motion, light and location sensors",
+      "namespace": "com::srishticpp::sensors",
+      "installFeature": "sensors",
+      "startHere": "sensors/com/example/sensors/SensorsDemo.cpp",
+      "capabilities": [
+        "sensors"
+      ],
+      "packages": [
+        "sensors"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "serial",
+      "path": "serial",
+      "summary": "Serial ports read and written through streams",
+      "namespace": "com::srishticpp::serial",
+      "installFeature": "serial",
+      "startHere": "serial/com/example/serial/SerialDemo.cpp",
+      "capabilities": [
+        "serial"
+      ],
+      "packages": [
+        "serial"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "sftpclient",
+      "path": "sftpclient",
+      "summary": "SFTP client for remote files over SSH",
+      "namespace": "com::srishticpp::sftp",
+      "installFeature": "sftpclient",
+      "startHere": "sftpclient/com/example/sftpclient/connection/QuickStartDemo.cpp",
+      "capabilities": [
+        "authentication",
+        "connection",
+        "directories",
+        "transfers"
+      ],
+      "packages": [
+        "sftp"
+      ],
+      "exampleCount": 8
+    },
+    {
+      "name": "smtpclient",
+      "path": "smtpclient",
+      "summary": "SMTP client for sending email",
+      "namespace": "com::srishticpp::mail::smtp",
+      "installFeature": "smtpclient",
+      "startHere": "smtpclient/com/example/smtpclient/quickstart/LoopbackDemo.cpp",
+      "capabilities": [
+        "content",
+        "quickstart",
+        "security"
+      ],
+      "packages": [
+        "mail/smtp"
+      ],
+      "exampleCount": 6
+    },
+    {
+      "name": "speech",
+      "path": "speech",
+      "summary": "Text to speech and speech recognition",
+      "namespace": "com::srishticpp::speech",
+      "installFeature": "speech",
+      "startHere": "speech/com/example/speech/SpeakDemo.cpp",
+      "capabilities": [
+        "speech"
+      ],
+      "packages": [
+        "speech"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "sshclient",
+      "path": "sshclient",
+      "summary": "SSH client sessions, authentication and remote commands",
+      "namespace": "com::srishticpp::ssh::client",
+      "installFeature": "sshclient",
+      "startHere": "sshclient/com/example/sshclient/commands/SshPasswordCommandDemo.cpp",
+      "capabilities": [
+        "commands",
+        "shell",
+        "tunneling"
+      ],
+      "packages": [
+        "ssh/client"
+      ],
+      "exampleCount": 6
+    },
+    {
+      "name": "storage",
+      "path": "storage",
+      "summary": "Provider-neutral binary object storage",
+      "namespace": "com::srishticpp::storage",
+      "installFeature": "storage",
+      "startHere": "storage/com/example/storage/BasicDemo.cpp",
+      "capabilities": [
+        "storage"
+      ],
+      "packages": [
+        "storage",
+        "storage/file",
+        "storage/memory"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "templates",
+      "path": "templates",
+      "summary": "Server-side templates with context-aware escaping",
+      "namespace": "com::srishticpp::templates",
+      "installFeature": "templates",
+      "startHere": "templates/com/example/templates/TemplatesEmailRenderingDemo.cpp",
+      "capabilities": [
+        "templates"
+      ],
+      "packages": [
+        "templates"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "testing",
+      "path": "testing",
+      "summary": "Assertions, fixtures, registration and test execution",
+      "namespace": "com::srishticpp::testing",
+      "installFeature": "testing",
+      "startHere": "testing/com/example/testing/BasicTestingExample.cpp",
+      "capabilities": [
+        "assertions"
+      ],
+      "packages": [
+        "testing"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "testingcli",
+      "path": "testingcli",
+      "summary": "Test entry point, filtering and command-line execution",
+      "namespace": "com::srishticpp::testing::cli",
+      "installFeature": "testing",
+      "startHere": "testingcli/com/example/testingcli/CliTestingExample.cpp",
+      "capabilities": [
+        "commands"
+      ],
+      "packages": [
+        "testing/cli"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "testinghttp",
+      "path": "testinghttp",
+      "summary": "In-process and live HTTP application testing",
+      "namespace": "com::srishticpp::testing::http",
+      "installFeature": "testing",
+      "startHere": "testinghttp/com/example/testinghttp/HttpTestingExample.cpp",
+      "capabilities": [
+        "requests"
+      ],
+      "packages": [
+        "testing/http"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "testingjson",
+      "path": "testingjson",
+      "summary": "Structural JSON and JSON-path assertions",
+      "namespace": "com::srishticpp::testing::json",
+      "installFeature": "testing",
+      "startHere": "testingjson/com/example/testingjson/JsonTestingExample.cpp",
+      "capabilities": [
+        "assertions"
+      ],
+      "packages": [
+        "testing/json"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "testingreport",
+      "path": "testingreport",
+      "summary": "Console, JUnit XML and JSON test reports",
+      "namespace": "com::srishticpp::testing::report",
+      "installFeature": "testing",
+      "startHere": "testingreport/com/example/testingreport/ReportingExample.cpp",
+      "capabilities": [
+        "reports"
+      ],
+      "packages": [
+        "testing/report"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "testingui",
+      "path": "testingui",
+      "summary": "Headless UI tests that drive real controls",
+      "namespace": "com::srishticpp::testing::ui",
+      "installFeature": "ui",
+      "startHere": "testingui/com/example/testingui/robot/UiRobotDemo.cpp",
+      "capabilities": [
+        "robot"
+      ],
+      "packages": [
+        "testing/ui"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "textcheck",
+      "path": "textcheck",
+      "summary": "Spelling, grammar and suggestions from the system checker",
+      "namespace": "com::srishticpp::textcheck",
+      "installFeature": "textcheck",
+      "startHere": "textcheck/com/example/textcheck/CheckingDemo.cpp",
+      "capabilities": [
+        "textcheck"
+      ],
+      "packages": [
+        "textcheck"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "time",
+      "path": "time",
+      "summary": "Dates, times, durations, time zones and formatting",
+      "namespace": "com::srishticpp::time",
+      "installFeature": "core",
+      "startHere": "time/com/example/time/InstantDemo.cpp",
+      "capabilities": [
+        "time"
+      ],
+      "packages": [
+        "time"
+      ],
+      "exampleCount": 4
+    },
+    {
+      "name": "ui",
+      "path": "ui",
+      "summary": "Windows, controls, graphics, layout and printing",
+      "namespace": "com::srishticpp::ui",
+      "installFeature": "ui",
+      "startHere": "ui/com/example/ui/windows/HelloWindowDemo.cpp",
+      "capabilities": [
+        "controls",
+        "dialogs",
+        "documents",
+        "printing",
+        "graphics",
+        "layout",
+        "performance",
+        "localization",
+        "text",
+        "theming",
+        "windows",
+        "charts",
+        "diagrams",
+        "math",
+        "animation",
+        "undo",
+        "svg",
+        "modelview",
+        "icons",
+        "richtext",
+        "pdf"
+      ],
+      "packages": [
+        "ui",
+        "ui/accessibility",
+        "ui/animation",
+        "ui/animation/lottie",
+        "ui/chart",
+        "ui/control",
+        "ui/diagram",
+        "ui/event",
+        "ui/geometry",
+        "ui/graphics",
+        "ui/icon",
+        "ui/layout",
+        "ui/map",
+        "ui/math",
+        "ui/particles",
+        "ui/pdf",
+        "ui/print",
+        "ui/reflect",
+        "ui/richtext",
+        "ui/richtext/format",
+        "ui/scene",
+        "ui/scene3d",
+        "ui/state",
+        "ui/style",
+        "ui/svg",
+        "ui/theme",
+        "ui/undo"
+      ],
+      "exampleCount": 89
+    },
+    {
+      "name": "uimarkup",
+      "path": "uimarkup",
+      "summary": "Declarative UI markup registry and attribute binding",
+      "namespace": "com::srishticpp::ui::markup",
+      "installFeature": "ui",
+      "startHere": "uimarkup/com/example/uimarkup/registry/MarkupRegistryDemo.cpp",
+      "capabilities": [
+        "registry",
+        "hello",
+        "loader",
+        "bindings",
+        "login",
+        "customers",
+        "validator",
+        "mobile",
+        "dashboard"
+      ],
+      "packages": [
+        "ui/markup"
+      ],
+      "exampleCount": 9
+    },
+    {
+      "name": "unicode",
+      "path": "unicode",
+      "summary": "Unicode text processing, locales and internationalization",
+      "namespace": "com::srishticpp::unicode",
+      "installFeature": "unicode",
+      "startHere": "unicode/com/example/unicode/BreakIteratorDemo.cpp",
+      "capabilities": [
+        "unicode"
+      ],
+      "packages": [
+        "unicode",
+        "unicode/bidi",
+        "unicode/bidi/conformance",
+        "unicode/bidi/runtime",
+        "unicode/boundary",
+        "unicode/boundary/grapheme",
+        "unicode/boundary/info",
+        "unicode/boundary/runtime",
+        "unicode/boundary/sentence",
+        "unicode/boundary/word",
+        "unicode/cldr",
+        "unicode/cldr/diagnostic",
+        "unicode/cldr/diagnostic/capability",
+        "unicode/cldr/diagnostic/completeness",
+        "unicode/cldr/diagnostic/gap",
+        "unicode/cldr/runtime",
+        "unicode/codepoint",
+        "unicode/codepoint/info",
+        "unicode/collation",
+        "unicode/collation/diagnostic",
+        "unicode/collation/info",
+        "unicode/collation/parity",
+        "unicode/emoji",
+        "unicode/emoji/info",
+        "unicode/encoding",
+        "unicode/encoding/info",
+        "unicode/encoding/runtime",
+        "unicode/idn",
+        "unicode/layout",
+        "unicode/locale",
+        "unicode/locale/info",
+        "unicode/normalization",
+        "unicode/normalization/info",
+        "unicode/normalization/runtime",
+        "unicode/regex",
+        "unicode/regex/info",
+        "unicode/security",
+        "unicode/security/conformance",
+        "unicode/security/diagnostic",
+        "unicode/security/harness",
+        "unicode/security/identifier",
+        "unicode/security/policy",
+        "unicode/security/profile",
+        "unicode/text",
+        "unicode/text/font",
+        "unicode/text/info",
+        "unicode/text/render",
+        "unicode/text/shaping",
+        "unicode/text/transform",
+        "unicode/text/transform/info",
+        "unicode/text/transform/registry",
+        "unicode/text/transform/rule",
+        "unicode/text/transform/runtime",
+        "unicode/text/variant",
+        "unicode/ucd",
+        "unicode/ucd/conformance",
+        "unicode/ucd/info",
+        "unicode/ucd/runtime"
+      ],
+      "exampleCount": 5
+    },
+    {
+      "name": "util",
+      "path": "util",
+      "summary": "Properties, resource bundles and general-purpose utilities",
+      "namespace": "com::srishticpp::util",
+      "installFeature": "core",
+      "startHere": "util/com/example/util/Base64Demo.cpp",
+      "capabilities": [
+        "util"
+      ],
+      "packages": [
+        "util"
+      ],
+      "exampleCount": 4
+    },
+    {
+      "name": "validate",
+      "path": "validate",
+      "summary": "Stateless value and syntax validation",
+      "namespace": "com::srishticpp::validate",
+      "installFeature": "validate",
+      "startHere": "validate/com/example/validate/identity/IdentityValidationDemo.cpp",
+      "capabilities": [
+        "identity",
+        "structured"
+      ],
+      "packages": [
+        "validate",
+        "validate/constraint"
+      ],
+      "exampleCount": 2
+    },
+    {
+      "name": "video",
+      "path": "video",
+      "summary": "Video containers, frames, processing and playback",
+      "namespace": "com::srishticpp::video",
+      "installFeature": "video",
+      "startHere": "video/com/example/video/capabilities/VideoCapabilitiesDemo.cpp",
+      "capabilities": [
+        "capabilities",
+        "decode",
+        "encode",
+        "performance",
+        "pipeline",
+        "processing",
+        "provider"
+      ],
+      "packages": [
+        "video",
+        "video/camera",
+        "video/spi"
+      ],
+      "exampleCount": 12
+    },
+    {
+      "name": "web",
+      "path": "web",
+      "summary": "Request, response and handler contracts for applications",
+      "namespace": "com::srishticpp::web",
+      "installFeature": "web",
+      "startHere": "web/com/example/web/HelloWebDemo.cpp",
+      "capabilities": [
+        "web"
+      ],
+      "packages": [
+        "web",
+        "web/application",
+        "web/binding",
+        "web/controller",
+        "web/conversion",
+        "web/exception",
+        "web/filter",
+        "web/integration",
+        "web/routing",
+        "web/security"
+      ],
+      "exampleCount": 3
+    },
+    {
+      "name": "workflow",
+      "path": "workflow",
+      "summary": "Workflow steps, context, retries and compensation",
+      "namespace": "com::srishticpp::workflow",
+      "installFeature": "workflow",
+      "startHere": "workflow/com/example/workflow/WorkflowCheckoutDemo.cpp",
+      "capabilities": [
+        "workflow"
+      ],
+      "packages": [
+        "workflow",
+        "workflow/context"
+      ],
+      "exampleCount": 1
+    },
+    {
+      "name": "wsclient",
+      "path": "wsclient",
+      "summary": "WebSocket client connections and sessions",
+      "namespace": "com::srishticpp::wsclient",
+      "installFeature": "wsclient",
+      "startHere": "wsclient/com/example/wsclient/ConnectDemo.cpp",
+      "capabilities": [
+        "wsclient"
+      ],
+      "packages": [
+        "wsclient"
+      ],
+      "exampleCount": 5
+    },
+    {
+      "name": "xml",
+      "path": "xml",
+      "summary": "XML parsing, writing and document models",
+      "namespace": "com::srishticpp::xml",
+      "installFeature": "xml",
+      "startHere": "xml/com/example/xml/ParseDemo.cpp",
+      "capabilities": [
+        "mapper",
+        "xml"
+      ],
+      "packages": [
+        "xml"
+      ],
+      "exampleCount": 3
+    }
+  ]
+}

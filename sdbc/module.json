@@ -1,0 +1,113 @@
+{
+  "module": "sdbc",
+  "namespace": "com::srishticpp::sdbc",
+  "installFeature": "core",
+  "summary": "Database access, SQLite, transactions and ORM",
+  "startHere": "com/example/sdbc/ConnectionDemo.cpp",
+  "capabilities": [
+    {
+      "name": "sdbc",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/sdbc/ConnectionDemo.cpp",
+          "title": "opening and closing a database Connection",
+          "apis": [
+            "Connection",
+            "DriverManager",
+            "SqliteDriver"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SdbcConnectionDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sdbc/PreparedStatementDemo.cpp",
+          "title": "parameterised SQL with a PreparedStatement",
+          "apis": [
+            "Connection",
+            "DriverManager",
+            "PreparedStatement",
+            "ResultSet",
+            "SqliteDriver",
+            "Statement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SdbcPreparedStatementDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sdbc/ResultSetDemo.cpp",
+          "title": "iterating a ResultSet with typed getters",
+          "apis": [
+            "Connection",
+            "DriverManager",
+            "ResultSet",
+            "SqliteDriver",
+            "Statement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SdbcResultSetDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sdbc/StatementDemo.cpp",
+          "title": "executing SQL with a Statement",
+          "apis": [
+            "Connection",
+            "DriverManager",
+            "ResultSet",
+            "SqliteDriver",
+            "Statement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SdbcStatementDemo",
+          "includeDirs": [
+            "."
+          ]
+        },
+        {
+          "file": "com/example/sdbc/TransactionDemo.cpp",
+          "title": "transactions with commit and rollback",
+          "apis": [
+            "Connection",
+            "DriverManager",
+            "ResultSet",
+            "SqliteDriver",
+            "Statement"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "SdbcTransactionDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "collection",
+    "concurrent",
+    "context",
+    "lang",
+    "time",
+    "util"
+  ],
+  "packages": [
+    "sdbc",
+    "sdbc/context",
+    "sdbc/orm",
+    "sdbc/templates"
+  ]
+}

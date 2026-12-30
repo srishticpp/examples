@@ -1,0 +1,97 @@
+{
+  "module": "math",
+  "namespace": "com::srishticpp::math",
+  "installFeature": "core",
+  "summary": "Portable mathematics, numerical algorithms and geometry",
+  "startHere": "com/example/math/ArrayMathDemo.cpp",
+  "capabilities": [
+    {
+      "name": "math",
+      "description": "Everything this module does; it is small enough to keep flat.",
+      "examples": [
+        {
+          "file": "com/example/math/ArrayMathDemo.cpp",
+          "title": "element-wise arithmetic and distances over numeric arrays",
+          "apis": [
+            "ArrayMath"
+          ],
+          "requiresNetwork": false,
+          "requiresCredentials": false,
+          "target": "MathArrayMathDemo",
+          "includeDirs": [
+            "."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedModules": [
+    "lang",
+    "util"
+  ],
+  "notes": [
+    "Scalar mathematics only: fractions, complex numbers, and small-array arithmetic. Reach for the `compute` module when the data is large enough to want a backend.",
+    "The arbitrary-precision BigInteger, BigDecimal, MathContext and RoundingMode are lang classes; their examples are under examples/lang."
+  ],
+  "packages": [
+    "math",
+    "math/analysis",
+    "math/analysis/differentiation",
+    "math/analysis/function",
+    "math/analysis/integration",
+    "math/analysis/integration/gauss",
+    "math/analysis/interpolation",
+    "math/analysis/polynomials",
+    "math/analysis/solvers",
+    "math/filter",
+    "math/fitting",
+    "math/fitting/leastsquares",
+    "math/genetics",
+    "math/geometry",
+    "math/geometry/enclosing",
+    "math/geometry/euclidean",
+    "math/geometry/euclidean/oned",
+    "math/geometry/euclidean/threed",
+    "math/geometry/euclidean/twod",
+    "math/geometry/euclidean/twod/hull",
+    "math/geometry/hull",
+    "math/geometry/partitioning",
+    "math/geometry/partitioning/utilities",
+    "math/geometry/spherical",
+    "math/geometry/spherical/oned",
+    "math/geometry/spherical/twod",
+    "math/ml",
+    "math/ml/clustering",
+    "math/ml/clustering/evaluation",
+    "math/ml/distance",
+    "math/ml/neuralnet",
+    "math/ml/neuralnet/oned",
+    "math/ml/neuralnet/sofm",
+    "math/ml/neuralnet/sofm/util",
+    "math/ml/neuralnet/twod",
+    "math/ode",
+    "math/ode/events",
+    "math/ode/nonstiff",
+    "math/ode/sampling",
+    "math/optim",
+    "math/optim/linear",
+    "math/optim/nonlinear",
+    "math/optim/nonlinear/scalar",
+    "math/optim/nonlinear/scalar/gradient",
+    "math/optim/nonlinear/scalar/noderiv",
+    "math/optim/univariate",
+    "math/random",
+    "math/statistics",
+    "math/statistics/correlation",
+    "math/statistics/descriptive",
+    "math/statistics/descriptive/moment",
+    "math/statistics/descriptive/rank",
+    "math/statistics/descriptive/summary",
+    "math/statistics/distribution",
+    "math/statistics/inference",
+    "math/statistics/interval",
+    "math/statistics/ranking",
+    "math/statistics/regression",
+    "math/transform"
+  ]
+}
