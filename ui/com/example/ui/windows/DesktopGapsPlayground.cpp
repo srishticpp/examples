@@ -1114,6 +1114,9 @@ private:
             if (sample.createNewFile()) {
                Files::write(sample, "Srishti demo document\n"_s.getBytes());
             }
+            if (!sample.isFile()) {
+               return(String::format("registered, but {} could not be created"_s, sample.getAbsolutePath()));
+            }
             return(String::format("registered: double-click {} -- this window shows the open request"_s,
                                   sample.getAbsolutePath()));
          }));

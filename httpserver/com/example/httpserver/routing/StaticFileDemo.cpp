@@ -37,7 +37,7 @@ public:
    static void main(sunused const Array<String>& args) {
       // Prepare the file the handler will serve.
       // A new file with a name of its own, so nothing that exists is overwritten.
-      File served = File::createTempFile("srishti-static-demo-"_s, ".txt"_s);
+      File served = Files::createTempFile("srishti-static-demo-"_s, ".txt"_s);
 
       Files::writeString(served, "served from a Srishti file handler\n"_s);
 

@@ -192,7 +192,7 @@ private:
       manifest.put("capabilities"_s, capabilities);
 
       // A new file with a name of its own beside the library, so nothing that exists is overwritten.
-      const File manifestFile = File::createTempFile("echo-plugin-"_s, ".json"_s, directory);
+      const File manifestFile = Files::createTempFile(directory, "echo-plugin-"_s, ".json"_s);
 
       Files::writeString(manifestFile, Json::stringify(manifest));
       return(manifestFile);

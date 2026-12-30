@@ -11,6 +11,7 @@
 #include "com/srishticpp/io/File.hpp"
 #include "com/srishticpp/io/FileReader.hpp"
 #include "com/srishticpp/io/FileWriter.hpp"
+#include "com/srishticpp/io/Files.hpp"
 #include "com/srishticpp/lang/String.hpp"
 #include "com/srishticpp/lang/System.hpp"
 
@@ -24,7 +25,7 @@ class FileReadWriteDemo {
 public:
    static void main(sunused const Array<String>& args) {
       // A new file with a name of its own, so nothing that exists is overwritten.
-      File         file     = File::createTempFile("srishti-io-demo-"_s, ".txt"_s);
+      File         file     = Files::createTempFile("srishti-io-demo-"_s, ".txt"_s);
       const String path     = file.getPath();
       const String contents = "line one\nline two\n"_s;
 

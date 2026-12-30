@@ -34,7 +34,7 @@ public:
    static void main(sunused const Array<String>& args) {
       // A new, empty file with a name of its own: FileHandler appends, so the demo
       // starts from nothing and touches no file that exists.
-      File logFile = File::createTempFile("srishti-log-demo-"_s, ".log"_s);
+      File logFile = Files::createTempFile("srishti-log-demo-"_s, ".log"_s);
 
       // Build a FileHandler over the target file and make it the only root sink so
       // every record flows to the file (and not the default console).

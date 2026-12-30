@@ -123,7 +123,7 @@ SafePointer<Component> ControlsPane::make(PlaygroundLog log, SafePointer<Compone
 
          picture.replay(svg);
          // A new file for every export, so none replaces another.
-         const File written = File::createTempFile("srishti-charts-"_s, ".svg"_s);
+         const File written = Files::createTempFile("srishti-charts-"_s, ".svg"_s);
 
          Files::writeString(written, svg.toSvg());
          log.note(String::format("Wrote {} drawing operations to {}"_s, picture.commandCount(),
