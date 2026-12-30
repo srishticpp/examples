@@ -44,13 +44,10 @@ public:
          com::srishticpp::util::UUID::randomUUID().toString().substring(0_si, 12_si);
       const String hash = PasswordHash::hash(password);
 
-      const String dir =
-         "srishti-accesscontrol-demo-"_s +
-         com::srishticpp::util::UUID::randomUUID().toString().substring(0_si, 8_si);
-
-      File(dir).mkdirs();
-      const String usersPath = dir + "/users.json"_s;
-      const String rolesPath = dir + "/roles.json"_s;
+      // A new directory of the demo's own, readable by its owner alone and removed below.
+      const File   dir       = Files::createTempDirectory("srishti-accesscontrol-demo-"_s);
+      const String usersPath = File(dir, "users.json"_s).getPath();
+      const String rolesPath = File(dir, "roles.json"_s).getPath();
 
       Files::writeString(File(usersPath),
                          "{\"realm\":\"Demo\",\"users\":[{\"username\":\"admin\",\"passwordHash\":\""_s + hash +
@@ -81,7 +78,7 @@ public:
 
       // A real application would block until shutdown; we stop right away and clean up.
       server.stop();
-      Files::deleteDirectoryRecursively(File(dir));
+      Files::deleteDirectoryRecursively(dir);
       System::out.println("stopped"_s);
    }
 };

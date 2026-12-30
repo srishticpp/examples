@@ -1108,9 +1108,12 @@ private:
             const File sample(System::getProperty("user.home"_s), "sample.srishtidemo"_s);
 
             Desktop::registerFileType("srishtidemo"_s, "Srishti demo document"_s);
+            // Only a file made here is written: one of that name that is already there keeps its contents.
             // Written, not left empty: a Linux file manager types an empty file by its contents (zero size, so
             // application/x-zerosize) before its name, and opened the sample in a text editor.
-            Files::write(sample, "Srishti demo document\n"_s.getBytes());
+            if (sample.createNewFile()) {
+               Files::write(sample, "Srishti demo document\n"_s.getBytes());
+            }
             return(String::format("registered: double-click {} -- this window shows the open request"_s,
                                   sample.getAbsolutePath()));
          }));

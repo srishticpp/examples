@@ -122,7 +122,8 @@ SafePointer<Component> ControlsPane::make(PlaygroundLog log, SafePointer<Compone
          SvgCanvas svg(Size(place.width(), place.height()));
 
          picture.replay(svg);
-         const File written(System::getProperty("java.io.tmpdir"_s, "."_s), "srishti-charts.svg"_s);
+         // A new file for every export, so none replaces another.
+         const File written = File::createTempFile("srishti-charts-"_s, ".svg"_s);
 
          Files::writeString(written, svg.toSvg());
          log.note(String::format("Wrote {} drawing operations to {}"_s, picture.commandCount(),

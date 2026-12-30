@@ -69,6 +69,21 @@ namespace com::example::plugin {
 class PluginDynamicHostDemo {
 public:
    static void main(sunused const Array<String>& args) {
+      File declaration = writeManifest();
+
+      try {
+         run(declaration);
+      } catch (...) {
+         (void)declaration.deleteFile();
+         throw;
+      }
+      (void)declaration.deleteFile();
+   }
+
+private:
+
+   /** Loads the plugin @p declaration describes, runs its step and unloads it. */
+   static void run(const File& declaration) {
       PluginManager manager = PluginManager::create("dynamic-host"_s,
                                                     PluginVersion(1_si, 0_si, 0_si));
 
@@ -85,8 +100,7 @@ public:
       manager.addEventListener(SafePointer<DynamicEventPrinter>::create());
 
       // 1. Read the manifest. Nothing is mapped into the process yet.
-      const File           declaration = writeManifest();
-      const PluginManifest manifest    = PluginManifest::load(declaration);
+      const PluginManifest manifest = PluginManifest::load(declaration);
 
       System::out.println("Manifest: "_s + manifest.toString());
       System::out.println("  library:      "_s + manifest.getLibraryFile().getPath());
@@ -136,8 +150,6 @@ public:
          PluginState::name(manager.getState(descriptor.getId())), manager.getWorkflowStepNames().length());
    }
 
-private:
-
    /**
     * Writes the manifest a real deployment would ship beside the plugin.
     *
@@ -179,7 +191,8 @@ private:
                    "Contributes a workflow step that echoes a greeting"_s);
       manifest.put("capabilities"_s, capabilities);
 
-      const File manifestFile(directory, "echo-plugin.json"_s);
+      // A new file with a name of its own beside the library, so nothing that exists is overwritten.
+      const File manifestFile = File::createTempFile("echo-plugin-"_s, ".json"_s, directory);
 
       Files::writeString(manifestFile, Json::stringify(manifest));
       return(manifestFile);
