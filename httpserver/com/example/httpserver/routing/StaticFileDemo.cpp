@@ -36,8 +36,8 @@ class StaticFileDemo {
 public:
    static void main(sunused const Array<String>& args) {
       // Prepare the file the handler will serve.
-      // Written in the current working directory so the artifact stays local.
-      const File served("srishti_static_demo.txt"_s);
+      // A new file with a name of its own, so nothing that exists is overwritten.
+      File served = File::createTempFile("srishti-static-demo-"_s, ".txt"_s);
 
       Files::writeString(served, "served from a Srishti file handler\n"_s);
 
@@ -54,6 +54,7 @@ public:
       System::out.println("serving = "_s + served.toString());
 
       server.stop();
+      (void)served.deleteFile();
       System::out.println("stopped"_s);
    }
 };

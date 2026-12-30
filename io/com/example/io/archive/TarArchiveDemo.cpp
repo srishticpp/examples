@@ -12,8 +12,8 @@
 // extracts the whole archive with path-traversal protection enabled by
 // default. The Tar facade also produces a .tar.gz — gzip is inferred from the
 // target name on creation and detected from the archive bytes on extraction.
-// All artifacts stay in the current working directory so the run is
-// deterministic.
+// Everything is written in a new temporary directory, which the demo
+// removes at the end.
 #include "com/srishticpp/lang/Main.hpp"
 #include "com/srishticpp/io/File.hpp"
 #include "com/srishticpp/io/Files.hpp"
@@ -34,7 +34,9 @@ namespace com::example::io::archive {
 class TarArchiveDemo {
 public:
    static void main(sunused const Array<String>& args) {
-      const String tarPath    = "srishti_io_tardemo.tar"_s;
+      // A new directory with a name of its own, so nothing that exists is overwritten.
+      const File   work       = Files::createTempDirectory("srishti-tar-demo-"_s);
+      const String tarPath    = File(work, "demo.tar"_s).getPath();
       const String readmeText = "Hello from the Srishti TAR demo"_s;
 
       // Creation options: a plain .tar here. setCompression(TarCompression::Gzip)
@@ -87,7 +89,7 @@ public:
 
       // Extract: path-traversal protection is on by default, existing files are
       // overwritten, and entry timestamps and permissions are preserved.
-      const File destination("srishti_io_tardemo_out"_s);
+      const File destination(work, "out"_s);
 
       Tar::untar(File(tarPath), destination);
 
@@ -100,8 +102,8 @@ public:
       // Facade + gzip: a .tar.gz target name selects gzip automatically under the
       // default options, and untar detects gzip from the archive's leading bytes
       // regardless of the file name.
-      const String gzPath = "srishti_io_tardemo.tar.gz"_s;
-      const File   gzDestination("srishti_io_tardemo_gz_out"_s);
+      const String gzPath = File(work, "demo.tar.gz"_s).getPath();
+      const File   gzDestination(work, "gz-out"_s);
 
       Tar::tarDirectory(destination, File(gzPath));
       Tar::untar(File(gzPath), gzDestination);
@@ -110,6 +112,8 @@ public:
 
       System::out.println("gzip     = "_s + gzPath);
       System::out.println("gzMatches= "_s + gzRoundTrip.equals(readmeText));
+
+      Files::deleteDirectoryRecursively(work);
    }
 };
 } // namespace com::example::io::archive

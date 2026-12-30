@@ -32,13 +32,9 @@ namespace com::example::log {
 class FileHandlerDemo {
 public:
    static void main(sunused const Array<String>& args) {
-      // Written in the current working directory so the artifact stays local.
-      File logFile("LoggerFileHandlerDemo.log"_s);
-
-      // Start from a clean file so the demo is deterministic (FileHandler appends).
-      if (Files::exists(logFile)) {
-         Files::deleteIfExists(logFile);
-      }
+      // A new, empty file with a name of its own: FileHandler appends, so the demo
+      // starts from nothing and touches no file that exists.
+      File logFile = File::createTempFile("srishti-log-demo-"_s, ".log"_s);
 
       // Build a FileHandler over the target file and make it the only root sink so
       // every record flows to the file (and not the default console).
@@ -60,6 +56,7 @@ public:
       System::out.println("---- contents of "_s + logFile.getPath() + " ----"_s);
       System::out.print(Files::readString(logFile));
       System::out.println("---- end of file ----"_s);
+      Files::deleteIfExists(logFile);
    }
 };
 } // namespace com::example::log

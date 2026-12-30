@@ -157,7 +157,9 @@ public:
          session.rename(first, renamed);
          session.setPermissions(renamed,
                                 SftpPermissions::ofMode(0640_si));
-         session.symbolicLink(renamed, latest);
+         // The server reads a relative target from the directory that holds the link,
+         // here the workspace, so the target is named from there.
+         session.symbolicLink(SftpPath::of("reports/2026/renamed.csv"_s), latest);
 
          System::out.println("latest.csv -> "_s +
                              session.readLink(latest).value());

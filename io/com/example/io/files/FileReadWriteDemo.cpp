@@ -5,9 +5,10 @@
 //
 // FileWriter writes UTF-8 text to a file and FileReader reads it back, the same
 // way you would with java.io.FileWriter / java.io.FileReader. The demo writes a
-// fixed path in the working directory, reads it back byte by byte, and prints the
-// reconstructed contents so the run is deterministic.
+// new temporary file, reads it back byte by byte, checks that the contents match,
+// and deletes the file.
 #include "com/srishticpp/lang/Main.hpp"
+#include "com/srishticpp/io/File.hpp"
 #include "com/srishticpp/io/FileReader.hpp"
 #include "com/srishticpp/io/FileWriter.hpp"
 #include "com/srishticpp/lang/String.hpp"
@@ -22,8 +23,9 @@ namespace com::example::io::files {
 class FileReadWriteDemo {
 public:
    static void main(sunused const Array<String>& args) {
-      // Written in the current working directory so the artifact stays local.
-      const String path     = "srishti_io_filedemo.txt"_s;
+      // A new file with a name of its own, so nothing that exists is overwritten.
+      File         file     = File::createTempFile("srishti-io-demo-"_s, ".txt"_s);
+      const String path     = file.getPath();
       const String contents = "line one\nline two\n"_s;
 
       // Write: FileWriter truncates and owns the underlying file stream.
@@ -49,6 +51,7 @@ public:
 
       System::out.println("chars   = "_s + roundTrip.length());
       System::out.println("matches = "_s + roundTrip.equals(contents));
+      System::out.println("deleted = "_s + file.deleteFile());
    }
 };
 } // namespace com::example::io::files

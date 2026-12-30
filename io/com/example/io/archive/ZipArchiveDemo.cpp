@@ -9,8 +9,8 @@
 // compression method and deflate level for the archive, while a ZipEntry can
 // still override the method per entry. ZipFile then lists the entries and
 // reads one payload back, and Zip::unzip extracts the whole archive with Zip
-// Slip protection enabled by default. All artifacts stay in the current
-// working directory so the run is deterministic.
+// Slip protection enabled by default. Everything is written in
+// a new temporary directory, which the demo removes at the end.
 #include "com/srishticpp/lang/Main.hpp"
 #include "com/srishticpp/io/File.hpp"
 #include "com/srishticpp/io/Files.hpp"
@@ -32,7 +32,9 @@ namespace com::example::io::archive {
 class ZipArchiveDemo {
 public:
    static void main(sunused const Array<String>& args) {
-      const String zipPath    = "srishti_io_zipdemo.zip"_s;
+      // A new directory with a name of its own, so nothing that exists is overwritten.
+      const File   work       = Files::createTempDirectory("srishti-zip-demo-"_s);
+      const String zipPath    = File(work, "demo.zip"_s).getPath();
       const String readmeText = "Hello from the Srishti ZIP demo"_s;
 
       // Creation options: compress deflated entries at the strongest level.
@@ -82,7 +84,7 @@ public:
 
       // Extract: Zip Slip protection is on by default, existing files are
       // overwritten, and entry timestamps are preserved.
-      const File destination("srishti_io_zipdemo_out"_s);
+      const File destination(work, "out"_s);
 
       Zip::unzip(File(zipPath), destination);
 
@@ -91,6 +93,8 @@ public:
 
       System::out.println("extracted= "_s + extracted.getPath());
       System::out.println("matches  = "_s + roundTrip.equals(readmeText));
+
+      Files::deleteDirectoryRecursively(work);
    }
 };
 } // namespace com::example::io::archive

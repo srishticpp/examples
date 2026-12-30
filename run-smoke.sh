@@ -8,7 +8,7 @@
 # so it works whether run from a source checkout or the installed
 # <version>/examples directory. One example, uimarkup's Tasks, compiles a file a
 # CMake script writes (MobileResources.cmake run with -P); it is skipped where
-# cmake is not on PATH.
+# cmake is not on PATH, and a script that fails there is a build failure.
 #
 # Everything is contained in one build directory, organised into subdirectories:
 #   <build>/bin/   compiled example executables
@@ -142,17 +142,19 @@ build_echo_plugin() {
 }
 # The Tasks example (uimarkup/.../mobile/TasksMobile.cpp) compiles its views, style sheet and translations into the
 # program: MobileResources.cmake writes MobileResourceData.cpp, which its CMake target adds. Run as a script it writes
-# the same file here, for the example's other sources to be compiled with. Prints the file, or nothing when CMake is
-# not at hand or the script fails, and the example is then skipped.
+# the same file, $1, for the example's other sources to be compiled with. The caller has checked that cmake is on PATH,
+# so a failure here is a broken example, never a skip.
 generate_mobile_resources() {
-  local script="$1" cmake_bin output="$out/gen/uimarkup-mobile/MobileResourceData.cpp"
-  cmake_bin="$(command -v cmake || true)"
-  [ -n "$cmake_bin" ] || return 0
+  local output="$1" script="$2" log="$logdir/uimarkup-mobile-resources.log"
   mkdir -p "${output%/*}"
-  if "$cmake_bin" "-DOUTPUT=$output" -P "$script" >"$logdir/uimarkup-mobile-resources.log" 2>&1; then
-    rm -f "$logdir/uimarkup-mobile-resources.log"
-    printf '%s' "$output"
+  if cmake "-DOUTPUT=$output" -P "$script" >"$log" 2>&1 && [ -s "$output" ]; then
+    rm -f "$log"
+    return 0
   fi
+  printf '          RESOURCE GENERATION FAIL (see %s)\n' "log/uimarkup-mobile-resources.log"
+  sed 's/^/          /' "$log" | head -8
+  build_fail=$((build_fail + 1))
+  return 1
 }
 # Only this script's own subdirectories are cleared; the marker lets a later run reuse the directory.
 rm -rf "$bindir" "$logdir" "$rundir" "$out/gen" && mkdir -p "$bindir" "$logdir" "$rundir" && : > "$out/.srishti-smoke"
@@ -334,6 +336,17 @@ for f in "${srcs[@]}"; do
   while IFS= read -r _s; do
     [ -n "$_s" ] && extra_sources+=("$_s")
   done < <(example_sources "$root" "$f")
+  # Skip an example whose SDK headers are not installed (see
+  # missing_sdk_headers), before anything is built or generated for it. Its own
+  # translation units are checked too: an example may include almost nothing
+  # itself, while the support files it compiles with pull in the module.
+  missing="$(missing_sdk_headers "$f" ${extra_sources[@]+"${extra_sources[@]}"})"
+  if [ -n "$missing" ]; then
+    printf '  [%2d/%d] %s (needs%s, not installed -- skipped)\n' \
+           "$i" "$total" "$rel" "$missing"
+    continue
+  fi
+  printf '  [%2d/%d] %s\n' "$i" "$total" "$rel"
   # The dynamic-plugin host loads a plugin built as its own shared library.
   # Compiled on its own it looks for that library in its working directory
   # under the conventional name, so the plugin is built there with the C
@@ -343,25 +356,14 @@ for f in "${srcs[@]}"; do
   case "$rel" in
     plugin/*/PluginDynamicHostDemo.cpp) build_echo_plugin "$here/plugin/dynamic/EchoPlugin.c" ;;
     uimarkup/com/example/uimarkup/mobile/TasksMobile.cpp)
-      generated="$(generate_mobile_resources "${f%/*}/MobileResources.cmake")"
-      if [ -z "$generated" ]; then
-        printf '  [%2d/%d] %s (needs cmake to write its compiled-in resources -- skipped)\n' "$i" "$total" "$rel"
-        [ -s "$logdir/uimarkup-mobile-resources.log" ] && sed 's/^/          /' "$logdir/uimarkup-mobile-resources.log" | head -8
+      if ! command -v cmake >/dev/null 2>&1; then
+        printf '          (needs cmake to write its compiled-in resources -- skipped)\n'
         continue
       fi
+      generated="$out/gen/uimarkup-mobile/MobileResourceData.cpp"
+      generate_mobile_resources "$generated" "${f%/*}/MobileResources.cmake" || continue
       extra_sources+=("$generated") ;;
   esac
-  # Skip an example whose SDK headers are not installed (see
-  # missing_sdk_headers). Its own translation units are checked too: an
-  # example may include almost nothing itself, while the support files it
-  # compiles with pull in the module.
-  missing="$(missing_sdk_headers "$f" ${extra_sources[@]+"${extra_sources[@]}"})"
-  if [ -n "$missing" ]; then
-    printf '  [%2d/%d] %s (needs%s, not installed -- skipped)\n' \
-           "$i" "$total" "$rel" "$missing"
-    continue
-  fi
-  printf '  [%2d/%d] %s\n' "$i" "$total" "$rel"
   # bash 3.2 (the macOS default) errors on "${arr[@]}" for an EMPTY array under
   # `set -u`, so guard the expansions with the ${arr[@]+...} idiom.
   if "$srishtic_bin" ${linkage_flags[@]+"${linkage_flags[@]}"} -I"$root" "$f" \
